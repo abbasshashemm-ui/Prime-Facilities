@@ -13,7 +13,7 @@ import { createScene } from '/assets/scene.js';
 const q = new URLSearchParams(location.search);
 const host = document.getElementById('v');
 host.style.width = (q.get('w') || 320) + 'px'; host.style.height = (q.get('h') || 240) + 'px';
-const api = createScene(host, { still: true, calm: true, focus: JSON.parse(q.get('f')), frame: () => ({ margin: +(q.get('m') || .9), lift: +(q.get('l') || 0) }) });
+const api = createScene(host, { still: true, calm: true, focus: JSON.parse(q.get('f')), shadows: q.has('sh'), frame: () => ({ margin: +(q.get('m') || .9), lift: +(q.get('l') || 0) }) });
 if (q.has('s')) api.story(+q.get('s'), true);
 if (q.has('g')) api.select(q.get('g'));
 requestAnimationFrame(() => requestAnimationFrame(() => { window.__done = true; }));

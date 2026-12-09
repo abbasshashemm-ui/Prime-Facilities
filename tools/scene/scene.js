@@ -9,11 +9,11 @@ import {
 import LEBANON from './lebanon.json';
 
 const C = {
-  slab: 0x1a3460, dirt: 0x8c7150, mound: 0x77603f, road: 0x262b33, walk: 0x9ea4aa, paint: 0xf1f1ec,
-  bldg: 0xd3c3a1, band: 0xeee5d1, win: 0x2b3446, lit: 0xf4dca0, rail: 0x8e959e,
-  white: 0xf3f2ee, pale: 0xdcdcd8, concrete: 0xbfc0bd, steel: 0x8e959e, dark: 0x22262c,
-  tree: 0x4f7f4b, tree2: 0x6a9757, trunk: 0x5a4331, lawn: 0x66904c, pool: 0x58c1d3,
-  roof: 0x9c4936, pv: 0x1f3d6b, damp: 0x6d5a41, yellow: 0xe2b23a, chalet: 0xefe4cf
+  slab: 0x1a3460, dirt: 0xb9ad94, mound: 0xa99c82, road: 0x3d4149, walk: 0xbdbdb8, paint: 0xe8e8e3,
+  bldg: 0xe4dfd3, band: 0xf3f0e9, win: 0x3b4658, lit: 0xc5d0dc, rail: 0x9a9fa6,
+  white: 0xf1f0ec, pale: 0xdddcd7, concrete: 0xc6c5c0, steel: 0x9a9fa6, dark: 0x3a3e45,
+  tree: 0x8e9c85, tree2: 0x9daa92, trunk: 0x8a8378, lawn: 0xa7b298, pool: 0xa9c6cd,
+  roof: 0x5f646c, pv: 0x2c3b53, damp: 0x8f8675, yellow: 0xd6cfba, chalet: 0xece8df
 };
 const FH = 1.3, NF = 5;
 
@@ -42,8 +42,8 @@ export function createScene(host, opt = {}) {
 
   const scene = new Scene();
   const cam = new PerspectiveCamera(26, 1, 1, 200);
-  scene.add(new HemisphereLight(0xdfe8f6, 0x0b1a36, 2.1));
-  const sun = new DirectionalLight(0xffffff, 2.3);
+  scene.add(new HemisphereLight(0xf4f5f7, 0x58657a, 2.3));
+  const sun = new DirectionalLight(0xfff8ef, 1.9);
   sun.position.set(-9, 17, 11);
   sun.castShadow = true;
   sun.shadow.mapSize.set(small ? 1024 : 2048, small ? 1024 : 2048);
@@ -83,7 +83,7 @@ export function createScene(host, opt = {}) {
   const tree = (p, x, z, s, part, c = C.tree) => {
     const g = new Group(); g.position.set(x, 0, z); p.add(g);
     cyl(g, .07 * s, .7 * s, C.trunk, 0, 0, 0, part, 6);
-    const crown = new Mesh(new IcosahedronGeometry(.62 * s, 0), mat(c, part, true));
+    const crown = new Mesh(new IcosahedronGeometry(.62 * s, 2), mat(c, part));
     crown.position.y = 1.15 * s; crown.scale.set(1, 1.18, 1); add(g, crown, part);
     return g;
   };
@@ -171,7 +171,7 @@ export function createScene(host, opt = {}) {
   for (const y of [1.3, 2.7]) { box(sc, 4.1, .04, .42, C.pale, 0, y, .05, 'construction'); box(sc, 4.1, .04, .04, C.steel, 0, y + .55, 0, 'construction'); }
   lv.push(sc);
   // excavator digging the foundations next door
-  const mound = new Mesh(new IcosahedronGeometry(.75, 0), mat(C.mound, 'civil', true));
+  const mound = new Mesh(new IcosahedronGeometry(.75, 2), mat(C.mound, 'civil'));
   mound.scale.set(1.2, .55, 1); mound.position.set(-9.1, .15, 1.6); add(site, mound, 'civil');
   const ex = new Group(); ex.position.set(-6.8, 0, 1.4); ex.rotation.y = .25; site.add(ex);
   box(ex, 1.35, .3, .3, C.dark, 0, 0, -.38, 'civil'); box(ex, 1.35, .3, .3, C.dark, 0, 0, .38, 'civil');
