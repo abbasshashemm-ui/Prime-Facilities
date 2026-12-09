@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prime Facilities</title>
+<meta name="claude:search" content="A bilingual English and Arabic one-page website for Prime Facilities, a property maintenance, facilities management and construction company in Lebanon. Visitors switch between English and right-to-left Arabic, read the services, see how a job moves from request to sign-off, check the areas served and prepare a WhatsApp message with a short request form. Deep navy and white, with one copper dot taken from the P logo, which draws itself in an animated hero. Also a landing page, company homepage or service business site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+<script>
+(function(){var d=document.documentElement;try{if(localStorage.getItem('pf-lang')==='ar'){d.lang='ar';d.dir='rtl'}}catch(e){}if(!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('anim');setTimeout(function(){if(!window.gsap)d.classList.remove('anim')},2500)}})();
+</script>
+<style>
+/* VOICE everyday service: calm, organised, accountable, in English and Arabic
+   IDEA the company's own job sheet: one point, one named contact, a job moving through three states
+   PICTURE the P mark drawing itself around its copper point; later a job token travelling from request to sign-off
+   COLOUR white and Mist carry the page, Deep Navy carries the weight, Copper only for the point and the WhatsApp action
+   TYPE Outfit 600 display + Outfit 400 text, IBM Plex Sans Arabic for Arabic (the brand's own pairing)
+   LAYOUT laptop: navy hero, headline at the reading start, mark opposite; phone: small mark, headline, actions; RTL mirrors all but the mark */
+:root{color-scheme:light;--navy:#10264A;--steel:#2C4670;--cu:#D9772F;--mist:#F3F5F8;--ink:#1D2430;--mut:#555E6E;--line:#C9D1DD;--rule:#E3E8EF;--soft:#D6DDE8;--g:clamp(20px,3vw,40px);--ff:Outfit,'IBM Plex Sans Arabic',system-ui,sans-serif}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.55 var(--ff);overflow-x:clip}
+h1,h2,h3{font-weight:600;color:var(--navy);margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,3.4vw,44px);line-height:1.05;letter-spacing:-.02em;margin-bottom:16px}
+h3{font-size:21px;line-height:1.2;margin-bottom:8px}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--navy);outline-offset:3px;border-radius:4px}
+.dk :focus-visible{outline-color:#fff}
+.wrap{max-width:1240px;margin-inline:auto}
+.band{padding-block:clamp(56px,8vw,112px);padding-inline:max(5vw,16px)}
+.mist{background:var(--mist)}
+.dk{background:var(--navy);color:#fff}
+.dk h1,.dk h2,.dk h3{color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;border:1.5px solid transparent;font:600 16px/1 var(--ff);text-decoration:none;cursor:pointer;transition:background-color .2s,border-color .2s,color .2s}
+.btn:active{transform:translateY(1px)}
+.btn.cu{background:var(--cu);color:var(--navy)}
+.btn.cu:hover{background:#E58A45}
+.btn.nv{background:var(--navy);color:#fff}
+.btn.nv:hover{background:var(--steel)}
+.btn.gh{border-color:rgba(255,255,255,.55);color:#fff;background:transparent}
+.btn.gh:hover{border-color:#fff;background:rgba(255,255,255,.08)}
+.btn.ln{border-color:var(--navy);color:var(--navy);background:#fff}
+.btn.ln:hover{background:var(--mist)}
+.btn.sm{min-height:44px;padding:0 18px;font-size:15px}
+.pt{flex:none;display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--cu)}
+.top{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--rule);padding-inline:max(5vw,16px)}
+.bar{display:flex;align-items:center;gap:24px;min-height:72px}
+.logo{display:flex;align-items:center;gap:10px;margin-inline-end:auto;text-decoration:none;color:var(--navy);font-size:20px;font-weight:300;white-space:nowrap}
+.logo b{font-weight:700}
+.logo svg{width:36px;height:36px}
+#nav{display:flex;align-items:center;gap:28px}
+#nav a:not(.btn){text-decoration:none;font-weight:500;color:var(--navy);padding-block:10px}
+#nav a:not(.btn):hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+.tools{display:flex;gap:8px}
+.pill{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1.5px solid var(--line);border-radius:999px;background:#fff;color:var(--navy);font:500 15px var(--ff);cursor:pointer;transition:border-color .2s,background-color .2s}
+.pill:hover{border-color:var(--navy);background:var(--mist)}
+.menu{display:none}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:var(--g);align-items:center}
+.hl{font-size:clamp(36px,6.4vw,80px);line-height:1.02;letter-spacing:-.025em;margin-bottom:28px}
+.hl .l{display:block;overflow:hidden;padding-bottom:.06em}
+.hl .l>span{display:inline-block}
+.lead{font-size:clamp(17px,1.4vw,19px);color:var(--soft);max-width:34em;margin-bottom:32px}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.ar{font-family:'IBM Plex Sans Arabic',sans-serif;font-weight:600;font-size:21px;color:var(--soft);margin-top:28px}
+.ar.lat{font-family:var(--ff);font-weight:500;font-size:19px}
+html[dir=ltr] .ar{text-align:left}
+html[dir=rtl] .ar{text-align:right}
+.hmark svg{display:block;width:100%;max-width:400px;margin-inline:auto;overflow:visible}
+.who{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:var(--g)}
+.c3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--g)}
+.c3>div{border-top:2px solid var(--navy);padding-top:18px}
+.c3 p,.head p,.svh p,.st p{color:var(--mut)}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--g);align-items:end;margin-bottom:clamp(40px,5vw,64px)}
+.head h2{margin:0}
+.head p{font-size:18px;max-width:32em}
+.trk{position:relative;--p:1}
+.rail{position:absolute;top:10px;inset-inline-start:11px;width:calc((200% + 2 * var(--g)) / 3);height:2px;background:var(--line)}
+.fill{position:absolute;inset-block:0;inset-inline-start:0;width:calc(var(--p) * 100%);background:var(--navy)}
+.tok{position:absolute;top:50%;inset-inline-start:calc(var(--p) * 100%);width:22px;height:22px;margin-top:-11px;margin-inline-start:-11px;border-radius:50%;background:var(--cu);box-shadow:0 0 0 6px var(--mist)}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--g);position:relative}
+.st{position:relative}
+.dot{display:block;position:relative;z-index:2;width:22px;height:22px;border-radius:50%}
+.s1 .dot{background:var(--mist);border:3px solid var(--navy)}
+.s2 .dot{background:var(--cu)}
+.s3 .dot{background:var(--navy)}
+.st h3{margin-top:22px}
+.sv{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,80px);align-items:start}
+.svh{position:sticky;top:112px}
+.svh p{font-size:18px;max-width:28em}
+.feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:12px}
+.fc{display:flex;flex-direction:column;gap:6px;padding:28px;border-radius:16px;background:var(--mist);text-decoration:none;color:var(--ink);transition:background-color .2s}
+.fc:hover{background:#E6EAF0}
+.fc p{color:var(--mut)}
+.go{margin-top:auto;padding-top:14px;display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--navy)}
+.ar-w{transition:transform .2s}
+.fc:hover .ar-w,.ls a:hover .ar-w{transform:translateX(4px)}
+html[dir=rtl] .ar-w{transform:scaleX(-1)}
+html[dir=rtl] .fc:hover .ar-w,html[dir=rtl] .ls a:hover .ar-w{transform:scaleX(-1) translateX(4px)}
+.ls{list-style:none;margin:0;padding:0}
+.ls a{display:grid;grid-template-columns:10px minmax(0,2fr) minmax(0,3fr) 18px;gap:16px;align-items:start;padding:18px 12px;border-bottom:1px solid var(--rule);text-decoration:none;color:var(--mut);transition:background-color .2s}
+.ls a:hover{background:var(--mist)}
+.ls .pt{margin-top:8px}
+.ls b{font-weight:600;color:var(--navy);font-size:17px}
+.ls svg{color:var(--navy);margin-top:4px}
+.one{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,96px);align-items:center}
+.ph{margin:0;aspect-ratio:4/5;border-radius:16px;background:var(--steel);color:var(--soft);display:flex;flex-direction:column;justify-content:space-between;padding:24px}
+.ph b{display:block;color:#fff;font-weight:600;margin-bottom:4px}
+.ph figcaption{font-size:15px;line-height:1.5;max-width:26em}
+.onet>p{font-size:18px;color:var(--soft);max-width:32em}
+.pts{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:14px}
+.pts li{display:flex;gap:14px;align-items:baseline;font-size:17px}
+.pts .pt{transform:translateY(-1px)}
+.areas{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--g);align-items:center}
+.areas p{color:var(--mut);max-width:30em}
+.pins{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.pins li{display:flex;align-items:center;gap:10px;padding:12px 18px;border-radius:999px;background:#fff;color:var(--navy);font-weight:500;font-size:17px;white-space:nowrap}
+.ct{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,96px);align-items:start}
+.cti>p{font-size:18px;color:var(--mut);max-width:28em}
+.dir{margin:32px 0 0;display:grid;gap:18px}
+.dir dt{font-size:14px;font-weight:500;color:var(--mut)}
+.dir dd{margin:2px 0 0;font-size:22px;font-weight:600;color:var(--navy);white-space:nowrap}
+[data-phone]{unicode-bidi:isolate;white-space:nowrap}
+form{background:var(--mist);border-radius:16px;padding:clamp(20px,3vw,32px);display:grid;gap:18px}
+.r2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+label{display:block;font-size:15px;font-weight:500;color:var(--navy);margin-bottom:6px}
+label span{font-weight:400;color:var(--mut)}
+input,select,textarea{width:100%;min-height:48px;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:16px/1.4 var(--ff);transition:border-color .2s}
+textarea{min-height:132px;resize:vertical}
+input:hover,select:hover,textarea:hover{border-color:#9AA6B8}
+input:focus,select:focus,textarea:focus{border-color:var(--navy)}
+[aria-invalid=true]{border-color:#B42318}
+.err{color:#B42318;font-size:14px;margin-top:6px}
+.out{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px}
+.out pre{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.6 var(--ff);color:var(--ink);margin:10px 0 16px;padding:14px;background:var(--mist);border-radius:8px}
+.note{font-size:14px;color:var(--mut);margin-top:10px}
+.ft{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:clamp(32px,6vw,96px);align-items:start}
+.fl{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.fl svg{width:56px;height:56px}
+.fl .n{font-size:26px;font-weight:300;line-height:1.1}
+.fl .n b{font-weight:700}
+.fl .ar{margin:0;color:#fff;font-size:19px}
+.ft h3{font-size:15px;font-weight:500;color:var(--soft);margin-bottom:12px}
+.fn{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.fn a{display:inline-block;padding-block:6px;text-decoration:none;color:#fff}
+.fn a:hover{text-decoration:underline;text-underline-offset:5px}
+.fb{margin-top:56px;padding-top:24px;border-top:1px solid rgba(255,255,255,.16);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:14px;color:var(--soft)}
+html[lang=ar] body{line-height:1.75}
+html[lang=ar] h1,html[lang=ar] h2,html[lang=ar] h3{letter-spacing:0;line-height:1.35}
+html[lang=ar] .hl{line-height:1.3;font-size:clamp(36px,6vw,74px)}
+html[lang=ar] .hl .l{padding-bottom:.12em}
+html[lang=ar] .lead,html[lang=ar] .onet>p,html[lang=ar] .head p,html[lang=ar] .svh p,html[lang=ar] .cti>p{line-height:1.8}
+.anim #hm,.anim .hl,.anim .hero .r{visibility:hidden}
+@media (max-width:900px){.who,.sv,.one,.areas,.ct,.head{grid-template-columns:minmax(0,1fr)}.svh{position:static}.ph{max-width:420px}.ft{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fl{grid-column:1/-1}.menu{display:inline-flex}#nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;padding:8px max(5vw,16px) 20px;background:#fff;border-bottom:1px solid var(--rule)}#nav.open{display:flex}#nav a:not(.btn){padding-block:14px;border-bottom:1px solid var(--rule)}#nav .btn{margin-top:14px}}
+@media (max-width:760px){.rail{display:none}.steps{grid-template-columns:minmax(0,1fr)}.st{padding-inline-start:42px}.dot{position:absolute;inset-inline-start:0;top:0}html[lang=ar] .dot{top:4px}.st h3{margin-top:0}.st:not(:last-child)::after{content:"";position:absolute;inset-inline-start:10px;top:26px;bottom:calc(-1 * var(--g));width:2px;background:var(--line)}}
+@media (max-width:640px){.hgrid{grid-template-columns:minmax(0,1fr)}.hmark{order:-1}.hmark svg{width:88px;margin:0}.c3,.feat,.r2{grid-template-columns:minmax(0,1fr)}.ls a{grid-template-columns:10px minmax(0,1fr) 18px}.ls a>span{grid-column:2}.ls a>svg{grid-column:3;grid-row:1}.ft{grid-template-columns:minmax(0,1fr)}.logo{font-size:18px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="pm" viewBox="0 0 120 120"><rect x="26" y="14" width="18" height="92" rx="3" fill="currentColor"/><circle cx="74" cy="48" r="25" fill="none" stroke="currentColor" stroke-width="18"/><circle cx="74" cy="48" r="9" fill="#D9772F"/></symbol><symbol id="arw" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
+
+<header class="top">
+<div class="wrap bar">
+<a class="logo" href="#top" data-ta="aria-label|logoAl" aria-label="Prime Facilities, back to top"><svg aria-hidden="true"><use href="#pm"/></svg><span data-t="wm"><b>Prime</b> Facilities</span></a>
+<nav id="nav" data-ta="aria-label|navAl" aria-label="Main">
+<a href="#services" data-t="nSv">Services</a>
+<a href="#how" data-t="nHow">How it works</a>
+<a href="#areas" data-t="nAr">Areas</a>
+<a class="btn nv sm" href="#contact" data-t="nReq">Request a visit</a>
+</nav>
+<div class="tools">
+<button class="pill" type="button" id="lang" lang="ar">العربية</button>
+<button class="pill menu" type="button" aria-expanded="false" aria-controls="nav" data-t="menu">Menu</button>
+</div>
+</div>
+</header>
+
+<main>
+<section class="hero dk band" id="top" aria-labelledby="hero-h">
+<div class="wrap hgrid">
+<div>
+<h1 class="hl" id="hero-h"><span class="l"><span data-t="h1a">One call.</span></span> <span class="l"><span data-t="h1b">Every trade.</span></span> <span class="l"><span data-t="h1c">Fully accountable.</span></span></h1>
+<p class="lead r" data-t="lead">Maintenance, facilities management and construction for homes, buildings and businesses across Lebanon. One named contact runs your job from first message to sign-off.</p>
+<div class="acts r">
+<a class="btn cu" href="#contact" data-wa><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/></svg><span data-t="ctaWa">Message us on WhatsApp</span></a>
+<a class="btn gh" href="#contact" data-tel><span data-t="call">Call</span> <span data-phone dir="ltr">+961 XX XXX XXX</span></a>
+</div>
+<p class="ar r" id="tag" lang="ar" dir="rtl">عقارك. مسؤوليتنا.</p>
+</div>
+<div class="hmark">
+<svg id="hm" viewBox="0 0 120 120" role="img" data-ta="aria-label|markAl" aria-label="Prime Facilities mark: a letter P drawn around a copper point">
+<circle id="hm-ring" cx="74" cy="48" r="25" fill="none" stroke="#fff" stroke-width="18" stroke-dasharray="157.08" stroke-dashoffset="0" transform="rotate(180 74 48)"/>
+<rect id="hm-stem" x="26" y="14" width="18" height="92" rx="3" fill="#fff"/>
+<circle id="hm-dot" cx="74" cy="48" r="9" fill="#D9772F"/>
+</svg>
+</div>
+</div>
+</section>
+
+<section class="band" aria-labelledby="who-h">
+<div class="wrap who">
+<h2 id="who-h" data-t="whoH">Who calls us</h2>
+<div class="c3">
+<div><h3 data-t="w1h">Homes</h3><p data-t="w1p">Apartments, villas and mountain chalets. Repairs and upgrades, and someone on the ground when you live abroad, with photos of the work sent to you on WhatsApp.</p></div>
+<div><h3 data-t="w2h">Buildings</h3><p data-t="w2p">Building committees and owners. Generators, water tanks, pumps and common areas, looked after on a schedule instead of after a breakdown.</p></div>
+<div><h3 data-t="w3h">Businesses</h3><p data-t="w3p">Shops, offices, clinics, schools and restaurants. Work planned around your opening hours, with one person to call about all of it.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band mist" id="how" aria-labelledby="how-h">
+<div class="wrap">
+<div class="head">
+<h2 id="how-h" data-t="howH">You always know where your job is</h2>
+<p data-t="howP">Every update comes on WhatsApp from the person responsible for your job, and every job is in one of three states.</p>
+</div>
+<div class="trk" id="trk">
+<div class="rail" aria-hidden="true"><span class="fill"></span><span class="tok"></span></div>
+<ol class="steps">
+<li class="st s1"><span class="dot" aria-hidden="true"></span><h3 data-t="s1h">Request received</h3><p data-t="s1p">Send a message, photos or a voice note. Your contact confirms what's needed, books a visit and, after the inspection, sends a written quotation with their name on it.</p></li>
+<li class="st s2"><span class="dot" aria-hidden="true"></span><h3 data-t="s2h">Team on the way</h3><p data-t="s2p">You get the team's names and an arrival window. A copper point means someone is working on your job right now.</p></li>
+<li class="st s3"><span class="dot" aria-hidden="true"></span><h3 data-t="s3h">Completed and signed off</h3><p data-t="s3p">We walk you through the finished work. The job closes only when you sign off, and if something isn't right afterwards, we come back.</p></li>
+</ol>
+</div>
+</div>
+</section>
+
+<section class="band" id="services" aria-labelledby="sv-h">
+<div class="wrap sv">
+<div class="svh">
+<h2 id="sv-h" data-t="svH">Nine services. One contact.</h2>
+<p data-t="svP">Most property problems need more than one trade. A leak turns into a plaster job, then a paint job. We book the trades, check the work and answer for all of it.</p>
+</div>
+<div>
+<div class="feat">
+<a class="fc" href="#contact" data-svc="maint"><h3 data-t="f1h">Building maintenance</h3><p data-t="f1p">Plumbing, electrical, painting, waterproofing, air conditioning, generators and water pumps. Planned visits and urgent repairs.</p><span class="go"><span data-t="reqThis">Request this</span> <svg class="ar-w" width="18" height="18" aria-hidden="true"><use href="#arw"/></svg></span></a>
+<a class="fc" href="#contact" data-svc="fm"><h3 data-t="f2h">Facilities management</h3><p data-t="f2p">We run a property's upkeep for you: scheduled checks, coordinating every contractor and keeping a record of each job done.</p><span class="go"><span data-t="reqThis2">Request this</span> <svg class="ar-w" width="18" height="18" aria-hidden="true"><use href="#arw"/></svg></span></a>
+</div>
+<ul class="ls" id="ls"></ul>
+</div>
+</div>
+</section>
+
+<section class="band dk" aria-labelledby="one-h">
+<div class="wrap one">
+<figure class="ph">
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8h3.5l2-3h6l2 3h3.5v11h-17z"/><circle cx="12" cy="13" r="3.5"/></svg>
+<figcaption data-t="phC"><b>Photo, 4:5</b>A Prime Facilities site lead on a real job, in uniform, in daylight, looking at the work rather than the camera.</figcaption>
+</figure>
+<div class="onet">
+<h2 id="one-h" data-t="oneH">One name on every job</h2>
+<p data-t="oneP">You never chase three contractors. Your quotation names the person responsible, and that person stays with the job until you sign off.</p>
+<ul class="pts">
+<li><span class="pt" aria-hidden="true"></span><span data-t="o1">Their name and number are printed on your quotation.</span></li>
+<li><span class="pt" aria-hidden="true"></span><span data-t="o2">Every update comes from them, on WhatsApp, in Arabic or English.</span></li>
+<li><span class="pt" aria-hidden="true"></span><span data-t="o3">If something isn't right after sign-off, they come back to fix it.</span></li>
+</ul>
+</div>
+</div>
+</section>
+
+<section class="band mist" id="areas" aria-labelledby="ar-h">
+<div class="wrap areas">
+<div>
+<h2 id="ar-h" data-t="arH">Where we work</h2>
+<p data-t="arP">Tell us where the property is. We confirm the team and the timing before we quote, so you know when we can actually be there.</p>
+</div>
+<ul class="pins" id="pins"></ul>
+</div>
+</section>
+
+<section class="band" id="contact" aria-labelledby="ct-h">
+<div class="wrap ct">
+<div class="cti">
+<h2 id="ct-h" data-t="ctH">Your property. Our responsibility.</h2>
+<p data-t="ctP">Describe the job and we'll prepare a WhatsApp message for you to send. Photos help: add them once the chat is open.</p>
+<dl class="dir">
+<div><dt data-t="dWa">WhatsApp and calls</dt><dd><span data-phone dir="ltr">+961 XX XXX XXX</span></dd></div>
+<div><dt data-t="dLang">Languages</dt><dd data-t="dLangV">Arabic and English</dd></div>
+</dl>
+</div>
+<form id="rq" novalidate>
+<div class="r2">
+<div><label for="f-name" data-t="lName">Your name</label><input id="f-name" name="name" autocomplete="name"><p class="err" id="f-name-e" data-t="eName" hidden>Tell us who to ask for.</p></div>
+<div><label for="f-ph" data-t="lPh">Phone <span>(optional)</span></label><input id="f-ph" name="phone" type="tel" autocomplete="tel" inputmode="tel" dir="ltr"></div>
+</div>
+<div class="r2">
+<div><label for="f-svc" data-t="lSvc">Service</label><select id="f-svc" name="service"></select></div>
+<div><label for="f-area" data-t="lArea">Where is the property?</label><select id="f-area" name="area"></select></div>
+</div>
+<div><label for="f-det" data-t="lDet">What needs doing?</label><textarea id="f-det" name="details" data-ta="placeholder|detPh" placeholder="For example: water leaking through the bathroom ceiling of a 3rd floor apartment in Achrafieh since last week."></textarea><p class="err" id="f-det-e" data-t="eDet" hidden>A sentence or two is enough.</p></div>
+<div><button class="btn cu" type="submit" data-t="submit">Prepare WhatsApp message</button></div>
+<div class="out" id="out" hidden>
+<p data-t="ready"><b>Your message is ready.</b> Open WhatsApp to send it, or copy it.</p>
+<pre id="msg"></pre>
+<div class="acts"><a class="btn nv" id="wa" href="#" target="_blank" rel="noopener" data-t="openWa">Open WhatsApp</a><button class="btn ln" type="button" id="cp" data-t="copy">Copy message</button></div>
+<p class="note" id="cps" aria-live="polite"></p>
+</div>
+</form>
+</div>
+</section>
+</main>
+
+<footer class="band dk">
+<div class="wrap">
+<div class="ft">
+<div class="fl">
+<svg aria-hidden="true" style="color:#fff"><use href="#pm"/></svg>
+<div class="n" lang="en" dir="ltr"><b>Prime</b> Facilities</div>
+<p class="ar" lang="ar" dir="rtl">برايم فاسيليتيز</p>
+</div>
+<div><h3 data-t="fSv">Services</h3><ul class="fn"><li><a href="#services" data-t="fS1">Maintenance</a></li><li><a href="#services" data-t="fS2">Facilities management</a></li><li><a href="#services" data-t="fS3">Construction</a></li><li><a href="#services" data-t="fS4">Solar energy</a></li></ul></div>
+<div><h3 data-t="fCo">Company</h3><ul class="fn"><li><a href="#how" data-t="nHow2">How it works</a></li><li><a href="#areas" data-t="nAr2">Areas</a></li><li><a href="#contact" data-t="nReq2">Request a visit</a></li><li><a href="#contact" data-tel><span data-phone dir="ltr">+961 XX XXX XXX</span></a></li></ul></div>
+</div>
+<div class="fb"><span data-t="copy1">© 2026 Prime Facilities. Lebanon.</span><span data-t="copy2">The phone number is a placeholder until the business line is confirmed.</span></div>
+</div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+{
+const CFG = { phone: '', wa: '' }; // phone: '+961 …' as shown; wa: digits only, e.g. '9613…'
+const H = document.documentElement;
+const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const AR = {
+  logoAl: 'برايم فاسيليتيز، العودة إلى الأعلى', navAl: 'القائمة الرئيسية', markAl: 'شعار برايم فاسيليتيز: حرف P مرسوم حول نقطة نحاسية',
+  wm: '<b>برايم</b> فاسيليتيز', nSv: 'الخدمات', nHow: 'كيف نعمل', nAr: 'المناطق', nReq: 'اطلب زيارة', menu: 'القائمة',
+  h1a: 'اتصال واحد.', h1b: 'كل الاختصاصات.', h1c: 'مسؤولية كاملة.',
+  lead: 'صيانة وإدارة مرافق وأعمال بناء للمنازل والمباني والمؤسسات في كل لبنان. مسؤول واحد، باسمه، يتابع طلبك من أول رسالة حتى استلامك العمل.',
+  ctaWa: 'راسلنا على واتساب', call: 'اتصل',
+  whoH: 'مَن يتصل بنا',
+  w1h: 'المنازل', w1p: 'شقق وفلل وشاليهات في الجبل. تصليحات وتحسينات، وفريق على الأرض حين تكون مقيماً في الخارج، مع صور للأعمال نرسلها إليك على واتساب.',
+  w2h: 'المباني', w2p: 'لجان المباني والمالكون. المولّدات وخزانات المياه والمضخات والأقسام المشتركة، بصيانة مجدولة بدل انتظار الأعطال.',
+  w3h: 'المؤسسات', w3p: 'محال ومكاتب وعيادات ومدارس ومطاعم. أعمال مخطّطة حول ساعات عملك، وشخص واحد تتصل به بشأنها كلها.',
+  howH: 'تعرف دائماً أين وصل طلبك', howP: 'كل تحديث يصلك على واتساب من الشخص المسؤول عن طلبك، وكل طلب يمرّ بواحدة من ثلاث مراحل.',
+  s1h: 'تم استلام الطلب', s1p: 'أرسل رسالة أو صوراً أو رسالة صوتية. يؤكد لك المسؤول ما المطلوب ويحدد موعد الزيارة، وبعد المعاينة يرسل لك عرض سعر مكتوباً يحمل اسمه.',
+  s2h: 'الفريق في الطريق', s2p: 'تصلك أسماء أفراد الفريق والوقت المتوقع لوصولهم. النقطة النحاسية تعني أن هناك من يعمل على طلبك الآن.',
+  s3h: 'أُنجز العمل وتم التوقيع', s3p: 'نرافقك في جولة على العمل المنجز. لا يُغلق الطلب إلا بعد توقيعك، وإن ظهرت مشكلة لاحقاً نعود لإصلاحها.',
+  svH: 'تسع خدمات. مسؤول واحد.', svP: 'معظم مشاكل العقارات تحتاج أكثر من اختصاص. تسرّب المياه يتحوّل إلى أعمال تلييس، ثم إلى دهان. نحن ننسّق مع أصحاب الاختصاص، ونتحقق من العمل، ونتحمّل مسؤوليته كاملة.',
+  f1h: 'صيانة المباني', f1p: 'سباكة وكهرباء ودهان وعزل وتكييف ومولّدات ومضخات مياه. زيارات دورية وتصليحات طارئة.',
+  f2h: 'إدارة المرافق', f2p: 'نتولّى صيانة عقارك عنك: فحوصات مجدولة، وتنسيق مع كل المتعهدين، وسجلّ لكل عمل أُنجز.',
+  reqThis: 'اطلب هذه الخدمة', reqThis2: 'اطلب هذه الخدمة',
+  phC: '<b>صورة، 4:5</b>مسؤول موقع من برايم فاسيليتيز خلال عمل حقيقي، بلباس العمل وفي ضوء النهار، ينظر إلى العمل لا إلى الكاميرا.',
+  oneH: 'اسم واحد على كل طلب', oneP: 'لن تلاحق ثلاثة متعهدين بعد اليوم. عرض السعر يحمل اسم الشخص المسؤول، وهذا الشخص يبقى مع الطلب حتى توقيعك.',
+  o1: 'اسمه ورقمه مطبوعان على عرض السعر.', o2: 'كل تحديث يصلك منه على واتساب، بالعربية أو الإنكليزية.', o3: 'إن ظهر خلل بعد التوقيع، يعود لإصلاحه.',
+  arH: 'أين نعمل', arP: 'أخبرنا أين يقع العقار. نؤكد لك الفريق والتوقيت قبل تقديم عرض السعر، فتعرف متى يمكننا الوصول فعلاً.',
+  ctH: 'عقارك. مسؤوليتنا.', ctP: 'صِف العمل المطلوب وسنجهّز لك رسالة واتساب لترسلها. الصور تساعدنا: أضفها بعد فتح المحادثة.',
+  dWa: 'واتساب واتصالات', dLang: 'اللغات', dLangV: 'العربية والإنكليزية',
+  lName: 'اسمك', eName: 'أخبرنا باسمك لنعرف مَن نسأل عنه.', lPh: 'الهاتف <span>(اختياري)</span>', lSvc: 'الخدمة', lArea: 'أين يقع العقار؟',
+  lDet: 'ما العمل المطلوب؟', detPh: 'مثلاً: تسرّب مياه من سقف الحمّام في شقة في الطابق الثالث في الأشرفية منذ الأسبوع الماضي.', eDet: 'جملة أو جملتان تكفيان.',
+  submit: 'جهّز رسالة واتساب', ready: '<b>رسالتك جاهزة.</b> افتح واتساب لإرسالها، أو انسخها.', openWa: 'افتح واتساب', copy: 'انسخ الرسالة',
+  fSv: 'الخدمات', fS1: 'الصيانة', fS2: 'إدارة المرافق', fS3: 'البناء', fS4: 'الطاقة الشمسية',
+  fCo: 'الشركة', nHow2: 'كيف نعمل', nAr2: 'المناطق', nReq2: 'اطلب زيارة',
+  copy1: '© 2026 برايم فاسيليتيز. لبنان.', copy2: 'رقم الهاتف مؤقت إلى حين تأكيد خط الشركة.'
+};
+const UI = {
+  en: { title: 'Prime Facilities', svc0: 'Choose a service', area0: 'Choose an area', other: 'Something else', hello: 'Hello Prime Facilities,', name: n => `My name is ${n}.`, svc: 'Service', area: 'Area', det: 'Details', ph: 'My phone', copied: 'Copied. Paste it into WhatsApp.', blocked: 'Copying was blocked here. Select the message above and copy it.', tag: 'عقارك. مسؤوليتنا.', toggle: 'العربية', toggleLang: 'ar' },
+  ar: { title: 'برايم فاسيليتيز', svc0: 'اختر خدمة', area0: 'اختر منطقة', other: 'خدمة أخرى', hello: 'مرحباً برايم فاسيليتيز،', name: n => `اسمي ${n}.`, svc: 'الخدمة', area: 'المنطقة', det: 'التفاصيل', ph: 'رقم هاتفي', copied: 'تم النسخ. الصقها في واتساب.', blocked: 'تعذّر النسخ هنا. حدّد الرسالة أعلاه وانسخها.', tag: 'Your Property. Our Responsibility.', toggle: 'English', toggleLang: 'en' }
+};
+const SERVICES = [
+  { id: 'maint', feat: 1, en: ['Building maintenance'], ar: ['صيانة المباني'] },
+  { id: 'fm', feat: 1, en: ['Facilities management'], ar: ['إدارة المرافق'] },
+  { id: 'build', en: ['Construction and renovation', 'From one room to a full fit-out, with a single site lead.'], ar: ['البناء والترميم', 'من غرفة واحدة إلى تجهيز كامل، بإشراف مسؤول موقع واحد.'] },
+  { id: 'eng', en: ['Engineering solutions', 'Assessments, design and supervision for structural, electrical and mechanical work.'], ar: ['الحلول الهندسية', 'كشوفات وتصاميم وإشراف على الأعمال الإنشائية والكهربائية والميكانيكية.'] },
+  { id: 'solar', en: ['Solar energy', 'Panel and battery systems sized to your actual load, installed and maintained.'], ar: ['الطاقة الشمسية', 'أنظمة ألواح وبطاريات بحجم استهلاكك الفعلي، مع التركيب والصيانة.'] },
+  { id: 'prefab', en: ['Prefab houses, chalets and modular units', 'Units delivered and assembled on prepared ground.'], ar: ['البيوت الجاهزة والشاليهات والوحدات المسبقة الصنع', 'وحدات تُسلَّم وتُركَّب على أرض مجهّزة.'] },
+  { id: 'garden', en: ['Garden and landscaping', 'Design, planting, irrigation and regular upkeep.'], ar: ['الحدائق وتنسيقها', 'تصميم وزراعة وريّ وصيانة دورية.'] },
+  { id: 'civil', en: ['Roads, civil works and earthworks', 'Access roads, retaining walls, excavation and site preparation.'], ar: ['الطرقات والأعمال المدنية والحفريات', 'طرقات وصول وجدران دعم وحفريات وتجهيز مواقع.'] },
+  { id: 'supply', en: ['Materials, transport and equipment', 'Building materials, haulage and equipment hire.'], ar: ['المواد والنقل والمعدات', 'مواد بناء ونقل وتأجير معدات.'] }
+];
+const AREAS = [['beirut', 'Beirut', 'بيروت'], ['ml', 'Mount Lebanon', 'جبل لبنان'], ['north', 'North', 'الشمال'], ['akkar', 'Akkar', 'عكار'], ['bekaa', 'Bekaa', 'البقاع'], ['bh', 'Baalbek-Hermel', 'بعلبك الهرمل'], ['south', 'South', 'الجنوب'], ['nab', 'Nabatieh', 'النبطية']];
+
+const EN = {};
+$$('[data-t]').forEach(el => { EN[el.dataset.t] = el.innerHTML; });
+$$('[data-ta]').forEach(el => { const [a, k] = el.dataset.ta.split('|'); EN[k] = el.getAttribute(a); });
+
+const svcSel = $('#f-svc'), areaSel = $('#f-area'), out = $('#out'), msg = $('#msg'), cps = $('#cps'), tag = $('#tag'), langBtn = $('#lang');
+let lang = H.lang === 'ar' ? 'ar' : 'en';
+
+function renderLists() {
+  const L = lang === 'ar' ? 2 : 1, u = UI[lang];
+  $('#ls').innerHTML = SERVICES.filter(s => !s.feat).map(s => `<li><a href="#contact" data-svc="${s.id}"><span class="pt" aria-hidden="true"></span><b>${esc(s[lang][0])}</b><span>${esc(s[lang][1])}</span><svg class="ar-w" width="18" height="18" aria-hidden="true"><use href="#arw"/></svg></a></li>`).join('');
+  $('#pins').innerHTML = AREAS.map(a => `<li><span class="pt" aria-hidden="true"></span>${esc(a[L])}</li>`).join('');
+  const sv = svcSel.value, av = areaSel.value;
+  svcSel.innerHTML = `<option value="">${esc(u.svc0)}</option>` + SERVICES.map(s => `<option value="${s.id}">${esc(s[lang][0])}</option>`).join('') + `<option value="other">${esc(u.other)}</option>`;
+  areaSel.innerHTML = `<option value="">${esc(u.area0)}</option>` + AREAS.map(a => `<option value="${a[0]}">${esc(a[L])}</option>`).join('');
+  svcSel.value = sv; areaSel.value = av;
+}
+
+function setLang(l) {
+  lang = l;
+  const D = l === 'ar' ? AR : EN, u = UI[l];
+  H.lang = l; H.dir = l === 'ar' ? 'rtl' : 'ltr';
+  $$('[data-t]').forEach(el => { const v = D[el.dataset.t]; if (v != null) el.innerHTML = v; });
+  $$('[data-ta]').forEach(el => { const [a, k] = el.dataset.ta.split('|'); if (D[k] != null) el.setAttribute(a, D[k]); });
+  tag.textContent = u.tag; tag.lang = l === 'ar' ? 'en' : 'ar'; tag.dir = l === 'ar' ? 'ltr' : 'rtl'; tag.classList.toggle('lat', l === 'ar');
+  langBtn.textContent = u.toggle; langBtn.lang = u.toggleLang;
+  document.title = u.title;
+  out.hidden = true;
+  renderLists();
+  setPhones();
+  try { localStorage.setItem('pf-lang', l); } catch (e) {}
+  if (window.ScrollTrigger) ScrollTrigger.refresh();
+}
+
+function setPhones() {
+  $$('[data-phone]').forEach(e => { e.textContent = CFG.phone || '+961 XX XXX XXX'; });
+  $$('[data-tel]').forEach(a => { if (CFG.phone) a.href = 'tel:' + CFG.phone.replace(/\s/g, ''); });
+  $$('[data-wa]').forEach(a => { if (CFG.wa) { a.href = 'https://wa.me/' + CFG.wa; a.target = '_blank'; a.rel = 'noopener'; } });
+}
+
+langBtn.addEventListener('click', () => setLang(lang === 'ar' ? 'en' : 'ar'));
+if (lang === 'ar') setLang('ar'); else { renderLists(); setPhones(); }
+
+const mb = $('.menu'), nav = $('#nav');
+const setMenu = o => { mb.setAttribute('aria-expanded', String(o)); nav.classList.toggle('open', o); };
+mb.addEventListener('click', () => setMenu(mb.getAttribute('aria-expanded') !== 'true'));
+nav.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); mb.focus(); } });
+document.addEventListener('click', e => { const a = e.target.closest('[data-svc]'); if (a) svcSel.value = a.dataset.svc; });
+
+const val = id => document.getElementById(id).value.trim();
+const label = sel => sel.value ? sel.selectedOptions[0].textContent : '';
+$('#rq').addEventListener('submit', e => {
+  e.preventDefault();
+  let first = null;
+  for (const id of ['f-name', 'f-det']) {
+    const bad = !val(id);
+    document.getElementById(id).setAttribute('aria-invalid', String(bad));
+    document.getElementById(id + '-e').hidden = !bad;
+    if (bad && !first) first = document.getElementById(id);
+  }
+  if (first) { first.focus(); return; }
+  const u = UI[lang];
+  const t = [u.hello, u.name(val('f-name')),
+    label(svcSel) && `${u.svc}: ${label(svcSel)}`, label(areaSel) && `${u.area}: ${label(areaSel)}`,
+    `${u.det}: ${val('f-det')}`, val('f-ph') && `${u.ph}: ${val('f-ph')}`].filter(Boolean).join('\n');
+  msg.textContent = t;
+  msg.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  $('#wa').href = 'https://wa.me/' + (CFG.wa || '') + '?text=' + encodeURIComponent(t);
+  cps.textContent = '';
+  out.hidden = false;
+  out.scrollIntoView({ block: 'nearest' });
+});
+$('#cp').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(msg.textContent); cps.textContent = UI[lang].copied; }
+  catch (e) { cps.textContent = UI[lang].blocked; }
+});
+
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (window.gsap && !reduce) {
+  try {
+    const run = () => {
+      const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+      tl.from('#hm-dot', { scale: 0, svgOrigin: '74 48', duration: .55 })
+        .from('#hm-ring', { strokeDashoffset: 157.08, duration: .85, ease: 'power2.inOut' }, '+=.05')
+        .from('#hm-stem', { scaleY: 0, svgOrigin: '35 14', duration: .55 }, '-=.35')
+        .from('.hl .l > span', { yPercent: 110, duration: .7, stagger: .09 }, '-=.4')
+        .from('.hero .r', { autoAlpha: 0, y: 12, duration: .5, stagger: .07 }, '-=.45');
+      H.classList.remove('anim');
+    };
+    Promise.race([document.fonts ? document.fonts.ready : null, new Promise(r => setTimeout(r, 700))]).then(run, run);
+    if (window.ScrollTrigger) {
+      gsap.registerPlugin(ScrollTrigger);
+      gsap.matchMedia().add('(min-width: 761px)', () => {
+        gsap.fromTo('#trk', { '--p': 0 }, { '--p': 1, ease: 'none', scrollTrigger: { trigger: '#trk', start: 'top 80%', end: 'bottom 45%', scrub: .6 } });
+      });
+    }
+  } catch (err) { H.classList.remove('anim'); }
+} else {
+  H.classList.remove('anim');
+}
+}
+</script>
+</body>
+</html>
