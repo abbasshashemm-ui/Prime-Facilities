@@ -700,7 +700,7 @@ function onPick(id, pt) {
 }
 function onHover(id) { hs.querySelectorAll('.hp').forEach(b => b.classList.toggle('hov', b.dataset.part === id)); }
 function mount3d(m, intro) {
-  const api = m.createScene(stage, { gsap: window.gsap, calm: reduce, shadows: !PHONE, frame: () => ({ margin: phoneMQ.matches ? .95 : .92, lift: 0 }), still: /[?&]still\b/.test(location.search), onFrame: placePins, onPick, onHover, onLost: () => { stage.classList.remove('is3d'); HERO.api = null; placeStill(); } });
+  const api = m.createScene(stage, { gsap: window.gsap, calm: reduce, frame: () => ({ margin: phoneMQ.matches ? .95 : .92, lift: 0 }), still: /[?&]still\b/.test(location.search), onFrame: placePins, onPick, onHover, onLost: () => { stage.classList.remove('is3d'); HERO.api = null; placeStill(); } });
   HERO.api = api;
   api.story(Math.max(0, HERO.stage), true);
   if (HERO.part) api.select(HERO.part);

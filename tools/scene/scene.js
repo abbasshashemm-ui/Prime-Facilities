@@ -32,8 +32,8 @@ export function createScene(host, opt = {}) {
   const renderer = new WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: !!opt.still, powerPreference: 'low-power' });
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, small ? 2 : 1.75));
   renderer.outputColorSpace = SRGBColorSpace;
-  // shadows cost a second render pass; the page turns them off on phones
-  renderer.shadowMap.enabled = opt.shadows !== false;
+  // the street is drawn without cast shadows (flat, illustrated look); pass shadows: true to bring them back
+  renderer.shadowMap.enabled = opt.shadows === true;
   renderer.shadowMap.type = PCFSoftShadowMap;
   renderer.shadowMap.autoUpdate = true;
   const cv = renderer.domElement;
