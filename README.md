@@ -27,11 +27,12 @@ cd tools/scene
 npm ci
 npm run build        # writes assets/scene.js
 npm run poster       # re-renders the stills and prints a new POSE line to paste into index.html (needs Playwright)
-npm run vignettes    # re-renders the two job-thread photos in assets/v. The service and "Who calls us" images in assets/p are generated model images cut out of their navy background with rembg (bria-rmbg keeps the navy plinths; run one image per process, it runs out of memory on a batch), trimmed and centred on transparent 4:3 WebPs: 400x300 for services, 1200x900 for Who calls us
 npm run map-data     # only if the border data changes: writes lebanon.json
 ```
 
-Run `npm run poster` and `npm run vignettes` after any change to the model, its colours or its camera, or the stills, close-ups and hotspots will drift from the live 3D. The close-up crops are listed in `tools/scene/vignettes.js`.
+Run `npm run poster` after any change to the model, its colours or its camera, or the stills and hotspots will drift from the live 3D.
+
+The images in `assets/p` (services, Who calls us) and `assets/v` (job-thread photos) are generated model images, not renders of the 3D street. `assets/p` images are cut out of their navy background with rembg (`bria-rmbg` keeps the navy plinths; run one image per process, as a batch runs out of memory), then trimmed and centred on transparent 4:3 WebPs: 400x300 for services, 1200x900 for Who calls us. `assets/v` images keep their background: 960x720 WebP. The van photo is mirrored so the van is in the right-hand lane.
 
 Map border: Natural Earth 1:10m (public domain), via the world-atlas package. Area posts sit at each governorate's main town (`AREA_LL` in `index.html`). Add coordinates there for any new area.
 
