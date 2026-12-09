@@ -4,15 +4,16 @@
 import {
   WebGLRenderer, Scene, PerspectiveCamera, Group, Mesh, BoxGeometry, CylinderGeometry,
   IcosahedronGeometry, CircleGeometry, SphereGeometry, PlaneGeometry, MeshLambertMaterial, ShadowMaterial, Box3,
-  HemisphereLight, DirectionalLight, Shape, ExtrudeGeometry, Vector3, Vector2, Raycaster, PCFSoftShadowMap, SRGBColorSpace
+  HemisphereLight, DirectionalLight, Shape, ExtrudeGeometry, Vector3, Vector2, Raycaster, PCFSoftShadowMap, SRGBColorSpace, Matrix4
 } from 'three';
+import { mergeVertices } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import LEBANON from './lebanon.json';
 
 const C = {
-  slab: 0x1a3460, dirt: 0xb9ad94, mound: 0xa99c82, road: 0x3d4149, walk: 0xbdbdb8, paint: 0xe8e8e3,
+  slab: 0x1a3460, board: 0xd3cfc6, dirt: 0xb9ad94, mound: 0xa99c82, road: 0x5b5f66, walk: 0xbdbdb8, paint: 0xe8e8e3,
   bldg: 0xe4dfd3, band: 0xf3f0e9, win: 0x3b4658, lit: 0xc5d0dc, rail: 0x9a9fa6,
   white: 0xf1f0ec, pale: 0xdddcd7, concrete: 0xc6c5c0, steel: 0x9a9fa6, dark: 0x3a3e45,
-  tree: 0x8e9c85, tree2: 0x9daa92, trunk: 0x8a8378, lawn: 0xa7b298, pool: 0xa9c6cd,
+  tree: 0x87a07a, tree2: 0x95ab86, trunk: 0x8a8378, lawn: 0xa7b298, pool: 0xa9c6cd,
   roof: 0x5f646c, pv: 0x2c3b53, damp: 0x8f8675, yellow: 0xd6cfba, chalet: 0xece8df
 };
 const FH = 1.3, NF = 5;
@@ -55,11 +56,58 @@ export function createScene(host, opt = {}) {
 
   // materials: one per colour per part, so a part can be lit up on its own
   const mats = new Map(), partMats = new Map(), partMeshes = new Map();
+  // Surface finish, drawn in the shader in model space so it stays put when the model turns:
+  // stone coursing on walls, a fine grain like card, sand and flock, and a soft shade where
+  // walls meet the ground. s: stone, g: grain strength, f: grain scale, a: contact shade.
+  const FIN = {
+    [C.bldg]: { s: 1, g: .07, f: 22 }, [C.chalet]: { s: 1, g: .07, f: 22 },
+    [C.dirt]: { g: .2, f: 34 }, [C.mound]: { g: .24, f: 30 }, [C.lawn]: { g: .26, f: 38 },
+    [C.road]: { g: .14, f: 46 }, [C.walk]: { g: .08, f: 30 }, [C.board]: { g: .06, f: 26 },
+    [C.tree]: { g: .34, f: 9 }, [C.tree2]: { g: .34, f: 9 }, [C.slab]: { g: .03, f: 20, a: 0 }
+  };
+  const RINV = { value: new Matrix4() };
+  const finish = (m, c) => {
+    const o = Object.assign({ s: 0, g: .05, f: 24, a: 1 }, FIN[c]);
+    m.onBeforeCompile = sh => {
+      Object.assign(sh.uniforms, { uInv: RINV, uS: { value: o.s }, uG: { value: o.g }, uF: { value: o.f }, uA: { value: o.a } });
+      sh.vertexShader = sh.vertexShader
+        .replace('#include <common>', '#include <common>\nuniform mat4 uInv;\nvarying vec3 vP;\nvarying vec3 vN;')
+        .replace('#include <project_vertex>', '#include <project_vertex>\nvP = (uInv * modelMatrix * vec4(transformed, 1.0)).xyz;\nvN = normalize(mat3(uInv) * mat3(modelMatrix) * objectNormal);');
+      sh.fragmentShader = sh.fragmentShader
+        .replace('#include <common>', `#include <common>
+uniform float uS, uG, uF, uA;
+varying vec3 vP;
+varying vec3 vN;
+float h31(vec3 p) { p = fract(p * .3183099 + .1); p *= 17.; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
+float vn(vec3 x) {
+  vec3 i = floor(x), f = fract(x); f = f * f * (3. - 2. * f);
+  return mix(mix(mix(h31(i), h31(i + vec3(1, 0, 0)), f.x), mix(h31(i + vec3(0, 1, 0)), h31(i + vec3(1, 1, 0)), f.x), f.y),
+             mix(mix(h31(i + vec3(0, 0, 1)), h31(i + vec3(1, 0, 1)), f.x), mix(h31(i + vec3(0, 1, 1)), h31(i + vec3(1, 1, 1)), f.x), f.y), f.z);
+}`)
+        .replace('#include <color_fragment>', `#include <color_fragment>
+{
+  float g = vn(vP * uF) * .6 + vn(vP * uF * 2.7) * .4;
+  float k = 1. + (g - .5) * uG;
+  vec3 n = abs(vN);
+  if (uS > .5 && n.y < .5) {
+    float u = n.x > n.z ? vP.z : vP.x;
+    float row = floor(vP.y / .217);
+    float uu = u / .54 + mod(row, 2.) * .5;
+    float line = max(smoothstep(.465, .5, abs(fract(uu) - .5)), smoothstep(.43, .5, abs(fract(vP.y / .217) - .5)));
+    k *= (1. - line * .13) * (1. + (h31(vec3(floor(uu), row, 3.)) - .5) * .06);
+  }
+  if (uA > .5 && n.y < .5) k *= mix(.8, 1., smoothstep(0., .5, vP.y));
+  diffuseColor.rgb *= k;
+}`);
+    };
+    m.customProgramCacheKey = () => 'pf-finish';
+  };
   const mat = (c, part, extra) => {
     const k = c + '|' + (part || '') + (extra ? '|f' : '');
     let m = mats.get(k);
     if (!m) {
       m = new MeshLambertMaterial({ color: c, flatShading: !!extra });
+      finish(m, c);
       mats.set(k, m);
       if (part) { if (!partMats.has(part)) partMats.set(part, new Set()); partMats.get(part).add(m); }
     }
@@ -83,14 +131,23 @@ export function createScene(host, opt = {}) {
   const tree = (p, x, z, s, part, c = C.tree) => {
     const g = new Group(); g.position.set(x, 0, z); p.add(g);
     cyl(g, .07 * s, .7 * s, C.trunk, 0, 0, 0, part, 6);
-    const crown = new Mesh(new IcosahedronGeometry(.62 * s, 2), mat(c, part));
+    let cg = new IcosahedronGeometry(.62 * s, 3); cg.deleteAttribute('normal'); cg.deleteAttribute('uv'); cg = mergeVertices(cg);
+    const cp = cg.attributes.position, cv = new Vector3(), ph = x * 1.7 + z * 2.3;
+    for (let i = 0; i < cp.count; i++) {
+      cv.fromBufferAttribute(cp, i); const n = cv.clone().normalize();
+      cv.multiplyScalar(1 + .1 * Math.sin(n.x * 5.1 + ph) * Math.sin(n.y * 4.3 + 1.7) * Math.sin(n.z * 4.7 + ph * .5) + .05 * Math.sin(n.x * 11 + n.z * 9 + ph));
+      cp.setXYZ(i, cv.x, cv.y, cv.z);
+    }
+    cg.computeVertexNormals();
+    const crown = new Mesh(cg, mat(c, part));
     crown.position.y = 1.15 * s; crown.scale.set(1, 1.18, 1); add(g, crown, part);
     return g;
   };
 
   // ---- base: the model's plinth, street and pavement
   const base = new Group(); root.add(base);
-  box(base, 24, .7, 13.8, C.slab, 0, -.7, .8, null, { cast: false });
+  box(base, 24.3, .62, 14.1, C.slab, 0, -.82, .8, null, { cast: false });
+  box(base, 24, .14, 13.8, C.board, 0, -.14, .8, null, { cast: false });
   box(base, 24, .03, 2.4, C.road, 0, 0, 5.8, 'civil', { cast: false });
   box(base, 24, .06, .7, C.walk, 0, 0, 4.25, 'civil', { cast: false });
   box(base, 24, .06, .55, C.walk, 0, 0, 7.3, 'civil', { cast: false });
@@ -110,8 +167,9 @@ export function createScene(host, opt = {}) {
       const leak = f === 2 && x === 2.1;
       const lit = LIT.has(f + ':' + i);
       box(g, f === 0 ? 1.1 : .86, f === 0 ? .9 : .78, .06, lit ? C.lit : C.win, x, f === 0 ? .2 : .3, 2.5, leak ? 'maintenance' : null);
+      if (f > 0) box(g, .98, .05, .12, C.band, x, .25, 2.53);
     });
-    [-1.6, 0, 1.6].forEach((z, i) => box(g, .06, .78, .86, LIT.has('s' + f + ':' + i) ? C.lit : C.win, 3, .3, z));
+    [-1.6, 0, 1.6].forEach((z, i) => { box(g, .06, .78, .86, LIT.has('s' + f + ':' + i) ? C.lit : C.win, 3, .3, z); box(g, .12, .05, .98, C.band, 3.03, .25, z); });
     if (f > 0) {
       box(g, 3.1, .08, .6, C.band, 0, 0, 2.8);
       box(g, 3.1, .42, .04, C.rail, 0, .08, 3.08);
@@ -332,6 +390,7 @@ export function createScene(host, opt = {}) {
     yaw = Math.abs(dy) < 1e-4 ? yawT : yaw + dy * (drag ? .35 : .1);
     root.rotation.y = yaw;
     root.updateMatrixWorld();
+    RINV.value.copy(root.matrixWorld).invert();
     renderer.render(scene, cam);
     if (opt.onFrame) opt.onFrame(anchors());
     if (yaw !== yawT || busy > 0) invalidate();
