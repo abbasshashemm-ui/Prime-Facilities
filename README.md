@@ -27,7 +27,7 @@ cd tools/scene
 npm ci
 npm run build        # writes assets/scene.js
 npm run poster       # re-renders the stills and prints a new POSE line to paste into index.html (needs Playwright)
-npm run vignettes    # re-renders the close-ups in assets/v (service rows, Who calls us, the example job thread)
+npm run vignettes    # re-renders the close-ups in assets/v (service rows, the example job thread). The "Who calls us" tiles in assets/p are generated images, 4:3, cropped to 1200x900 WebP
 npm run map-data     # only if the border data changes: writes lebanon.json
 ```
 

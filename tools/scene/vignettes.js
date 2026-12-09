@@ -1,6 +1,6 @@
 // Renders close-ups of the hero street, used as the page's illustrations:
-// one per service (catalogue rows), three for "Who calls us" and three for the
-// example job thread. Needs Playwright with Chromium.  Run: npm run vignettes
+// one per service (catalogue rows) and two for the example job thread.
+// The "Who calls us" tiles are separate images in assets/p. Needs Playwright with Chromium.  Run: npm run vignettes
 const http = require('http'), fs = require('fs'), path = require('path');
 const { chromium } = require('playwright');
 const sharp = require('sharp');
@@ -21,9 +21,6 @@ const SHOTS = {
   transport: { f: 'transport', m: .72 },
   prefab: { f: 'prefab', m: .8 },
   gardens: { f: 'gardens', m: .88, s: 0 },
-  home: { f: ['prefab', 'gardens'], m: 1, s: 0 },
-  bldg: { f: [-3.2, 0, -3.6, 4.2, 7.4, 2.4], m: 1.02, s: 2 },
-  shop: { f: [-3.1, 0, .6, 3.1, 2.6, 3.4], m: .9, s: 2 },
   j1: { f: [.4, 0, 3.6, 6.2, 2.2, 7.4], m: .86, s: 1 },
   j2: { f: [-.4, 1.2, 1.2, 3.4, 4.4, 2.8], m: .82, s: 2 }
 };
