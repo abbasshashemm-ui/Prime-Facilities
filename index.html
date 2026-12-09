@@ -845,11 +845,20 @@ if (STILL) {
         .fromTo('#job', { autoAlpha: 0, y: 8 }, { autoAlpha: 1, y: 0, duration: .45, ease: 'power2.out', immediateRender: false }, '-=.2')
         .add(() => { gsap.set(pin, { clearProps: 'transform' }); placePins(HERO.api ? HERO.api.anchors() : HERO.an); playStory(); });
       gsap.set('#job', { autoAlpha: 0 });
+      // First load of a visit, opened at the top: the mark draws in the middle of the screen, then settles into place.
+      let big = scrollY < 40 && !location.hash;
+      try { big = big && !sessionStorage.getItem('pf-intro'); sessionStorage.setItem('pf-intro', '1'); } catch (e) {}
+      if (big) {
+        const top = Math.max($('header').getBoundingClientRect().bottom, hr.top), bot = Math.min(innerHeight, hr.bottom);
+        const sz = Math.max(mk.width, Math.min(128, innerWidth * .28));
+        gsap.set('#hm', { x: innerWidth / 2 - (mk.left + mk.width / 2), y: (top + bot) / 2 - (mk.top + mk.height / 2), scale: sz / mk.width, transformOrigin: '50% 50%' });
+      }
       const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
       tl.from('#hm-dot', { scale: 0, svgOrigin: '74 48', duration: .5 })
         .from('#hm-ring', { strokeDashoffset: 157.08, duration: .75, ease: 'power2.inOut' }, '+=.05')
-        .from('#hm-stem', { scaleY: 0, svgOrigin: '35 14', duration: .5 }, '-=.3')
-        .from('.hl .l > span', { yPercent: 110, duration: .7, stagger: .08 }, '-=.35');
+        .from('#hm-stem', { scaleY: 0, svgOrigin: '35 14', duration: .5 }, '-=.3');
+      if (big) tl.to('#hm', { x: 0, y: 0, scale: 1, duration: .85, ease: 'power3.inOut', clearProps: 'transform' }, '+=.15');
+      tl.from('.hl .l > span', { yPercent: 110, duration: .7, stagger: .08 }, big ? '-=.3' : '-=.35');
       if (api) api.intro(tl, '-=.55'); else tl.from('.pst', { autoAlpha: 0, y: 24, duration: .7 }, '-=.55');
       tl.from('.hero .r', { autoAlpha: 0, y: 12, duration: .5, stagger: .07 }, api ? '-=1.4' : '-=.5');
       if (hr.top + by < innerHeight - 40 && pa) {
