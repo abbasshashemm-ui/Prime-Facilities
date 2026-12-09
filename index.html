@@ -4,7 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Prime Facilities</title>
-<meta name="claude:search" content="A bilingual English and Arabic one-page website for Prime Facilities, a property maintenance, facilities management and construction company in Lebanon. Visitors switch between English and right-to-left Arabic, read the services, see how a job moves from request to sign-off, check the areas served and prepare a WhatsApp message with a short request form. Deep navy and white, with one copper dot taken from the P logo, which draws itself in an animated hero. Also a landing page, company homepage or service business site.">
+<meta name="description" content="Maintenance, facilities management and construction for homes, buildings and businesses across Lebanon. One call, one named contact, every trade.">
+<meta name="theme-color" content="#10264A">
+<link rel="canonical" href="https://prime-facilities.vercel.app/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Prime Facilities">
+<meta property="og:title" content="Prime Facilities | برايم فاسيليتيز">
+<meta property="og:description" content="One call. Every trade. Fully accountable. Maintenance, facilities management and construction across Lebanon. عقارك. مسؤوليتنا.">
+<meta property="og:url" content="https://prime-facilities.vercel.app/">
+<meta property="og:image" content="https://prime-facilities.vercel.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Prime Facilities logo, a P with a copper point, with the line One call. Every trade. Fully accountable.">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ar_LB">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
@@ -59,8 +76,19 @@ a{color:inherit}
 .pill{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1.5px solid var(--line);border-radius:999px;background:#fff;color:var(--navy);font:500 15px var(--ff);cursor:pointer;transition:border-color .2s,background-color .2s}
 .pill:hover{border-color:var(--navy);background:var(--mist)}
 .menu{display:none}
-.hgrid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:var(--g);align-items:center}
-.hl{font-size:clamp(36px,6.4vw,80px);line-height:1.02;letter-spacing:-.025em;margin-bottom:28px}
+.hero{position:relative;padding-top:clamp(40px,5vw,72px);padding-inline:max(5vw,16px)}
+.hgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:var(--g);align-items:end}
+.htext{padding-bottom:clamp(56px,7vw,104px)}
+.hmk{display:block;width:clamp(64px,6vw,84px);height:auto;margin-bottom:28px;overflow:visible}
+.scene{position:relative;width:100%;max-width:680px;aspect-ratio:640/560;justify-self:end}
+.scene>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.job{position:absolute;right:0;bottom:51.8%;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:12px;background:#fff;color:var(--navy);font-size:14px;line-height:1.35;white-space:nowrap;box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.job b{display:block;font-weight:600}
+.job small{display:block;font-size:13px;color:var(--mut)}
+.scene .job{max-width:100%}
+@media (max-width:1000px){.job{font-size:13px;padding:8px 12px;gap:8px}.job small{font-size:12px}}
+.fly{position:absolute;left:0;top:0;z-index:3;border-radius:50%;background:var(--cu);pointer-events:none;visibility:hidden}
+.hl{font-size:clamp(36px,5vw,68px);line-height:1.02;letter-spacing:-.025em;margin-bottom:28px}
 .hl .l{display:block;overflow:hidden;padding-bottom:.06em}
 .hl .l>span{display:inline-block}
 .lead{font-size:clamp(17px,1.4vw,19px);color:var(--soft);max-width:34em;margin-bottom:32px}
@@ -69,7 +97,6 @@ a{color:inherit}
 .ar.lat{font-family:var(--ff);font-weight:500;font-size:19px}
 html[dir=ltr] .ar{text-align:left}
 html[dir=rtl] .ar{text-align:right}
-.hmark svg{display:block;width:100%;max-width:400px;margin-inline:auto;overflow:visible}
 .who{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:var(--g)}
 .c3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--g)}
 .c3>div{border-top:2px solid var(--navy);padding-top:18px}
@@ -150,13 +177,13 @@ input:focus,select:focus,textarea:focus{border-color:var(--navy)}
 .fb{margin-top:56px;padding-top:24px;border-top:1px solid rgba(255,255,255,.16);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:14px;color:var(--soft)}
 html[lang=ar] body{line-height:1.75}
 html[lang=ar] h1,html[lang=ar] h2,html[lang=ar] h3{letter-spacing:0;line-height:1.35}
-html[lang=ar] .hl{line-height:1.3;font-size:clamp(36px,6vw,74px)}
+html[lang=ar] .hl{line-height:1.3;font-size:clamp(36px,4.8vw,66px)}
 html[lang=ar] .hl .l{padding-bottom:.12em}
 html[lang=ar] .lead,html[lang=ar] .onet>p,html[lang=ar] .head p,html[lang=ar] .svh p,html[lang=ar] .cti>p{line-height:1.8}
-.anim #hm,.anim .hl,.anim .hero .r{visibility:hidden}
+.anim #hm,.anim .hl,.anim .hero .r,.anim .sl,.anim #job,.anim .jb{visibility:hidden}
 @media (max-width:900px){.who,.sv,.one,.areas,.ct,.head{grid-template-columns:minmax(0,1fr)}.svh{position:static}.ph{max-width:420px}.ft{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fl{grid-column:1/-1}.menu{display:inline-flex}#nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;padding:8px max(5vw,16px) 20px;background:#fff;border-bottom:1px solid var(--rule)}#nav.open{display:flex}#nav a:not(.btn){padding-block:14px;border-bottom:1px solid var(--rule)}#nav .btn{margin-top:14px}}
 @media (max-width:760px){.rail{display:none}.steps{grid-template-columns:minmax(0,1fr)}.st{padding-inline-start:42px}.dot{position:absolute;inset-inline-start:0;top:0}html[lang=ar] .dot{top:4px}.st h3{margin-top:0}.st:not(:last-child)::after{content:"";position:absolute;inset-inline-start:10px;top:26px;bottom:calc(-1 * var(--g));width:2px;background:var(--line)}}
-@media (max-width:640px){.hgrid{grid-template-columns:minmax(0,1fr)}.hmark{order:-1}.hmark svg{width:88px;margin:0}.c3,.feat,.r2{grid-template-columns:minmax(0,1fr)}.ls a{grid-template-columns:10px minmax(0,1fr) 18px}.ls a>span{grid-column:2}.ls a>svg{grid-column:3;grid-row:1}.ft{grid-template-columns:minmax(0,1fr)}.logo{font-size:18px}}
+@media (max-width:640px){.hgrid{grid-template-columns:minmax(0,1fr)}.htext{padding-bottom:0}.scene{margin-top:24px;justify-self:stretch;max-width:none;aspect-ratio:640/464}.job{font-size:13px;padding:8px 12px;bottom:62.5%}.c3,.feat,.r2{grid-template-columns:minmax(0,1fr)}.ls a{grid-template-columns:10px minmax(0,1fr) 18px}.ls a>span{grid-column:2}.ls a>svg{grid-column:3;grid-row:1}.ft{grid-template-columns:minmax(0,1fr)}.logo{font-size:18px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
@@ -180,9 +207,14 @@ html[lang=ar] .lead,html[lang=ar] .onet>p,html[lang=ar] .head p,html[lang=ar] .s
 </header>
 
 <main>
-<section class="hero dk band" id="top" aria-labelledby="hero-h">
+<section class="hero dk" id="top" aria-labelledby="hero-h">
 <div class="wrap hgrid">
-<div>
+<div class="htext">
+<svg id="hm" class="hmk" viewBox="0 0 120 120" role="img" data-ta="aria-label|markAl" aria-label="Prime Facilities mark: a letter P drawn around a copper point">
+<circle id="hm-ring" cx="74" cy="48" r="25" fill="none" stroke="#fff" stroke-width="18" stroke-dasharray="157.08" stroke-dashoffset="0" transform="rotate(180 74 48)"/>
+<rect id="hm-stem" x="26" y="14" width="18" height="92" rx="3" fill="#fff"/>
+<circle id="hm-dot" cx="74" cy="48" r="9" fill="#D9772F"/>
+</svg>
 <h1 class="hl" id="hero-h"><span class="l"><span data-t="h1a">One call.</span></span> <span class="l"><span data-t="h1b">Every trade.</span></span> <span class="l"><span data-t="h1c">Fully accountable.</span></span></h1>
 <p class="lead r" data-t="lead">Maintenance, facilities management and construction for homes, buildings and businesses across Lebanon. One named contact runs your job from first message to sign-off.</p>
 <div class="acts r">
@@ -191,12 +223,47 @@ html[lang=ar] .lead,html[lang=ar] .onet>p,html[lang=ar] .head p,html[lang=ar] .s
 </div>
 <p class="ar r" id="tag" lang="ar" dir="rtl">عقارك. مسؤوليتنا.</p>
 </div>
-<div class="hmark">
-<svg id="hm" viewBox="0 0 120 120" role="img" data-ta="aria-label|markAl" aria-label="Prime Facilities mark: a letter P drawn around a copper point">
-<circle id="hm-ring" cx="74" cy="48" r="25" fill="none" stroke="#fff" stroke-width="18" stroke-dasharray="157.08" stroke-dashoffset="0" transform="rotate(180 74 48)"/>
-<rect id="hm-stem" x="26" y="14" width="18" height="92" rx="3" fill="#fff"/>
-<circle id="hm-dot" cx="74" cy="48" r="9" fill="#D9772F"/>
+<div class="scene" id="scene" dir="ltr" role="img" data-ta="aria-label|sceneAl" aria-label="Illustration: an apartment building with rooftop water tanks and solar panels, a generator and a villa beside it. A copper point marks a job on the second floor.">
+<svg viewBox="0 0 640 560" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs>
+<g id="w"><rect width="42" height="44" rx="2" fill="#0F2342"/><path d="M21 0V44M0 22H42" stroke="#2C4670" stroke-width="2"/></g>
+<g id="wl"><rect width="42" height="44" rx="2" fill="#C9D3E1"/><path d="M21 0V44M0 22H42" stroke="#9AA9BF" stroke-width="2"/></g>
+<g id="bal"><rect x="244" y="66" width="132" height="6" fill="#4A6C9E"/><path d="M244 48H376M250 48V66M262 48V66M274 48V66M286 48V66M298 48V66M310 48V66M322 48V66M334 48V66M346 48V66M358 48V66M370 48V66" stroke="#8FA3C2" stroke-width="2"/></g>
+<g id="pv"><path d="M0 26H48L56 0H8Z" fill="#2C4670" stroke="#7F98BE" stroke-width="1.5" stroke-linejoin="round"/><path d="M4 13H52M16 26L24 0M32 26L40 0" stroke="#7F98BE" stroke-width="1"/><path d="M10 26V30M44 26V30" stroke="#7F98BE" stroke-width="2"/></g>
+<g id="tank"><rect width="30" height="40" fill="#DCE2EA"/><rect x="15" width="15" height="40" fill="#B7C2D2"/><ellipse cx="15" cy="0" rx="15" ry="5" fill="#F3F5F8"/><path d="M4 40V44M26 40V44" stroke="#8FA3C2" stroke-width="2"/></g>
+</defs>
+<g class="sl"><path d="M0 330C70 290 120 300 170 268S260 250 300 232S390 236 430 226S520 246 570 236S620 240 640 236V560H0Z" fill="#162D55"/></g>
+<g class="sl"><g fill="#1B355E"><rect x="0" y="420" width="44" height="140"/><rect x="48" y="392" width="58" height="168"/><rect x="514" y="398" width="54" height="162"/><rect x="572" y="430" width="68" height="130"/></g><g fill="#2C4670"><rect x="10" y="436" width="8" height="10"/><rect x="62" y="410" width="8" height="10"/><rect x="82" y="440" width="8" height="10"/><rect x="530" y="416" width="8" height="10"/><rect x="548" y="446" width="8" height="10"/></g><rect x="62" y="470" width="8" height="10" fill="#8FA3C2"/></g>
+<g class="sl">
+<path d="M450 160L474 148V560H450Z" fill="#172E52"/>
+<path d="M170 160H450L474 148H194Z" fill="#3A5A8A"/>
+<rect x="170" y="160" width="280" height="400" fill="#24406C"/>
+<path d="M170 240H450M170 320H450M170 400H450M170 480H450" stroke="#1C355B" stroke-width="3"/>
+<path d="M171 160V560M170 160H450" stroke="#4A6C9E" stroke-width="2"/>
+<use href="#w" x="184" y="176"/><use href="#wl" x="254" y="176"/><use href="#w" x="324" y="176"/><use href="#w" x="394" y="176"/>
+<use href="#w" x="184" y="256"/><use href="#w" x="254" y="256"/><use href="#wl" x="324" y="256"/><use href="#w" x="394" y="256"/>
+<use href="#wl" x="184" y="336"/><use href="#w" x="254" y="336"/><use href="#w" x="324" y="336"/><use href="#w" x="394" y="336"/>
+<use href="#w" x="184" y="416"/><use href="#w" x="254" y="416"/><use href="#w" x="324" y="416"/><use href="#wl" x="394" y="416"/>
+<use href="#w" x="184" y="496"/><use href="#w" x="394" y="496"/>
+<use href="#bal" y="160"/><use href="#bal" y="240"/><use href="#bal" y="320"/><use href="#bal" y="400"/>
+<rect x="279" y="486" width="62" height="8" fill="#4A6C9E"/><rect x="287" y="494" width="46" height="66" fill="#0F2342"/><path d="M310 494V560" stroke="#2C4670" stroke-width="2"/>
+<use href="#tank" x="204" y="108"/><use href="#tank" x="242" y="108"/>
+<use href="#pv" x="296" y="120"/><use href="#pv" x="352" y="120"/><use href="#pv" x="408" y="120"/>
+</g>
+<g class="sl">
+<path d="M528 476L584 440L640 476Z" fill="#36578A"/><rect x="538" y="476" width="92" height="84" fill="#27447A"/><path d="M539 476V560" stroke="#4A6C9E" stroke-width="2"/>
+<rect x="550" y="494" width="22" height="28" rx="11" fill="#0F2342"/><rect x="598" y="494" width="22" height="28" rx="11" fill="#0F2342"/><rect x="576" y="520" width="18" height="40" fill="#0F2342"/>
+<rect x="480" y="526" width="46" height="34" rx="3" fill="#3A5A8A"/><rect x="480" y="526" width="46" height="6" rx="3" fill="#5C7AA8"/><path d="M488 540H518M488 547H518M488 554H518M516 526V506" stroke="#1C355B" stroke-width="2"/>
+<rect x="138" y="518" width="6" height="42" fill="#0C1D3A"/><circle cx="141" cy="498" r="27" fill="#22426F"/><circle cx="133" cy="489" r="13" fill="#2C4E7F"/>
+<ellipse cx="114" cy="486" rx="14" ry="62" fill="#1F3B66"/><ellipse cx="110" cy="480" rx="6" ry="48" fill="#294B7C"/>
+<ellipse cx="22" cy="514" rx="10" ry="40" fill="#1F3B66"/>
+</g>
+<line class="jb" id="job-line" x1="428" y1="344" x2="446" y2="270" stroke="#fff" stroke-width="2"/>
+<circle id="job-pulse" cx="415" cy="358" r="12" fill="none" stroke="#D9772F" stroke-width="3" opacity="0"/>
+<circle class="jb" id="job-ring" cx="415" cy="358" r="17" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="106.81" stroke-dashoffset="0" transform="rotate(180 415 358)"/>
+<circle class="jb" id="job-dot" cx="415" cy="358" r="9" fill="#D9772F"/>
 </svg>
+<div class="job" id="job"><span class="pt" aria-hidden="true"></span><div><b data-t="jobT">Bathroom leak, 2nd floor</b><small data-t="jobS">Team on the way</small></div></div>
 </div>
 </div>
 </section>
@@ -336,6 +403,8 @@ const AR = {
   h1a: 'اتصال واحد.', h1b: 'كل الاختصاصات.', h1c: 'مسؤولية كاملة.',
   lead: 'صيانة وإدارة مرافق وأعمال بناء للمنازل والمباني والمؤسسات في كل لبنان. مسؤول واحد، باسمه، يتابع طلبك من أول رسالة حتى استلامك العمل.',
   ctaWa: 'راسلنا على واتساب', call: 'اتصل',
+  jobT: 'تسرّب في الحمّام، الطابق الثاني', jobS: 'الفريق في الطريق',
+  sceneAl: 'رسم توضيحي: مبنى سكني مع خزانات مياه وألواح شمسية على السطح، ومولّد وفيلا بجانبه. نقطة نحاسية تحدد عملاً في الطابق الثاني.',
   whoH: 'مَن يتصل بنا',
   w1h: 'المنازل', w1p: 'شقق وفلل وشاليهات في الجبل. تصليحات وتحسينات، وفريق على الأرض حين تكون مقيماً في الخارج، مع صور للأعمال نرسلها إليك على واتساب.',
   w2h: 'المباني', w2p: 'لجان المباني والمالكون. المولّدات وخزانات المياه والمضخات والأقسام المشتركة، بصيانة مجدولة بدل انتظار الأعطال.',
@@ -403,6 +472,7 @@ function setLang(l) {
   $$('[data-ta]').forEach(el => { const [a, k] = el.dataset.ta.split('|'); if (D[k] != null) el.setAttribute(a, D[k]); });
   tag.textContent = u.tag; tag.lang = l === 'ar' ? 'en' : 'ar'; tag.dir = l === 'ar' ? 'ltr' : 'rtl'; tag.classList.toggle('lat', l === 'ar');
   langBtn.textContent = u.toggle; langBtn.lang = u.toggleLang;
+  $('#job').dir = l === 'ar' ? 'rtl' : 'ltr';
   document.title = u.title;
   out.hidden = true;
   renderLists();
@@ -459,12 +529,38 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 if (window.gsap && !reduce) {
   try {
     const run = () => {
+      const hero = $('.hero'), fly = document.createElement('span');
+      fly.className = 'fly'; fly.setAttribute('aria-hidden', 'true'); hero.appendChild(fly);
+      const hr = hero.getBoundingClientRect(), mk = $('#hm').getBoundingClientRect(), sc = $('#scene').getBoundingClientRect();
+      const a = $('#hm-dot').getBoundingClientRect(), b = $('#job-dot').getBoundingClientRect();
+      const dA = mk.width / 120 * 18, dB = sc.width / 640 * 18;
+      const ax = a.left + a.width / 2 - hr.left, ay = a.top + a.height / 2 - hr.top;
+      const bx = b.left + b.width / 2 - hr.left, by = b.top + b.height / 2 - hr.top;
+      gsap.set(['#job-dot', '#job-ring', '#job-line', '#job'], { autoAlpha: 0 });
+      const land = gsap.timeline({ paused: true })
+        .set('#job-dot', { autoAlpha: 1 })
+        .fromTo('#job-pulse', { attr: { r: 12 }, opacity: .9 }, { attr: { r: 42 }, opacity: 0, duration: .8, ease: 'power2.out', immediateRender: false })
+        .fromTo('#job-ring', { strokeDashoffset: 106.81, autoAlpha: 1 }, { strokeDashoffset: 0, duration: .6, ease: 'power2.inOut', immediateRender: false }, '<')
+        .fromTo(['#job-line', '#job'], { autoAlpha: 0, y: 6 }, { autoAlpha: 1, y: 0, duration: .4, ease: 'power2.out', immediateRender: false }, '-=.25');
       const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
-      tl.from('#hm-dot', { scale: 0, svgOrigin: '74 48', duration: .55 })
-        .from('#hm-ring', { strokeDashoffset: 157.08, duration: .85, ease: 'power2.inOut' }, '+=.05')
-        .from('#hm-stem', { scaleY: 0, svgOrigin: '35 14', duration: .55 }, '-=.35')
-        .from('.hl .l > span', { yPercent: 110, duration: .7, stagger: .09 }, '-=.4')
-        .from('.hero .r', { autoAlpha: 0, y: 12, duration: .5, stagger: .07 }, '-=.45');
+      tl.from('#hm-dot', { scale: 0, svgOrigin: '74 48', duration: .5 })
+        .from('#hm-ring', { strokeDashoffset: 157.08, duration: .75, ease: 'power2.inOut' }, '+=.05')
+        .from('#hm-stem', { scaleY: 0, svgOrigin: '35 14', duration: .5 }, '-=.3')
+        .from('.hl .l > span', { yPercent: 110, duration: .7, stagger: .08 }, '-=.35')
+        .from('.sl', { autoAlpha: 0, y: 24, duration: .7, stagger: .1 }, '-=.6')
+        .from('.hero .r', { autoAlpha: 0, y: 12, duration: .5, stagger: .07 }, '-=.5');
+      if (b.top < innerHeight - 40) {
+        gsap.set(fly, { width: dA, height: dA, x: ax - dA / 2, y: ay - dA / 2 });
+        tl.set(fly, { visibility: 'visible' }, '-=.3')
+          .to(fly, { x: bx - dB / 2, width: dB, height: dB, duration: .85, ease: 'power1.inOut' })
+          .to(fly, { y: by - dB / 2, duration: .85, ease: 'power2.in' }, '<')
+          .set(fly, { visibility: 'hidden' })
+          .add(() => { land.play(); fly.remove(); });
+      } else {
+        fly.remove();
+        if (window.ScrollTrigger) ScrollTrigger.create({ trigger: '#scene', start: 'top 75%', once: true, onEnter: () => land.play() });
+        else land.play();
+      }
       H.classList.remove('anim');
     };
     Promise.race([document.fonts ? document.fonts.ready : null, new Promise(r => setTimeout(r, 700))]).then(run, run);
