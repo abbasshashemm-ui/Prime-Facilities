@@ -1,0 +1,493 @@
+// Prime Facilities hero scene: a small architectural model of one street,
+// built from primitives in the brand palette. Every service has a part here.
+// Build: cd tools/scene && npm ci && npm run build  ->  /assets/scene.js
+import {
+  WebGLRenderer, Scene, PerspectiveCamera, Group, Mesh, BoxGeometry, CylinderGeometry,
+  IcosahedronGeometry, CircleGeometry, SphereGeometry, PlaneGeometry, MeshLambertMaterial, ShadowMaterial,
+  HemisphereLight, DirectionalLight, Shape, ExtrudeGeometry, Vector3, Vector2, Raycaster, PCFSoftShadowMap, SRGBColorSpace
+} from 'three';
+import LEBANON from './lebanon.json';
+
+const C = {
+  slab: 0x1a3460, dirt: 0x172d52, mound: 0x2e4670, road: 0x0c1a33, walk: 0x2a4570, paint: 0xc9d3e1,
+  bldg: 0x2d4e84, band: 0x4a6da3, win: 0x0e2040, lit: 0xd9e2ee, rail: 0x7f98be,
+  white: 0xe8edf3, pale: 0xc6d0de, concrete: 0xaab7c9, steel: 0x8fa3c2, dark: 0x0f2342,
+  tree: 0x2f5b8c, tree2: 0x3a6a9e, trunk: 0x0d1d38, lawn: 0x22466f, pool: 0xa8c8e8,
+  roof: 0x36578a, pv: 0x1f3d6b, damp: 0x091631
+};
+const FH = 1.3, NF = 5;
+
+// Points the page pins its buttons to, in model space.
+export const PARTS = ['solar', 'maintenance', 'fm', 'construction', 'engineering', 'civil', 'materials', 'transport', 'prefab', 'gardens'];
+const ANCHOR = {
+  solar: [1.1, 7.35, -1.2], maintenance: [2.1, 3.3, 1.6], fm: [0, 1.75, 2.0],
+  construction: [-8.2, 3.6, -2.6], engineering: [-11, 1.5, 1.2], civil: [-7, 2.3, 1.5],
+  materials: [-4.3, 1.15, 2.8], transport: [-8.3, 2.1, 5.5], prefab: [7.4, 3.25, -2.4], gardens: [9.9, 2.75, 2.1]
+};
+
+export function createScene(host, opt = {}) {
+  const gsap = opt.gsap;
+  const fine = matchMedia('(pointer: fine)').matches;
+  const small = host.clientWidth < 560;
+  const renderer = new WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: !!opt.still, powerPreference: 'low-power' });
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, small ? 2 : 1.75));
+  renderer.outputColorSpace = SRGBColorSpace;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = PCFSoftShadowMap;
+  renderer.shadowMap.autoUpdate = true;
+  const cv = renderer.domElement;
+  cv.className = 'gl'; cv.setAttribute('aria-hidden', 'true');
+  const ps = host.querySelector('.pst'); if (ps) ps.after(cv); else host.prepend(cv);
+
+  const scene = new Scene();
+  const cam = new PerspectiveCamera(26, 1, 1, 200);
+  scene.add(new HemisphereLight(0xdfe8f6, 0x0b1a36, 2.1));
+  const sun = new DirectionalLight(0xffffff, 2.3);
+  sun.position.set(-9, 17, 11);
+  sun.castShadow = true;
+  sun.shadow.mapSize.set(small ? 1024 : 2048, small ? 1024 : 2048);
+  Object.assign(sun.shadow.camera, { left: -16, right: 16, top: 14, bottom: -14, near: 1, far: 60 });
+  sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.02;
+  scene.add(sun);
+
+  const root = new Group(); scene.add(root);
+
+  // materials: one per colour per part, so a part can be lit up on its own
+  const mats = new Map(), partMats = new Map(), partMeshes = new Map();
+  const mat = (c, part, extra) => {
+    const k = c + '|' + (part || '') + (extra ? '|f' : '');
+    let m = mats.get(k);
+    if (!m) {
+      m = new MeshLambertMaterial({ color: c, flatShading: !!extra });
+      mats.set(k, m);
+      if (part) { if (!partMats.has(part)) partMats.set(part, new Set()); partMats.get(part).add(m); }
+    }
+    return m;
+  };
+  const UB = new BoxGeometry(1, 1, 1); UB.translate(0, .5, 0);
+  const CB = new BoxGeometry(1, 1, 1);
+  const tag = (m, part) => { if (!part) return; m.userData.part = part; if (!partMeshes.has(part)) partMeshes.set(part, []); partMeshes.get(part).push(m); };
+  const add = (p, m, part, o = {}) => { m.castShadow = o.cast !== false; m.receiveShadow = o.recv !== false; tag(m, part); p.add(m); return m; };
+  const box = (p, w, h, d, c, x, y, z, part, o = {}) => {
+    const m = new Mesh(o.center ? CB : UB, mat(c, part));
+    m.scale.set(w, h, d); m.position.set(x, y, z);
+    if (o.ry) m.rotation.y = o.ry; if (o.rx) m.rotation.x = o.rx; if (o.rz) m.rotation.z = o.rz;
+    return add(p, m, part, o);
+  };
+  const cyl = (p, r, h, c, x, y, z, part, seg = 20, o = {}) => {
+    const m = new Mesh(new CylinderGeometry(r, r, h, seg), mat(c, part));
+    m.position.set(x, y + h / 2, z); if (o.rz) m.rotation.z = o.rz; if (o.rx) m.rotation.x = o.rx;
+    return add(p, m, part, o);
+  };
+  const tree = (p, x, z, s, part, c = C.tree) => {
+    const g = new Group(); g.position.set(x, 0, z); p.add(g);
+    cyl(g, .07 * s, .7 * s, C.trunk, 0, 0, 0, part, 6);
+    const crown = new Mesh(new IcosahedronGeometry(.62 * s, 0), mat(c, part, true));
+    crown.position.y = 1.15 * s; crown.scale.set(1, 1.18, 1); add(g, crown, part);
+    return g;
+  };
+
+  // ---- base: the model's plinth, street and pavement
+  const base = new Group(); root.add(base);
+  box(base, 24, .7, 13.8, C.slab, 0, -.7, .8, null, { cast: false });
+  box(base, 24, .03, 2.4, C.road, 0, 0, 5.8, 'civil', { cast: false });
+  box(base, 24, .06, .7, C.walk, 0, 0, 4.25, 'civil', { cast: false });
+  box(base, 24, .06, .55, C.walk, 0, 0, 7.3, 'civil', { cast: false });
+  for (let x = -11; x <= 11; x += 2) box(base, .9, .035, .08, C.paint, x, 0, 5.8, 'civil', { cast: false });
+  box(base, .7, .07, .24, C.dark, .9, 0, 4.75, 'civil', { cast: false });
+
+  // ---- main building, floor by floor so the intro can build it
+  const bld = new Group(); bld.position.set(0, 0, -1); root.add(bld);
+  const floors = [];
+  const LIT = new Set(['1:3', '2:0', '3:2', '4:1', 's1:0', 's3:2', 's4:1']);
+  for (let f = 0; f < NF; f++) {
+    const g = new Group(); g.position.y = f * FH; bld.add(g); floors.push(g);
+    box(g, 6, FH, 5, C.bldg, 0, 0, 0);
+    box(g, 6.12, .1, 5.12, C.band, 0, FH - .1, 0);
+    const front = f === 0 ? [-2.1, 2.1] : [-2.1, -.7, .7, 2.1];
+    front.forEach((x, i) => {
+      const leak = f === 2 && x === 2.1;
+      const lit = LIT.has(f + ':' + i);
+      box(g, f === 0 ? 1.1 : .86, f === 0 ? .9 : .78, .06, lit ? C.lit : C.win, x, f === 0 ? .2 : .3, 2.5, leak ? 'maintenance' : null);
+    });
+    [-1.6, 0, 1.6].forEach((z, i) => box(g, .06, .78, .86, LIT.has('s' + f + ':' + i) ? C.lit : C.win, 3, .3, z));
+    if (f > 0) {
+      box(g, 3.1, .08, .6, C.band, 0, 0, 2.8);
+      box(g, 3.1, .42, .04, C.rail, 0, .08, 3.08);
+    }
+  }
+  const f0 = floors[0];
+  box(f0, 1.3, 1.02, .06, C.lit, 0, 0, 2.5, 'fm');
+  box(f0, 2, .08, .8, C.white, 0, 1.08, 2.9, 'fm');
+  box(f0, .08, 1.08, .08, C.steel, -.9, 0, 3.22, 'fm'); box(f0, .08, 1.08, .08, C.steel, .9, 0, 3.22, 'fm');
+  // the leak: a damp patch under the second-floor window
+  const dampMat = new MeshLambertMaterial({ color: C.damp, transparent: true, opacity: .9, depthWrite: false });
+  const damp = new Mesh(new CircleGeometry(.5, 18), dampMat);
+  damp.scale.set(.9, 1.25, 1); damp.position.set(2.1, 2 * FH - .1, 2.515); bld.add(damp);
+  // roof
+  const roof = new Group(); roof.position.y = NF * FH; bld.add(roof);
+  const roofItems = [];
+  [[6, .35, .1, 0, 2.45], [6, .35, .1, 0, -2.45], [.1, .35, 5, 2.95, 0], [.1, .35, 5, -2.95, 0]].forEach(([w, h, d, x, z]) => box(roof, w, h, d, C.band, x, 0, z));
+  roofItems.push(box(roof, 1.4, 1, 1.5, C.bldg, -2, 0, .6));
+  roofItems.push(cyl(roof, .36, .85, C.white, -2.2, 0, -1.6, 'maintenance'));
+  roofItems.push(cyl(roof, .36, .85, C.white, -1.3, 0, -1.6, 'maintenance'));
+  [-.2, 1.1, 2.4].forEach(x => {
+    const pv = new Group(); pv.position.set(x, .55, -.6); roof.add(pv); roofItems.push(pv);
+    const pan = new Mesh(CB, mat(C.pv, 'solar')); pan.scale.set(1.15, .06, 1.7); pan.rotation.x = .42; add(pv, pan, 'solar');
+    const edge = new Mesh(CB, mat(C.steel, 'solar')); edge.scale.set(1.17, .03, .05); edge.position.set(0, -.3, .78); add(pv, edge, 'solar');
+    box(pv, .06, .55, .06, C.steel, -.45, -.55, -.5, 'solar'); box(pv, .06, .55, .06, C.steel, .45, -.55, -.5, 'solar');
+  });
+  // generator next to the building
+  const gen = new Group(); gen.position.set(3.75, 0, .5); root.add(gen);
+  box(gen, .7, .62, .95, C.steel, 0, 0, 0, 'maintenance');
+  box(gen, .72, .06, .97, C.band, 0, .62, 0, 'maintenance');
+
+  // ---- building site on the left: frame, scaffold, excavator, materials, survey
+  const site = new Group(); root.add(site);
+  box(site, 7.2, .04, 7.6, C.dirt, -8.3, 0, -1.6, 'civil', { cast: false });
+  const frm = new Group(); frm.position.set(-8.2, 0, -2.7); site.add(frm);
+  const lv = [];
+  for (let l = 0; l < 3; l++) {
+    const g = new Group(); g.position.y = l * 1.4; frm.add(g); lv.push(g);
+    box(g, 3.8, .14, 3.2, C.concrete, 0, 0, 0, 'construction');
+    if (l < 2) for (const x of [-1.75, 0, 1.75]) for (const z of [-1.45, 1.45]) box(g, .2, 1.26, .2, C.pale, x, .14, z, 'construction');
+    else for (const x of [-1.75, 0, 1.75]) for (const z of [-1.45, 1.45]) box(g, .05, .45, .05, C.steel, x, .14, z, 'construction');
+  }
+  const sc = new Group(); sc.position.set(-8.2, 0, -.85); site.add(sc);
+  for (let i = 0; i < 5; i++) box(sc, .05, 3.3, .05, C.steel, -2 + i, 0, 0, 'construction');
+  for (const y of [1.3, 2.7]) { box(sc, 4.1, .04, .42, C.pale, 0, y, .05, 'construction'); box(sc, 4.1, .04, .04, C.steel, 0, y + .55, 0, 'construction'); }
+  lv.push(sc);
+  // excavator digging the foundations next door
+  const mound = new Mesh(new IcosahedronGeometry(.75, 0), mat(C.mound, 'civil', true));
+  mound.scale.set(1.2, .55, 1); mound.position.set(-9.1, .15, 1.6); add(site, mound, 'civil');
+  const ex = new Group(); ex.position.set(-6.8, 0, 1.4); ex.rotation.y = .25; site.add(ex);
+  box(ex, 1.35, .3, .3, C.dark, 0, 0, -.38, 'civil'); box(ex, 1.35, .3, .3, C.dark, 0, 0, .38, 'civil');
+  box(ex, 1.05, .42, 1, C.white, .1, .3, 0, 'civil');
+  box(ex, .5, .55, .55, C.pale, -.12, .72, .18, 'civil');
+  const boom = new Mesh(CB, mat(C.white, 'civil')); boom.scale.set(1.5, .16, .16); boom.position.set(-.85, 1.05, -.15); boom.rotation.z = -.55; add(ex, boom, 'civil');
+  const stick = new Mesh(CB, mat(C.white, 'civil')); stick.scale.set(.14, .95, .14); stick.position.set(-1.6, .9, -.15); stick.rotation.z = -.25; add(ex, stick, 'civil');
+  box(ex, .4, .3, .45, C.steel, -1.78, .2, -.15, 'civil');
+  // materials stacked on pallets by the pavement
+  const mt = new Group(); mt.position.set(-4.3, 0, 2.6); site.add(mt);
+  for (const [x, z, h] of [[0, 0, .6], [.95, .1, .42]]) { box(mt, .85, .1, .85, C.steel, x, 0, z, 'materials'); box(mt, .78, h, .78, C.pale, x, .1, z, 'materials'); }
+  for (let i = 0; i < 5; i++) box(mt, 2, .05, .05, C.rail, .3, .06 + (i % 2) * .05, .8 + i * .07, 'materials');
+  // survey tripod
+  const tp = new Group(); tp.position.set(-11, 0, 1.2); site.add(tp);
+  for (let i = 0; i < 3; i++) { const a = i * 2.094; const leg = new Mesh(CB, mat(C.white, 'engineering')); leg.scale.set(.04, 1.1, .04); leg.position.set(Math.cos(a) * .18, .52, Math.sin(a) * .18); leg.rotation.set(Math.sin(a) * .3, 0, -Math.cos(a) * .3); add(tp, leg, 'engineering'); }
+  box(tp, .26, .2, .2, C.white, 0, 1.05, 0, 'engineering');
+  box(tp, .14, .1, .3, C.steel, 0, 1.25, 0, 'engineering');
+  // flatbed truck parked on the street
+  const tr = new Group(); tr.position.set(-8.3, 0, 5.4); root.add(tr);
+  box(tr, 1, .95, 1.05, C.white, 1.25, .25, 0, 'transport');
+  box(tr, .06, .35, .9, C.win, 1.76, .72, 0, 'transport');
+  box(tr, 2.5, .15, 1.1, C.steel, -.5, .3, 0, 'transport');
+  box(tr, 1.7, .62, .85, C.pale, -.55, .45, 0, 'transport');
+  for (const x of [-1.3, .1, 1.3]) for (const z of [-.52, .52]) cyl(tr, .2, .14, C.dark, x, .2, z, 'transport', 12, { rx: Math.PI / 2 });
+
+  // ---- prefab chalet and garden on the right
+  const ch = new Group(); ch.position.set(7.4, 0, -2.4); root.add(ch);
+  box(ch, 4, .2, 3.2, C.white, 0, 0, 0, 'prefab');
+  box(ch, 3.4, 1.45, 2.5, C.pale, 0, .2, 0, 'prefab');
+  const rf = new Mesh(new CylinderGeometry(1.75, 1.75, 3.9, 3), mat(C.roof, 'prefab', true));
+  rf.rotation.set(-Math.PI / 2, 0, Math.PI / 2);
+  rf.scale.set(1, 1, .62); rf.position.set(0, 2.15, 0); add(ch, rf, 'prefab');
+  box(ch, .7, .95, .05, C.win, -.7, .2, 1.26, 'prefab'); box(ch, .9, .62, .05, C.lit, .75, .55, 1.26, 'prefab');
+  const gd = new Group(); root.add(gd);
+  box(gd, 7, .07, 3.4, C.lawn, 7.9, 0, 1.9, 'gardens', { cast: false });
+  box(gd, 2.7, .09, 1.6, C.white, 6.6, 0, 2.15, 'gardens', { cast: false });
+  box(gd, 2.3, .1, 1.2, C.pool, 6.6, .005, 2.15, 'gardens', { cast: false });
+  const pg = new Group(); pg.position.set(9.9, 0, 2.15); gd.add(pg);
+  for (const x of [-.7, .7]) for (const z of [-.6, .6]) box(pg, .08, 1.2, .08, C.white, x, 0, z, 'gardens');
+  for (let i = 0; i < 6; i++) box(pg, .06, .06, 1.45, C.white, -.75 + i * .3, 1.2, 0, 'gardens');
+  const trees = [tree(gd, 4.9, 3, 1, 'gardens'), tree(gd, 11, .8, 1.15, 'gardens', C.tree2), tree(gd, 8.4, .7, .8, 'gardens'),
+    tree(root, -3.9, -4.6, 1.2, null), tree(root, 4.2, -4.9, 1, null, C.tree2), tree(root, -1.6, 4.2, .75, null)];
+
+  // ---- the team's van, which drives up during the job story
+  const van = new Group(); root.add(van);
+  box(van, 1.75, .9, .95, C.white, 0, .22, 0);
+  box(van, .5, .5, .9, C.white, -1.05, .22, 0);
+  box(van, .05, .32, .8, C.win, -1.31, .48, 0);
+  box(van, 1.75, .07, .97, 0xd9772f, 0, .62, 0, null, { cast: false });
+  for (const x of [-.85, .55]) for (const z of [-.48, .48]) cyl(van, .19, .12, C.dark, x, .2, z, null, 12, { rx: Math.PI / 2 });
+  const VAN0 = 10.4, VAN1 = 3.3;
+  van.position.set(VAN0, 0, 6.35);
+
+  // ---- camera framing: fit the model to the box we are given
+  const T = new Vector3(), tmp = new Vector3();
+  const DIR = new Vector3(.62, .82, 1).normalize();
+  const KEY = [];
+  const XR = opt.tight ? [-11.5, 11.5] : [-12, 12];
+  for (const x of XR) for (const z of [-5.5, 7.6]) KEY.push(new Vector3(x, 0, z));
+  for (const x of [-3, 3]) for (const z of [-3.5, 1.5]) KEY.push(new Vector3(x, 7.7, z));
+  let W = 1, H = 1;
+  function fit() {
+    W = Math.max(1, host.clientWidth); H = Math.max(1, host.clientHeight);
+    renderer.setSize(W, H, false);
+    cam.aspect = W / H; cam.updateProjectionMatrix();
+    const fr = opt.frame ? opt.frame() : {}, m = fr.margin || .9, lift = fr.lift || 0;
+    T.set(0, 2, .5); let d = 50;
+    for (let it = 0; it < 6; it++) {
+      cam.position.copy(T).addScaledVector(DIR, d); cam.lookAt(T); cam.updateMatrixWorld(); cam.updateProjectionMatrix();
+      let x0 = 9, x1 = -9, y0 = 9, y1 = -9;
+      for (const p of KEY) { tmp.copy(p).project(cam); x0 = Math.min(x0, tmp.x); x1 = Math.max(x1, tmp.x); y0 = Math.min(y0, tmp.y); y1 = Math.max(y1, tmp.y); }
+      const s = Math.max((x1 - x0) / 2, (y1 - y0) / 2) / m;
+      const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+      const hh = Math.tan(cam.fov * Math.PI / 360) * d, hw = hh * cam.aspect;
+      const right = new Vector3().setFromMatrixColumn(cam.matrixWorld, 0), up = new Vector3().setFromMatrixColumn(cam.matrixWorld, 1);
+      T.addScaledVector(right, cx * hw).addScaledVector(up, (cy + lift) * hh);
+      d *= s;
+    }
+    cam.position.copy(T).addScaledVector(DIR, d); cam.lookAt(T); cam.updateMatrixWorld();
+    invalidate();
+  }
+
+  // ---- interaction: a little parallax on mouse, drag to turn the model
+  let yaw = 0, yawT = 0, rest = 0, drag = null, hover = null, sel = null, visible = true, busy = 0, raf = 0, dead = false;
+  const LIM = .55;
+  const ray = new Raycaster(), nv = new Vector2();
+  const pick = e => {
+    const r = cv.getBoundingClientRect();
+    nv.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1);
+    ray.setFromCamera(nv, cam);
+    const hit = ray.intersectObject(root, true).find(h => h.object.visible && !h.object.material.transparent);
+    return hit && hit.object.userData.part || null;
+  };
+  const glow = () => {
+    for (const [p, set] of partMats) for (const m of set) {
+      if (p === sel) m.emissive.setHex(0xffffff).multiplyScalar(.3);
+      else if (p === hover) m.emissive.setHex(0xffffff).multiplyScalar(.14);
+      else m.emissive.setHex(0);
+    }
+    invalidate();
+  };
+  if (!opt.still) {
+    cv.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY, b: rest, moved: false, id: e.pointerId }; });
+    addEventListener('pointerup', e => {
+      if (!drag) return;
+      const d = drag; drag = null;
+      if (!d.moved && e.target === cv) { const p = pick(e), r = cv.getBoundingClientRect(); if (opt.onPick) opt.onPick(p, { x: e.clientX - r.left, y: e.clientY - r.top }); }
+    });
+    addEventListener('pointercancel', () => { drag = null; });
+    cv.addEventListener('pointermove', e => {
+      const r = cv.getBoundingClientRect();
+      if (drag) {
+        const dx = e.clientX - drag.x;
+        if (Math.abs(dx) > 6 || Math.abs(e.clientY - drag.y) > 6) drag.moved = true;
+        rest = Math.max(-LIM, Math.min(LIM, drag.b + dx / r.width * 1.6));
+        yawT = rest; invalidate();
+        return;
+      }
+      if (fine) {
+        if (!opt.calm) yawT = Math.max(-LIM, Math.min(LIM, rest + ((e.clientX - r.left) / r.width - .5) * .14));
+        const p = pick(e);
+        if (p !== hover) { hover = p; cv.style.cursor = p ? 'pointer' : ''; glow(); if (opt.onHover) opt.onHover(p); }
+        invalidate();
+      }
+    });
+    cv.addEventListener('pointerleave', () => { if (hover) { hover = null; cv.style.cursor = ''; glow(); if (opt.onHover) opt.onHover(null); } yawT = rest; invalidate(); });
+  }
+
+  // ---- projection of anchors for the page's buttons
+  const occ = new Raycaster();
+  function anchors() {
+    const out = {};
+    const camPos = cam.position;
+    for (const id of PARTS) {
+      const w = tmp.fromArray(ANCHOR[id]).applyMatrix4(root.matrixWorld);
+      const dist = w.distanceTo(camPos);
+      occ.set(camPos, w.clone().sub(camPos).normalize()); occ.far = dist - .2;
+      const hit = occ.intersectObject(root, true).find(h => h.object.userData.part !== id && h.object.visible && h.object.material && !h.object.material.transparent);
+      const p = w.project(cam);
+      out[id] = { x: (p.x + 1) / 2 * W, y: (1 - p.y) / 2 * H, hid: !!hit };
+    }
+    return out;
+  }
+
+  function frame() {
+    raf = 0;
+    if (dead) return;
+    const dy = yawT - yaw;
+    yaw = Math.abs(dy) < 1e-4 ? yawT : yaw + dy * (drag ? .35 : .1);
+    root.rotation.y = yaw;
+    root.updateMatrixWorld();
+    renderer.render(scene, cam);
+    if (opt.onFrame) opt.onFrame(anchors());
+    if (yaw !== yawT || busy > 0) invalidate();
+  }
+  function invalidate() { if (!raf && visible && !dead) raf = requestAnimationFrame(frame); }
+  const tw = (target, vars) => gsap.to(target, Object.assign({ onStart: () => busy++, onComplete: () => busy--, onInterrupt: () => busy--, onUpdate: invalidate }, vars));
+
+  const ro = new ResizeObserver(fit); ro.observe(host);
+  const io = new IntersectionObserver(es => { visible = es[0].isIntersecting; invalidate(); }); io.observe(host);
+  cv.addEventListener('webglcontextlost', e => { e.preventDefault(); dead = true; if (opt.onLost) opt.onLost(); });
+  fit();
+
+  // ---- the build-up when the page opens
+  function intro(tl, at) {
+    const S = .001, all = [];
+    const prep = (arr, axes) => arr.forEach(o => { axes === 'y' ? (o.scale.y = S) : o.scale.setScalar(S); o.visible = false; all.push(o); });
+    prep(floors, 'y'); prep(lv, 'y'); prep([roof, gd], 'y');
+    prep(roofItems); prep([gen, ch, mt, tp, ex, mound, tr, pg, van]); prep(trees);
+    damp.visible = false;
+    base.position.y = -.9;
+    const t = gsap.timeline({ defaults: { ease: 'power3.out', onUpdate: invalidate }, onStart: () => { busy++; invalidate(); }, onComplete: () => { busy--; all.forEach(o => { o.visible = true; }); damp.visible = dampMat.opacity > 0; invalidate(); } });
+    const grow = (arr, vars, pos, gap) => arr.forEach((o, i) => t.to(o.scale, Object.assign({ onStart: () => { o.visible = true; } }, vars), i ? '<' + gap : pos));
+    t.set(cv, { autoAlpha: 0 }, 0).to(cv, { autoAlpha: 1, duration: .35, ease: 'none' }, 0)
+      .to(base.position, { y: 0, duration: .55 }, 0);
+    grow(floors, { y: 1, duration: .32, ease: 'power2.out' }, '-=.25', .09);
+    t.to(roof.scale, { y: 1, duration: .2, onStart: () => { roof.visible = true; } });
+    grow(lv, { y: 1, duration: .35, ease: 'power2.out' }, '-=.75', .1);
+    t.to(gd.scale, { y: 1, duration: .3, onStart: () => { gd.visible = true; } }, '<');
+    grow([ch, gen, tr, mt, tp, ex, mound, pg, van], { x: 1, y: 1, z: 1, duration: .45 }, '-=.3', .05);
+    grow(roofItems, { x: 1, y: 1, z: 1, duration: .4 }, '-=.35', .05);
+    grow(trees, { x: 1, y: 1, z: 1, duration: .5 }, '-=.4', .04);
+    t.add(() => { damp.visible = true; damp.scale.set(.9, 1.25, 1); invalidate(); });
+    gsap.set(cv, { autoAlpha: 0 });
+    tl.add(t, at);
+    return t;
+  }
+
+  // ---- the job story: 0 reported, 1 team booked and on site, 2 fixed and signed off
+  let stage = -1;
+  function story(n, instant) {
+    if (n === stage) return;
+    stage = n;
+    const now = instant || !gsap;
+    const vx = n >= 1 ? VAN1 : VAN0, op = n >= 2 ? 0 : .9;
+    if (gsap) gsap.killTweensOf([van.position, dampMat]);
+    if (now) { van.position.x = vx; dampMat.opacity = op; damp.visible = op > 0; invalidate(); return; }
+    if (op > 0) damp.visible = true;
+    if (n === 0) { van.position.x = VAN0; }
+    if (n === 1) tw(van.position, { x: vx, duration: 1.4, ease: 'power2.out' });
+    tw(dampMat, { opacity: op, duration: .9, ease: 'power1.inOut', onComplete: () => { busy--; damp.visible = dampMat.opacity > 0; invalidate(); } });
+  }
+
+  return {
+    intro, story, anchors, invalidate,
+    select(p) { sel = p; glow(); },
+    hover(p) { hover = p; glow(); },
+    turnTo(p) {
+      if (!p) return;
+      const a = ANCHOR[p][0];
+      const t = Math.max(-LIM, Math.min(LIM, -a * .028));
+      rest = t;
+      if (opt.calm || !gsap) { yawT = yaw = t; invalidate(); return; }
+      tw({ v: yawT }, { v: t, duration: .8, ease: 'power2.inOut', onUpdate() { yawT = this.targets()[0].v; yaw = yawT; invalidate(); } });
+    },
+    destroy() { dead = true; ro.disconnect(); io.disconnect(); renderer.dispose(); cv.remove(); }
+  };
+}
+
+
+// Coverage map: Lebanon's border as a raised slab, one post per area served.
+export function createMap(host, opt = {}) {
+  const gsap = opt.gsap;
+  const renderer = new WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'low-power' });
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+  renderer.outputColorSpace = SRGBColorSpace;
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = PCFSoftShadowMap;
+  const cv = renderer.domElement; cv.className = 'gl'; cv.setAttribute('aria-hidden', 'true');
+  host.prepend(cv);
+  const scene = new Scene(), cam = new PerspectiveCamera(28, 1, 1, 200);
+  scene.add(new HemisphereLight(0xeef3fa, 0x8a9bb6, 2.2));
+  const sun = new DirectionalLight(0xffffff, 2);
+  sun.position.set(-6, 14, 6); sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024);
+  Object.assign(sun.shadow.camera, { left: -10, right: 10, top: 10, bottom: -10, near: 1, far: 40 });
+  sun.shadow.bias = -0.0008; sun.shadow.radius = 6;
+  scene.add(sun);
+  const root = new Group(); scene.add(root);
+  const LON0 = 35.86, LAT0 = 33.87, K = 10, CL = Math.cos(LAT0 * Math.PI / 180);
+  const px = lon => (lon - LON0) * CL * K, py = lat => (lat - LAT0) * K;
+  const shape = new Shape(LEBANON.map(([lo, la]) => new Vector2(px(lo), py(la))));
+  const geo = new ExtrudeGeometry(shape, { depth: .55, bevelEnabled: true, bevelThickness: .06, bevelSize: .06, bevelSegments: 1, curveSegments: 1 });
+  const land = new Mesh(geo, [new MeshLambertMaterial({ color: 0x2d4e84 }), new MeshLambertMaterial({ color: 0x10264a })]);
+  land.rotation.x = -Math.PI / 2; land.castShadow = true; land.receiveShadow = true;
+  const slab = new Group(); slab.add(land); root.add(slab);
+  const floor = new Mesh(new PlaneGeometry(40, 40), new ShadowMaterial({ opacity: .16 }));
+  floor.rotation.x = -Math.PI / 2; floor.position.y = -.07; floor.receiveShadow = true; root.add(floor);
+  const TOP = .62;
+  const post = new CylinderGeometry(.045, .045, 1, 8); post.translate(0, .5, 0);
+  const head = new SphereGeometry(.2, 18, 12);
+  const pins = {};
+  for (const p of opt.points || []) {
+    const g = new Group(); g.position.set(px(p.lon), TOP, -py(p.lat)); root.add(g);
+    const mp = new MeshLambertMaterial({ color: 0xe8edf3 }), mh = new MeshLambertMaterial({ color: 0xffffff });
+    const st = new Mesh(post, mp); st.scale.y = .9; st.castShadow = true; g.add(st);
+    const hd = new Mesh(head, mh); hd.position.y = 1.05; hd.castShadow = true; hd.userData.area = p.id; st.userData.area = p.id; g.add(hd);
+    pins[p.id] = { g, mh, top: new Vector3(px(p.lon), TOP + 1.05, -py(p.lat)) };
+  }
+  // framing
+  const T = new Vector3(), tmp = new Vector3(), DIR = new Vector3(.18, 1.25, 1).normalize();
+  const KEY = LEBANON.filter((_, i) => i % 6 === 0).map(([lo, la]) => new Vector3(px(lo), 0, -py(la)));
+  Object.values(pins).forEach(p => KEY.push(p.top));
+  let W = 1, H = 1;
+  function fit() {
+    W = Math.max(1, host.clientWidth); H = Math.max(1, host.clientHeight);
+    renderer.setSize(W, H, false); cam.aspect = W / H; cam.updateProjectionMatrix();
+    T.set(0, 0, 0); let d = 40;
+    for (let it = 0; it < 6; it++) {
+      cam.position.copy(T).addScaledVector(DIR, d); cam.lookAt(T); cam.updateMatrixWorld();
+      let x0 = 9, x1 = -9, y0 = 9, y1 = -9;
+      for (const p of KEY) { tmp.copy(p).project(cam); x0 = Math.min(x0, tmp.x); x1 = Math.max(x1, tmp.x); y0 = Math.min(y0, tmp.y); y1 = Math.max(y1, tmp.y); }
+      const hh = Math.tan(cam.fov * Math.PI / 360) * d, hw = hh * cam.aspect;
+      const right = new Vector3().setFromMatrixColumn(cam.matrixWorld, 0), up = new Vector3().setFromMatrixColumn(cam.matrixWorld, 1);
+      T.addScaledVector(right, (x0 + x1) / 2 * hw).addScaledVector(up, (y0 + y1) / 2 * hh);
+      d *= Math.max((x1 - x0) / 2, (y1 - y0) / 2) / .86;
+    }
+    cam.position.copy(T).addScaledVector(DIR, d); cam.lookAt(T); cam.updateMatrixWorld();
+    invalidate();
+  }
+  let yaw = 0, yawT = 0, tilt = 0, tiltT = 0, raf = 0, busy = 0, visible = false, dead = false, hot = null;
+  const fine = matchMedia('(pointer: fine)').matches;
+  const ray = new Raycaster(), nv = new Vector2();
+  if (fine && !opt.calm) {
+    host.addEventListener('pointermove', e => {
+      const r = host.getBoundingClientRect();
+      yawT = ((e.clientX - r.left) / r.width - .5) * .22; tiltT = ((e.clientY - r.top) / r.height - .5) * .1;
+      nv.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1);
+      ray.setFromCamera(nv, cam);
+      const h = ray.intersectObject(root, true).find(x => x.object.userData.area);
+      const a = h ? h.object.userData.area : null;
+      if (a !== hot) { focus(a); if (opt.onHover) opt.onHover(a); }
+      invalidate();
+    });
+    host.addEventListener('pointerleave', () => { yawT = tiltT = 0; if (hot) { focus(null); if (opt.onHover) opt.onHover(null); } invalidate(); });
+  }
+  function focus(id) {
+    hot = id;
+    for (const k in pins) pins[k].mh.color.setHex(k === id ? 0xd9772f : 0xffffff);
+    invalidate();
+  }
+  function anchors() {
+    const out = {};
+    for (const k in pins) { const p = tmp.copy(pins[k].top).applyMatrix4(root.matrixWorld).project(cam); out[k] = { x: (p.x + 1) / 2 * W, y: (1 - p.y) / 2 * H }; }
+    return out;
+  }
+  function frame() {
+    raf = 0; if (dead) return;
+    const dy = yawT - yaw, dt = tiltT - tilt;
+    yaw = Math.abs(dy) < 1e-4 ? yawT : yaw + dy * .08; tilt = Math.abs(dt) < 1e-4 ? tiltT : tilt + dt * .08;
+    root.rotation.set(tilt, yaw, 0); root.updateMatrixWorld();
+    renderer.render(scene, cam);
+    if (opt.onFrame) opt.onFrame(anchors());
+    if (yaw !== yawT || tilt !== tiltT || busy) invalidate();
+  }
+  function invalidate() { if (!raf && visible && !dead) raf = requestAnimationFrame(frame); }
+  // reveal once, the first time the map scrolls into view
+  let shown = !gsap || opt.calm;
+  const S = .001;
+  if (!shown) { slab.scale.y = S; for (const k in pins) pins[k].g.scale.setScalar(S); }
+  function reveal() {
+    if (shown) return; shown = true;
+    const t = gsap.timeline({ defaults: { onUpdate: invalidate }, onStart: () => busy++, onComplete: () => { busy--; invalidate(); if (opt.onShown) opt.onShown(); } });
+    t.to(slab.scale, { y: 1, duration: .7, ease: 'power3.out' })
+      .to(Object.values(pins).map(p => p.g.scale), { x: 1, y: 1, z: 1, duration: .45, ease: 'back.out(1.6)', stagger: .06 }, '-=.25');
+  }
+  const ro = new ResizeObserver(fit); ro.observe(host);
+  const io = new IntersectionObserver(es => { visible = es[0].isIntersecting; if (visible && es[0].intersectionRatio > .35) reveal(); invalidate(); }, { threshold: [0, .35] });
+  io.observe(host);
+  cv.addEventListener('webglcontextlost', e => { e.preventDefault(); dead = true; if (opt.onLost) opt.onLost(); });
+  fit();
+  if (shown && opt.onShown) opt.onShown();
+  return { focus, anchors, invalidate, destroy() { dead = true; ro.disconnect(); io.disconnect(); renderer.dispose(); cv.remove(); } };
+}

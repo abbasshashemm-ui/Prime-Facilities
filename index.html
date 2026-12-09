@@ -25,6 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+<link rel="modulepreload" href="/assets/scene.js">
 <script>
 (function(){var d=document.documentElement;try{if(localStorage.getItem('pf-lang')==='ar'){d.lang='ar';d.dir='rtl'}}catch(e){}if(!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('anim');setTimeout(function(){if(!window.gsap)d.classList.remove('anim')},2500)}})();
 </script>
@@ -80,13 +81,38 @@ a{color:inherit}
 .hgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:var(--g);align-items:end}
 .htext{padding-bottom:clamp(56px,7vw,104px)}
 .hmk{display:block;width:clamp(64px,6vw,84px);height:auto;margin-bottom:28px;overflow:visible}
-.scene{position:relative;width:100%;max-width:680px;aspect-ratio:640/560;justify-self:end}
-.scene>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
-.job{position:absolute;right:0;bottom:51.8%;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:12px;background:#fff;color:var(--navy);font-size:14px;line-height:1.35;white-space:nowrap;box-shadow:0 2px 0 rgba(0,0,0,.18)}
-.job b{display:block;font-weight:600}
-.job small{display:block;font-size:13px;color:var(--mut)}
-.scene .job{max-width:100%}
-@media (max-width:1000px){.job{font-size:13px;padding:8px 12px;gap:8px}.job small{font-size:12px}}
+.scene{position:relative;width:100%;max-width:680px;aspect-ratio:8/7;justify-self:end}
+.stage{position:absolute;inset:0}
+.stage>.gl,.pst,.pst img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stage>.gl{touch-action:pan-y;-webkit-tap-highlight-color:transparent;outline:none}
+.pst img{object-fit:contain}
+.is3d .pst{opacity:0;pointer-events:none}
+.hs{position:absolute;inset:0;pointer-events:none}
+.hp{position:absolute;left:0;top:0;width:36px;height:36px;margin:-18px 0 0 -18px;padding:0;border:0;border-radius:50%;background:none;cursor:pointer;pointer-events:auto;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s;-webkit-tap-highlight-color:transparent}
+.hp::before{content:"";position:absolute;inset:11px;border-radius:50%;background:var(--navy);box-shadow:0 0 0 3px #fff;transition:transform .2s,background-color .2s}
+.hs.on .hp,.hp.cur{opacity:1;visibility:visible}
+.hs.on .hp.occ:not(.sel){opacity:0;visibility:hidden}
+.hp.cur::before,.hp.sel::before{background:var(--cu)}
+.hp:hover::before,.hp.hov::before,.hp:focus-visible::before{transform:scale(1.3)}
+.hp:focus-visible{outline:none}
+.hp:focus-visible::before{box-shadow:0 0 0 3px #fff,0 0 0 7px rgba(255,255,255,.35)}
+.tip{position:absolute;bottom:calc(100% - 4px);left:50%;transform:translateX(-50%);padding:6px 10px;border-radius:8px;background:#fff;color:var(--navy);font:600 13px/1.2 var(--ff);white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s}
+.hp:hover .tip,.hp.hov .tip,.hp:focus-visible .tip{opacity:1}
+.job{position:absolute;top:0;left:0;z-index:2;width:min(340px,62%);padding:14px 16px;border-radius:14px;background:#fff;color:var(--navy);font-size:14px;line-height:1.4;box-shadow:0 2px 0 rgba(0,0,0,.18)}
+html[dir=rtl] .job{left:auto;right:0}
+.job b{display:block;font-size:16px;font-weight:600;line-height:1.3}
+.job small{display:block;font-size:14px;color:var(--mut);margin-top:2px}
+.jk{font-size:12px;font-weight:600;letter-spacing:.02em;color:var(--mut);margin-bottom:4px}
+.jst{display:flex;gap:6px;list-style:none;margin:0 0 10px;padding:0;font-size:12px;font-weight:600;color:var(--mut)}
+.jst li{flex:1;padding-top:7px;border-top:3px solid var(--rule);transition:border-color .3s,color .3s}
+.jst li.dn{border-color:var(--navy);color:var(--navy)}
+.jst li.on{border-color:var(--cu);color:var(--navy)}
+.jac{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 14px;margin-top:10px;padding-top:8px;border-top:1px solid var(--rule)}
+.jl,.jx{display:inline-flex;align-items:center;min-height:32px;padding:0;border:0;background:none;font:600 14px var(--ff);color:var(--navy);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px;cursor:pointer}
+.jl:hover,.jx:hover{text-decoration-thickness:2.5px}
+.jh{font-size:13px;color:var(--mut)}
+html[lang=ar] .job{line-height:1.6}
+html[lang=ar] .jst{font-size:13px}
 .fly{position:absolute;left:0;top:0;z-index:3;border-radius:50%;background:var(--cu);pointer-events:none;visibility:hidden}
 .hl{font-size:clamp(36px,5vw,68px);line-height:1.02;letter-spacing:-.025em;margin-bottom:28px}
 .hl .l{display:block;overflow:hidden;padding-bottom:.06em}
@@ -157,7 +183,21 @@ html[lang=ar] .its li::before{top:18px}
 .pts{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:14px}
 .pts li{display:flex;gap:14px;align-items:baseline;font-size:17px}
 .pts .pt{transform:translateY(-1px)}
-.areas{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--g);align-items:center}
+.areas{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--g);align-items:center}
+.areas.has-map{grid-template-columns:minmax(0,6fr) minmax(0,6fr)}
+.areas .pins{margin-top:28px}
+.map{display:none;position:relative;width:100%;aspect-ratio:4/5;max-height:680px}
+.has-map .map{display:block}
+.map>.gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+.mlabs{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.ml{position:absolute;left:0;top:0;padding:4px 10px;border-radius:999px;background:#fff;color:var(--navy);font:600 13px/1.3 var(--ff);white-space:nowrap;box-shadow:0 1px 0 rgba(16,38,74,.14);opacity:0;transition:opacity .4s,background-color .2s,color .2s}
+.ml.w{transform:translate(calc(-100% - 12px),-50%)}
+.ml.e{transform:translate(12px,-50%)}
+.map.on .ml{opacity:1}
+.map.nolab .mlabs{display:none}
+.ml.hot,.pins li.hot{background:var(--navy);color:#fff}
+.pins li{transition:background-color .2s,color .2s}
+html[lang=ar] .ml{font-family:'IBM Plex Sans Arabic',sans-serif}
 .areas p{color:var(--mut);max-width:30em}
 .pins{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
 .pins li{display:flex;align-items:center;gap:10px;padding:12px 18px;border-radius:999px;background:#fff;color:var(--navy);font-weight:500;font-size:17px;white-space:nowrap}
@@ -196,10 +236,13 @@ html[lang=ar] h1,html[lang=ar] h2,html[lang=ar] h3{letter-spacing:0;line-height:
 html[lang=ar] .hl{line-height:1.3;font-size:clamp(36px,4.8vw,66px)}
 html[lang=ar] .hl .l{padding-bottom:.12em}
 html[lang=ar] .lead,html[lang=ar] .onet>p,html[lang=ar] .head p,html[lang=ar] .svhd p,html[lang=ar] .cti>p{line-height:1.8}
-.anim #hm,.anim .hl,.anim .hero .r,.anim .sl,.anim #job,.anim .jb{visibility:hidden}
-@media (max-width:900px){.who,.svhd,.one,.areas,.ct,.head{grid-template-columns:minmax(0,1fr)}.ph{max-width:420px}.ft{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fl{grid-column:1/-1}.menu{display:inline-flex}#nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;padding:8px max(5vw,16px) 20px;background:#fff;border-bottom:1px solid var(--rule)}#nav.open{display:flex}#nav a:not(.btn){padding-block:14px;border-bottom:1px solid var(--rule)}#nav .btn{margin-top:14px}}
+.anim #hm,.anim .hl,.anim .hero .r,.anim .pst,.anim .gl,.anim #job,.anim .hp{visibility:hidden}
+@media (max-width:900px){.who,.svhd,.one,.areas,.areas.has-map,.ct,.head{grid-template-columns:minmax(0,1fr)}.map{aspect-ratio:1/1;max-width:520px;margin-inline:auto}.ph{max-width:420px}.ft{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fl{grid-column:1/-1}.menu{display:inline-flex}#nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;padding:8px max(5vw,16px) 20px;background:#fff;border-bottom:1px solid var(--rule)}#nav.open{display:flex}#nav a:not(.btn){padding-block:14px;border-bottom:1px solid var(--rule)}#nav .btn{margin-top:14px}}
 @media (max-width:760px){.rail{display:none}.steps{grid-template-columns:minmax(0,1fr)}.st{padding-inline-start:42px}.dot{position:absolute;inset-inline-start:0;top:0}html[lang=ar] .dot{top:4px}.st h3{margin-top:0}.st:not(:last-child)::after{content:"";position:absolute;inset-inline-start:10px;top:26px;bottom:calc(-1 * var(--g));width:2px;background:var(--line)}.svc>summary{grid-template-columns:minmax(0,1fr) 24px;gap:6px 16px;padding-inline:4px}.svc .sd{grid-row:2}.chev{grid-column:2;grid-row:1/3}.pan{grid-template-columns:minmax(0,1fr);gap:20px;padding-inline:4px}.body{grid-column:1}.side{grid-row:2;position:static}}
-@media (max-width:640px){.hgrid{grid-template-columns:minmax(0,1fr)}.htext{padding-bottom:0}.scene{margin-top:24px;justify-self:stretch;max-width:none;aspect-ratio:640/464}.job{font-size:13px;padding:8px 12px;bottom:62.5%}.c3,.r2{grid-template-columns:minmax(0,1fr)}.ft{grid-template-columns:minmax(0,1fr)}.logo{font-size:18px}}
+@media (max-width:900px){.hero{padding-top:20px;padding-bottom:36px}.hgrid{display:flex;flex-direction:column;align-items:stretch;gap:0}.htext{display:contents}.hmk{order:0;width:32px;margin-bottom:12px}.hl{order:1;margin-bottom:14px}.scene{order:2;max-width:none;aspect-ratio:auto;display:flex;flex-direction:column;gap:8px;margin-bottom:16px}.stage{position:relative;inset:auto;aspect-ratio:3/2}.job{position:relative;width:auto;padding:10px 12px;height:120px;overflow:hidden;font-size:13px}.job.pt .jk,.job.pt small,.job.dn small{display:none}.job.pt b{min-height:40px}html[dir=rtl] .job{right:auto}.job b{font-size:15px}.job small{font-size:13px}.jst{margin-bottom:6px}.jac{margin-top:6px;padding-top:4px}.lead{order:3;margin-bottom:18px}.acts{order:4}#tag{order:5;margin-top:22px}.hp::before{inset:14px;box-shadow:0 0 0 2px #fff}.tip{display:none}}
+@media (max-width:640px){.c3,.r2{grid-template-columns:minmax(0,1fr)}.ft{grid-template-columns:minmax(0,1fr)}.logo{font-size:18px}}
+@media (pointer:coarse){.is3d .hp{pointer-events:none}}
+html.still,html.still body,html.still .hero{background:transparent!important}html.still .top,html.still .htext,html.still .job,html.still .hs,html.still .pst,html.still main>section:not(.hero),html.still footer{visibility:hidden}html.still .stage{position:fixed;left:0;top:0;width:680px;height:595px;aspect-ratio:auto}html.still-m .stage{width:360px;height:240px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -239,47 +282,12 @@ html[lang=ar] .lead,html[lang=ar] .onet>p,html[lang=ar] .head p,html[lang=ar] .s
 </div>
 <p class="ar r" id="tag" lang="ar" dir="rtl">عقارك. مسؤوليتنا.</p>
 </div>
-<div class="scene" id="scene" dir="ltr" role="img" data-ta="aria-label|sceneAl" aria-label="Illustration: an apartment building with rooftop water tanks and solar panels, a generator and a villa beside it. A copper point marks a job on the second floor.">
-<svg viewBox="0 0 640 560" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-<defs>
-<g id="w"><rect width="42" height="44" rx="2" fill="#0F2342"/><path d="M21 0V44M0 22H42" stroke="#2C4670" stroke-width="2"/></g>
-<g id="wl"><rect width="42" height="44" rx="2" fill="#C9D3E1"/><path d="M21 0V44M0 22H42" stroke="#9AA9BF" stroke-width="2"/></g>
-<g id="bal"><rect x="244" y="66" width="132" height="6" fill="#4A6C9E"/><path d="M244 48H376M250 48V66M262 48V66M274 48V66M286 48V66M298 48V66M310 48V66M322 48V66M334 48V66M346 48V66M358 48V66M370 48V66" stroke="#8FA3C2" stroke-width="2"/></g>
-<g id="pv"><path d="M0 26H48L56 0H8Z" fill="#2C4670" stroke="#7F98BE" stroke-width="1.5" stroke-linejoin="round"/><path d="M4 13H52M16 26L24 0M32 26L40 0" stroke="#7F98BE" stroke-width="1"/><path d="M10 26V30M44 26V30" stroke="#7F98BE" stroke-width="2"/></g>
-<g id="tank"><rect width="30" height="40" fill="#DCE2EA"/><rect x="15" width="15" height="40" fill="#B7C2D2"/><ellipse cx="15" cy="0" rx="15" ry="5" fill="#F3F5F8"/><path d="M4 40V44M26 40V44" stroke="#8FA3C2" stroke-width="2"/></g>
-</defs>
-<g class="sl"><path d="M0 330C70 290 120 300 170 268S260 250 300 232S390 236 430 226S520 246 570 236S620 240 640 236V560H0Z" fill="#162D55"/></g>
-<g class="sl"><g fill="#1B355E"><rect x="0" y="420" width="44" height="140"/><rect x="48" y="392" width="58" height="168"/><rect x="514" y="398" width="54" height="162"/><rect x="572" y="430" width="68" height="130"/></g><g fill="#2C4670"><rect x="10" y="436" width="8" height="10"/><rect x="62" y="410" width="8" height="10"/><rect x="82" y="440" width="8" height="10"/><rect x="530" y="416" width="8" height="10"/><rect x="548" y="446" width="8" height="10"/></g><rect x="62" y="470" width="8" height="10" fill="#8FA3C2"/></g>
-<g class="sl">
-<path d="M450 160L474 148V560H450Z" fill="#172E52"/>
-<path d="M170 160H450L474 148H194Z" fill="#3A5A8A"/>
-<rect x="170" y="160" width="280" height="400" fill="#24406C"/>
-<path d="M170 240H450M170 320H450M170 400H450M170 480H450" stroke="#1C355B" stroke-width="3"/>
-<path d="M171 160V560M170 160H450" stroke="#4A6C9E" stroke-width="2"/>
-<use href="#w" x="184" y="176"/><use href="#wl" x="254" y="176"/><use href="#w" x="324" y="176"/><use href="#w" x="394" y="176"/>
-<use href="#w" x="184" y="256"/><use href="#w" x="254" y="256"/><use href="#wl" x="324" y="256"/><use href="#w" x="394" y="256"/>
-<use href="#wl" x="184" y="336"/><use href="#w" x="254" y="336"/><use href="#w" x="324" y="336"/><use href="#w" x="394" y="336"/>
-<use href="#w" x="184" y="416"/><use href="#w" x="254" y="416"/><use href="#w" x="324" y="416"/><use href="#wl" x="394" y="416"/>
-<use href="#w" x="184" y="496"/><use href="#w" x="394" y="496"/>
-<use href="#bal" y="160"/><use href="#bal" y="240"/><use href="#bal" y="320"/><use href="#bal" y="400"/>
-<rect x="279" y="486" width="62" height="8" fill="#4A6C9E"/><rect x="287" y="494" width="46" height="66" fill="#0F2342"/><path d="M310 494V560" stroke="#2C4670" stroke-width="2"/>
-<use href="#tank" x="204" y="108"/><use href="#tank" x="242" y="108"/>
-<use href="#pv" x="296" y="120"/><use href="#pv" x="352" y="120"/><use href="#pv" x="408" y="120"/>
-</g>
-<g class="sl">
-<path d="M528 476L584 440L640 476Z" fill="#36578A"/><rect x="538" y="476" width="92" height="84" fill="#27447A"/><path d="M539 476V560" stroke="#4A6C9E" stroke-width="2"/>
-<rect x="550" y="494" width="22" height="28" rx="11" fill="#0F2342"/><rect x="598" y="494" width="22" height="28" rx="11" fill="#0F2342"/><rect x="576" y="520" width="18" height="40" fill="#0F2342"/>
-<rect x="480" y="526" width="46" height="34" rx="3" fill="#3A5A8A"/><rect x="480" y="526" width="46" height="6" rx="3" fill="#5C7AA8"/><path d="M488 540H518M488 547H518M488 554H518M516 526V506" stroke="#1C355B" stroke-width="2"/>
-<rect x="138" y="518" width="6" height="42" fill="#0C1D3A"/><circle cx="141" cy="498" r="27" fill="#22426F"/><circle cx="133" cy="489" r="13" fill="#2C4E7F"/>
-<ellipse cx="114" cy="486" rx="14" ry="62" fill="#1F3B66"/><ellipse cx="110" cy="480" rx="6" ry="48" fill="#294B7C"/>
-<ellipse cx="22" cy="514" rx="10" ry="40" fill="#1F3B66"/>
-</g>
-<line class="jb" id="job-line" x1="428" y1="344" x2="446" y2="270" stroke="#fff" stroke-width="2"/>
-<circle id="job-pulse" cx="415" cy="358" r="12" fill="none" stroke="#D9772F" stroke-width="3" opacity="0"/>
-<circle class="jb" id="job-ring" cx="415" cy="358" r="17" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="106.81" stroke-dashoffset="0" transform="rotate(180 415 358)"/>
-<circle class="jb" id="job-dot" cx="415" cy="358" r="9" fill="#D9772F"/>
-</svg>
-<div class="job" id="job"><span class="pt" aria-hidden="true"></span><div><b data-t="jobT">Bathroom leak, 2nd floor</b><small data-t="jobS">Team on the way</small></div></div>
+<div class="scene" id="scene" dir="ltr">
+<div class="job" id="job"></div>
+<div class="stage" id="stage">
+<picture class="pst"><source media="(max-width:900px)" srcset="/assets/hero-m.webp" width="1080" height="720"><img src="/assets/hero-d.webp" width="1360" height="1190" fetchpriority="high" decoding="async" data-ta="alt|sceneAl" alt="A scale model of one street: an apartment building with solar panels and water tanks, a building site with scaffolding and an excavator, a prefab chalet, a garden with a pool, and a truck and a van on the road."></picture>
+<div class="hs" id="hs" role="group"></div>
+</div>
 </div>
 </div>
 </section>
@@ -353,8 +361,9 @@ html[lang=ar] .lead,html[lang=ar] .onet>p,html[lang=ar] .head p,html[lang=ar] .s
 <div>
 <h2 id="ar-h" data-t="arH">Where we work</h2>
 <p data-t="arP">Tell us where the property is. We confirm the team and the timing before we quote, so you know when we can actually be there.</p>
-</div>
 <ul class="pins" id="pins"></ul>
+</div>
+<div class="map" id="map" aria-hidden="true"><div class="mlabs" id="mlabs"></div></div>
 </div>
 </section>
 
@@ -421,8 +430,7 @@ const AR = {
   h1a: 'اتصال واحد.', h1b: 'كل الاختصاصات.', h1c: 'مسؤولية كاملة.',
   lead: 'صيانة وإدارة مرافق وأعمال بناء للمنازل والمباني والمؤسسات في كل لبنان. مسؤول واحد، باسمه، يتابع طلبك من أول رسالة حتى استلامك العمل.',
   ctaWa: 'راسلنا على واتساب', call: 'اتصل',
-  jobT: 'تسرّب في الحمّام، الطابق الثاني', jobS: 'الفريق في الطريق',
-  sceneAl: 'رسم توضيحي: مبنى سكني مع خزانات مياه وألواح شمسية على السطح، ومولّد وفيلا بجانبه. نقطة نحاسية تحدد عملاً في الطابق الثاني.',
+  sceneAl: 'نموذج مصغّر لشارع: مبنى سكني مع ألواح شمسية وخزانات مياه، وورشة بناء مع سقالات وحفّارة، وشاليه جاهز، وحديقة مع مسبح، وشاحنة وفان على الطريق.',
   whoH: 'مَن يتصل بنا',
   w1h: 'المنازل', w1p: 'شقق وفلل وشاليهات في الجبل. تصليحات وتحسينات، وفريق على الأرض حين تكون مقيماً في الخارج، مع صور للأعمال نرسلها إليك على واتساب.',
   w2h: 'المباني', w2p: 'لجان المباني والمالكون. المولّدات وخزانات المياه والمضخات والأقسام المشتركة، بصيانة مجدولة بدل انتظار الأعطال.',
@@ -452,12 +460,30 @@ const UI = {
 };
 const CAT = [{"id":"construction","n":{"en":"Construction & Renovation","ar":"البناء والترميم"},"s":{"en":"New builds, full renovations, extensions and finishing, for homes and commercial buildings.","ar":"بناء جديد وترميم كامل وتوسعات وتشطيبات، للمنازل والمباني التجارية."},"note":null,"lead":null,"g":[{"h":null,"it":[{"en":"Residential and commercial construction","ar":"بناء سكني وتجاري"},{"en":"Complete building renovations","ar":"ترميم كامل للمباني"},{"en":"Extensions and additional floors","ar":"توسعات وإضافة طوابق"},{"en":"Interior and exterior finishing","ar":"تشطيبات داخلية وخارجية"},{"en":"Painting, plastering and tiling","ar":"دهان وتلييس وتبليط"},{"en":"Roofing and waterproofing","ar":"أعمال الأسطح والعزل المائي"},{"en":"Swimming pools","ar":"المسابح"},{"en":"Masonry and concrete works","ar":"أعمال الحجر والباطون"}]}]},{"id":"engineering","n":{"en":"Engineering Solutions","ar":"الحلول الهندسية"},"s":{"en":"Architectural, structural, civil, mechanical and electrical engineering, with project management through to permits.","ar":"هندسة معمارية وإنشائية ومدنية وميكانيكية وكهربائية، مع إدارة المشاريع وصولاً إلى التراخيص."},"note":{"en":"Engineering services and official technical sign-offs will be provided by appropriately qualified and licensed professionals.","ar":"تُقدَّم الخدمات الهندسية والتواقيع الفنية الرسمية من قِبل مهنيين مؤهّلين ومرخّصين أصولاً."},"lead":null,"g":[{"h":{"en":"Architectural engineering","ar":"الهندسة المعمارية"},"it":[{"en":"Architectural design and drawings","ar":"التصميم المعماري والمخططات"},{"en":"Residential and commercial layouts","ar":"توزيع المساحات السكنية والتجارية"},{"en":"Interior and exterior design","ar":"التصميم الداخلي والخارجي"},{"en":"3D architectural visualisation","ar":"تصوير معماري ثلاثي الأبعاد"}]},{"h":{"en":"Structural engineering","ar":"الهندسة الإنشائية"},"it":[{"en":"Structural calculations and designs","ar":"الحسابات والتصاميم الإنشائية"},{"en":"Foundations and concrete structures","ar":"الأساسات ومنشآت الباطون"},{"en":"Steel structures","ar":"المنشآت الحديدية"},{"en":"Structural inspections and assessments","ar":"الكشف والتقييم الإنشائي"}]},{"h":{"en":"Civil engineering","ar":"الهندسة المدنية"},"it":[{"en":"Infrastructure and road design","ar":"تصميم البنى التحتية والطرقات"},{"en":"Retaining wall and drainage design","ar":"تصميم جدران الدعم وتصريف المياه"}]},{"h":{"en":"Mechanical engineering","ar":"الهندسة الميكانيكية"},"it":[{"en":"HVAC systems: heating, cooling and ventilation","ar":"أنظمة التدفئة والتبريد والتهوئة"},{"en":"Pumps and water systems","ar":"المضخات وأنظمة المياه"}]},{"h":{"en":"Electrical engineering","ar":"الهندسة الكهربائية"},"it":[{"en":"Electrical installations","ar":"التمديدات الكهربائية"},{"en":"Lighting and distribution systems","ar":"أنظمة الإنارة والتوزيع"},{"en":"Generators and backup systems","ar":"المولّدات وأنظمة الطاقة الاحتياطية"},{"en":"Solar electrical engineering","ar":"الهندسة الكهربائية للطاقة الشمسية"}]},{"h":{"en":"Technical and project management","ar":"الإدارة الفنية وإدارة المشاريع"},"it":[{"en":"Technical studies","ar":"الدراسات الفنية"},{"en":"Quantity surveying","ar":"حساب الكميات"},{"en":"Cost estimation","ar":"تقدير الكلفة"},{"en":"Site supervision","ar":"الإشراف على المواقع"},{"en":"Quality control","ar":"مراقبة الجودة"},{"en":"Project management","ar":"إدارة المشاريع"},{"en":"Permit and approval coordination","ar":"متابعة التراخيص والموافقات"}]}]},{"id":"prefab","n":{"en":"Prefabricated Houses, Chalets & Modular Buildings","ar":"البيوت الجاهزة والشاليهات والمباني المسبقة الصنع"},"s":{"en":"Prefab houses, chalets, offices and modular buildings, turnkey from foundations to handover.","ar":"بيوت جاهزة وشاليهات ومكاتب ومبانٍ مسبقة الصنع، تسليم مفتاح من الأساسات حتى الاستلام."},"note":{"en":"Prime Facilities coordinates the manufacturers, engineering, transportation, installation and final handover.","ar":"تتولّى برايم فاسيليتيز التنسيق مع المصنّعين وأعمال الهندسة والنقل والتركيب حتى التسليم النهائي."},"lead":null,"g":[{"h":null,"it":[{"en":"Prefabricated houses","ar":"بيوت جاهزة"},{"en":"Mountain and countryside chalets","ar":"شاليهات في الجبل والريف"},{"en":"Modular homes and villas","ar":"منازل وفلل بنظام الوحدات"},{"en":"Expandable buildings","ar":"مبانٍ قابلة للتوسعة"},{"en":"Prefabricated offices","ar":"مكاتب جاهزة"},{"en":"Commercial and industrial structures","ar":"منشآت تجارية وصناعية"},{"en":"Custom-designed modular buildings","ar":"مبانٍ بنظام الوحدات بتصميم خاص"},{"en":"Turnkey delivery: foundations, transport, installation and finishing","ar":"تسليم مفتاح: الأساسات والنقل والتركيب والتشطيبات"}]}]},{"id":"maintenance","n":{"en":"Building Maintenance","ar":"صيانة المباني"},"s":{"en":"Planned and emergency maintenance for electrics, plumbing, HVAC, generators and roofs.","ar":"صيانة دورية وطارئة للكهرباء والسباكة والتكييف والمولّدات والأسطح."},"note":null,"lead":null,"g":[{"h":null,"it":[{"en":"Electrical maintenance","ar":"صيانة كهربائية"},{"en":"Plumbing and water systems","ar":"السباكة وأنظمة المياه"},{"en":"Heating, cooling and HVAC maintenance","ar":"صيانة التدفئة والتبريد وأنظمة التكييف والتهوئة"},{"en":"Generator maintenance","ar":"صيانة المولّدات"},{"en":"Waterproofing","ar":"العزل المائي"},{"en":"Roof repairs","ar":"تصليح الأسطح"},{"en":"Painting and general repairs","ar":"دهان وتصليحات عامة"},{"en":"Preventive maintenance","ar":"صيانة وقائية"},{"en":"Emergency maintenance coordination","ar":"تنسيق الصيانة الطارئة"}]}]},{"id":"fm","n":{"en":"Facilities Management","ar":"إدارة المرافق"},"s":{"en":"Day-to-day running of residential and commercial properties, including annual agreements.","ar":"إدارة يومية للعقارات السكنية والتجارية، بما في ذلك اتفاقيات سنوية."},"note":null,"lead":null,"g":[{"h":null,"it":[{"en":"Residential building management","ar":"إدارة المباني السكنية"},{"en":"Commercial property management","ar":"إدارة العقارات التجارية"},{"en":"Office and business facilities","ar":"مرافق المكاتب والشركات"},{"en":"Common-area maintenance","ar":"صيانة الأقسام المشتركة"},{"en":"Annual and technical maintenance contracts","ar":"عقود صيانة سنوية وفنية"},{"en":"Cleaning coordination","ar":"تنسيق أعمال التنظيف"},{"en":"Security service coordination","ar":"تنسيق خدمات الحراسة"},{"en":"Landscaping maintenance","ar":"صيانة المساحات الخضراء"},{"en":"Property inspection and reporting","ar":"الكشف على العقارات وإعداد التقارير"}]}]},{"id":"gardens","n":{"en":"Gardens & Landscaping","ar":"الحدائق وتنسيقها"},"s":{"en":"Garden design, irrigation, planting and outdoor structures, then regular upkeep.","ar":"تصميم الحدائق والريّ والزراعة والمنشآت الخارجية، ثم صيانتها بانتظام."},"note":null,"lead":null,"g":[{"h":null,"it":[{"en":"Garden design","ar":"تصميم الحدائق"},{"en":"Garden renovation","ar":"تجديد الحدائق"},{"en":"Landscaping","ar":"تنسيق المساحات الخارجية"},{"en":"Irrigation systems","ar":"أنظمة الريّ"},{"en":"Tree planting","ar":"زراعة الأشجار"},{"en":"Tree trimming and pruning","ar":"تقليم الأشجار وتشذيبها"},{"en":"Lawn installation and maintenance","ar":"تركيب العشب وصيانته"},{"en":"Outdoor lighting","ar":"الإنارة الخارجية"},{"en":"Pergolas and outdoor structures","ar":"العرائش والمنشآت الخارجية"},{"en":"Swimming pool surroundings","ar":"محيط المسابح"},{"en":"Regular garden maintenance","ar":"صيانة دورية للحدائق"}]}]},{"id":"solar","n":{"en":"Solar Energy Solutions","ar":"حلول الطاقة الشمسية"},"s":{"en":"Solar power and water heating for homes and businesses, designed, sized and maintained.","ar":"طاقة شمسية وتسخين مياه للمنازل والمؤسسات، بالتصميم وتحديد القدرة والصيانة."},"note":{"en":"We work with approved solar suppliers and installers.","ar":"نعمل مع مورّدين ومركّبين معتمدين للطاقة الشمسية."},"lead":null,"g":[{"h":null,"it":[{"en":"Residential solar systems","ar":"أنظمة شمسية سكنية"},{"en":"Commercial solar systems","ar":"أنظمة شمسية تجارية"},{"en":"Solar panels","ar":"ألواح شمسية"},{"en":"Batteries and storage","ar":"بطاريات وتخزين الطاقة"},{"en":"Inverters","ar":"محوّلات (إنفرتر)"},{"en":"Solar water heating","ar":"تسخين المياه بالطاقة الشمسية"},{"en":"System design and sizing","ar":"تصميم الأنظمة وتحديد قدرتها"},{"en":"Installation coordination","ar":"تنسيق التركيب"},{"en":"Maintenance and technical support","ar":"الصيانة والدعم الفني"}]}]},{"id":"civil","n":{"en":"Roads, Civil Works & Earthworks","ar":"الطرقات والأعمال المدنية والحفريات"},"s":{"en":"Roads, drainage, retaining walls and infrastructure, plus excavation, levelling and site preparation, for public and private projects.","ar":"طرقات وتصريف وجدران دعم وبنى تحتية، إلى جانب الحفر والتسوية وتجهيز المواقع، لمشاريع عامة وخاصة."},"note":null,"lead":null,"g":[{"h":{"en":"Roads and civil works","ar":"الطرقات والأعمال المدنية"},"it":[{"en":"Road construction","ar":"إنشاء الطرقات"},{"en":"Road rehabilitation","ar":"إعادة تأهيل الطرقات"},{"en":"Asphalt paving","ar":"التزفيت"},{"en":"Concrete roads","ar":"طرقات من الباطون"},{"en":"Retaining walls","ar":"جدران الدعم"},{"en":"Drainage systems","ar":"أنظمة تصريف المياه"},{"en":"Infrastructure works","ar":"أعمال البنى التحتية"},{"en":"Public and private road projects","ar":"مشاريع طرقات عامة وخاصة"},{"en":"Land development","ar":"تطوير الأراضي"}]},{"h":{"en":"Excavation and earthworks","ar":"الحفريات وأعمال الأتربة"},"it":[{"en":"Land excavation","ar":"حفر الأراضي"},{"en":"Building foundations","ar":"أساسات المباني"},{"en":"Earthmoving","ar":"نقل الأتربة"},{"en":"Demolition coordination","ar":"تنسيق أعمال الهدم"},{"en":"Rock breaking","ar":"تكسير الصخور"},{"en":"Land levelling","ar":"تسوية الأراضي"},{"en":"Backfilling","ar":"الردم"},{"en":"Soil removal","ar":"إزالة التربة"},{"en":"Site preparation","ar":"تجهيز المواقع"}]}]},{"id":"materials","n":{"en":"Building Materials & Supply","ar":"مواد البناء والتوريد"},"s":{"en":"Steel, cement, blocks, ready-mix concrete, aggregates and finishing supplies, delivered to site.","ar":"حديد وإسمنت وبلوك وباطون جاهز ورمل وبحص ولوازم تشطيب، تُسلَّم إلى الموقع."},"note":null,"lead":{"en":"Supply and delivery of:","ar":"توريد وتسليم:"},"g":[{"h":null,"it":[{"en":"Steel and reinforcement bars","ar":"الحديد وقضبان التسليح"},{"en":"Cement","ar":"الإسمنت"},{"en":"Concrete blocks","ar":"حجارة البلوك"},{"en":"Ready-mix concrete","ar":"الباطون الجاهز"},{"en":"Sand and aggregates","ar":"الرمل والبحص"},{"en":"Insulation materials","ar":"مواد العزل"},{"en":"Building and finishing supplies","ar":"لوازم البناء والتشطيب"}]}]},{"id":"transport","n":{"en":"Transportation & Equipment","ar":"النقل والمعدات"},"s":{"en":"Trucks, site logistics, heavy-equipment transport and machinery hire.","ar":"شاحنات وخدمات لوجستية للمواقع ونقل معدات ثقيلة واستئجار آليات."},"note":null,"lead":null,"g":[{"h":null,"it":[{"en":"Pickup truck supply","ar":"تأمين شاحنات بيك أب"},{"en":"Truck transportation","ar":"النقل بالشاحنات"},{"en":"Heavy equipment transportation","ar":"نقل المعدات الثقيلة"},{"en":"Excavator and machinery rental coordination","ar":"تنسيق استئجار الحفّارات والآليات"},{"en":"Site delivery and logistics","ar":"التوصيل إلى المواقع والخدمات اللوجستية"}]}]}];
 const AREAS = [['beirut', 'Beirut', 'بيروت'], ['ml', 'Mount Lebanon', 'جبل لبنان'], ['north', 'North', 'الشمال'], ['akkar', 'Akkar', 'عكار'], ['bekaa', 'Bekaa', 'البقاع'], ['bh', 'Baalbek-Hermel', 'بعلبك الهرمل'], ['south', 'South', 'الجنوب'], ['nab', 'Nabatieh', 'النبطية']];
+// map positions: lat, lon, label side (w/e). Governorates are pinned at their main town.
+const AREA_LL = { beirut: [33.893, 35.502, 'w'], ml: [33.93, 35.68, 'e'], north: [34.43, 35.84, 'w'], akkar: [34.545, 36.08, 'e'], bekaa: [33.85, 35.9, 'e'], bh: [34.006, 36.21, 'e'], south: [33.56, 35.37, 'w'], nab: [33.378, 35.484, 'e'] };
 
 const EN = {};
 $$('[data-t]').forEach(el => { EN[el.dataset.t] = el.innerHTML; });
 $$('[data-ta]').forEach(el => { const [a, k] = el.dataset.ta.split('|'); EN[k] = el.getAttribute(a); });
 
 const svcSel = $('#f-svc'), areaSel = $('#f-area'), out = $('#out'), msg = $('#msg'), cps = $('#cps'), tag = $('#tag'), langBtn = $('#lang');
+UI.en.hero = {
+  group: 'Parts of the street. Choose one to see which service covers it.',
+  steps: ['Reported', 'Booked', 'Signed off'],
+  story: [['Bathroom leak, 2nd floor', 'Reported on WhatsApp at 09:12'], ['Plumber and plasterer booked', 'Your project lead coordinates both'], ['Fixed, replastered, signed off', 'Photos sent to the owner on WhatsApp']],
+  hint: 'Tap any part of the street', hintF: 'Select any part of the street', replay: 'Replay the job', see: 'See what’s included',
+  parts: { construction: 'Building under construction', engineering: 'Site survey', prefab: 'Prefab chalet', maintenance: 'Leak, tanks and generator', fm: 'Entrance and common areas', gardens: 'Garden and pool', solar: 'Solar panels', civil: 'Road and excavation', materials: 'Blocks and steel', transport: 'Flatbed truck' },
+  lines: { construction: 'New builds, extensions and additional floors, through to finishing.', engineering: 'Structural design, inspections, site supervision and permits.', prefab: 'Chalets and modular buildings, turnkey from foundations to finishing.', maintenance: 'Plumbing, electrics, waterproofing and generators, planned or urgent.', fm: 'Common areas, cleaning and security coordination, on an annual contract.', gardens: 'Garden design, irrigation, trees, pools and outdoor lighting.', solar: 'Panels, inverters and batteries, sized for the building and maintained.', civil: 'Excavation, roads, drainage and retaining walls.', materials: 'Steel, cement, blocks and ready-mix, delivered to site.', transport: 'Trucks and heavy-equipment transport, plus machinery hire.' }
+};
+UI.ar.hero = {
+  group: 'أجزاء الشارع. اختر جزءاً لتعرف الخدمة المسؤولة عنه.',
+  steps: ['البلاغ', 'التكليف', 'التسليم'],
+  story: [['تسرّب في الحمّام، الطابق الثاني', 'وصل البلاغ على واتساب الساعة 09:12'], ['تكليف سبّاك وفنّي تلييس', 'مسؤول مشروعك ينسّق بينهما'], ['تم الإصلاح والتلييس والتسليم', 'أُرسلت الصور إلى المالك على واتساب']],
+  hint: 'اضغط على أي جزء من الشارع', hintF: 'اختر أي جزء من الشارع', replay: 'أعد عرض العمل', see: 'ما تشمله الخدمة',
+  parts: { construction: 'مبنى قيد الإنشاء', engineering: 'مسح الموقع', prefab: 'شاليه جاهز', maintenance: 'التسرّب والخزانات والمولّد', fm: 'المدخل والمساحات المشتركة', gardens: 'الحديقة والمسبح', solar: 'الألواح الشمسية', civil: 'الطريق والحفريات', materials: 'بلوك وحديد', transport: 'شاحنة نقل' },
+  lines: { construction: 'أبنية جديدة وتوسعات وطوابق إضافية حتى التشطيب.', engineering: 'تصميم إنشائي وكشوفات وإشراف على الموقع ورخص.', prefab: 'شاليهات ومبانٍ مسبقة الصنع، تسليم مفتاح من الأساسات حتى التشطيب.', maintenance: 'سباكة وكهرباء وعزل ومولّدات، صيانة دورية أو طارئة.', fm: 'المساحات المشتركة وتنسيق التنظيف والحراسة، بعقد سنوي.', gardens: 'تصميم حدائق وري وأشجار ومسابح وإنارة خارجية.', solar: 'ألواح وعاكسات وبطاريات بقدرة تناسب المبنى، مع الصيانة.', civil: 'حفريات وطرقات وتصريف مياه وجدران دعم.', materials: 'حديد وإسمنت وبلوك وباطون جاهز، تُسلَّم إلى الموقع.', transport: 'شاحنات ونقل معدات ثقيلة واستئجار آليات.' }
+};
 let lang = H.lang === 'ar' ? 'ar' : 'en';
 
 const norm = t => t.toLowerCase().normalize('NFKD').replace(/[̀-ًͯ-ٰٟـ]/g, '').replace(/[إأآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').trim();
@@ -514,7 +540,10 @@ document.addEventListener('click', e => {
 function renderLists() {
   const L = lang === 'ar' ? 2 : 1, u = UI[lang];
   renderCat();
-  $('#pins').innerHTML = AREAS.map(a => `<li><span class="pt" aria-hidden="true"></span>${esc(a[L])}</li>`).join('');
+  heroText();
+  $('#pins').innerHTML = AREAS.map(a => `<li data-area="${a[0]}"><span class="pt" aria-hidden="true"></span>${esc(a[L])}</li>`).join('');
+  $('#mlabs').innerHTML = AREAS.filter(a => AREA_LL[a[0]]).map(a => `<span class="ml ${AREA_LL[a[0]][2]}" data-area="${a[0]}" dir="${lang === 'ar' ? 'rtl' : 'ltr'}">${esc(a[L])}</span>`).join('');
+  if (window.__pfMap) window.__pfMap.invalidate();
   const sv = svcSel.value, av = areaSel.value;
   svcSel.innerHTML = `<option value="">${esc(u.svc0)}</option>` + CAT.map(s => `<option value="${s.id}">${esc(s.n[lang])}</option>`).join('') + `<option value="other">${esc(u.other)}</option>`;
   areaSel.innerHTML = `<option value="">${esc(u.area0)}</option>` + AREAS.map(a => `<option value="${a[0]}">${esc(a[L])}</option>`).join('');
@@ -529,7 +558,6 @@ function setLang(l) {
   $$('[data-ta]').forEach(el => { const [a, k] = el.dataset.ta.split('|'); if (D[k] != null) el.setAttribute(a, D[k]); });
   tag.textContent = u.tag; tag.lang = l === 'ar' ? 'en' : 'ar'; tag.dir = l === 'ar' ? 'ltr' : 'rtl'; tag.classList.toggle('lat', l === 'ar');
   langBtn.textContent = u.toggle; langBtn.lang = u.toggleLang;
-  $('#job').dir = l === 'ar' ? 'rtl' : 'ltr';
   document.title = u.title;
   out.hidden = true;
   renderLists();
@@ -543,6 +571,144 @@ function setPhones() {
   $$('[data-tel]').forEach(a => { if (CFG.phone) a.href = 'tel:' + CFG.phone.replace(/\s/g, ''); });
   $$('[data-wa]').forEach(a => { if (CFG.wa) { a.href = 'https://wa.me/' + CFG.wa; a.target = '_blank'; a.rel = 'noopener'; } });
 }
+
+// ---- hero: the street model, its hotspots and the job story
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fineP = matchMedia('(pointer: fine)').matches;
+const phoneMQ = matchMedia('(max-width: 900px)');
+// hotspot positions on the still image, as fractions of its box (written by tools/scene/poster.js)
+const POSE = {"d":{"solar":[0.5673,0.3544],"maintenance":[0.546,0.5483],"fm":[0.4786,0.5786],"construction":[0.3434,0.357],"engineering":[0.2102,0.4507],"civil":[0.3007,0.4738],"materials":[0.3478,0.5612],"transport":[0.1886,0.5368],"prefab":[0.7688,0.5361],"gardens":[0.7801,0.6778]},"m":{"solar":[0.5715,0.1337],"maintenance":[0.5483,0.4122],"fm":[0.4747,0.4604],"construction":[0.3348,0.1715],"engineering":[0.1953,0.2992],"civil":[0.2867,0.3228],"materials":[0.335,0.4405],"transport":[0.1629,0.4041],"prefab":[0.7912,0.3965],"gardens":[0.8136,0.5907]}};
+const HERO = { api: null, stage: -1, part: null, done: false, an: null, t: [] };
+const hs = $('#hs'), job = $('#job'), stage = $('#stage');
+hs.innerHTML = CAT.map(c => `<button type="button" class="hp" data-part="${c.id}" aria-pressed="false"><span class="tip"></span></button>`).join('');
+function heroText() {
+  const u = UI[lang].hero;
+  hs.setAttribute('aria-label', u.group);
+  hs.querySelectorAll('.hp').forEach(b => {
+    const id = b.dataset.part, c = CAT.find(x => x.id === id);
+    b.setAttribute('aria-label', `${u.parts[id]}: ${c.n[lang]}`);
+    b.querySelector('.tip').textContent = u.parts[id];
+    b.querySelector('.tip').dir = lang === 'ar' ? 'rtl' : 'ltr';
+  });
+  job.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  renderJob();
+}
+function renderJob() {
+  const u = UI[lang].hero;
+  if (HERO.part) {
+    const id = HERO.part, c = CAT.find(x => x.id === id);
+    job.className = 'job pt';
+    job.innerHTML = `<p class="jk">${esc(u.parts[id])}</p><b>${esc(c.n[lang])}</b><small>${esc(u.lines[id])}</small><div class="jac"><a class="jl" href="#svc-${id}" data-open="${id}">${esc(u.see)}</a><button type="button" class="jx" data-act="replay">${esc(u.replay)}</button></div>`;
+    return;
+  }
+  const st = Math.max(0, HERO.stage);
+  job.className = HERO.done ? 'job dn' : 'job';
+  job.innerHTML = `<ol class="jst">${u.steps.map((t, i) => `<li class="${i < st ? 'dn' : i === st ? 'on' : ''}"${i === st ? ' aria-current="step"' : ''}>${esc(t)}</li>`).join('')}</ol><b>${esc(u.story[st][0])}</b><small>${esc(u.story[st][1])}</small>` +
+    (HERO.done ? `<div class="jac"><span class="jh">${esc(fineP ? u.hintF : u.hint)}</span><button type="button" class="jx" data-act="replay">${esc(u.replay)}</button></div>` : '');
+}
+function placePins(a) {
+  HERO.an = a;
+  for (const b of hs.children) {
+    const p = a[b.dataset.part]; if (!p) continue;
+    b.style.transform = `translate(${p.x.toFixed(1)}px,${p.y.toFixed(1)}px)`;
+    b.classList.toggle('occ', !!p.hid);
+  }
+}
+function placeStill() {
+  const P = POSE[phoneMQ.matches ? 'm' : 'd'], w = stage.clientWidth, h = stage.clientHeight, a = {};
+  for (const k in P) a[k] = { x: P[k][0] * w, y: P[k][1] * h, hid: false };
+  placePins(a);
+}
+function setStage(n) {
+  HERO.stage = n;
+  if (HERO.api) HERO.api.story(n, reduce);
+  hs.querySelector('[data-part=maintenance]').classList.toggle('cur', !HERO.done);
+  renderJob();
+}
+function stopStory() { HERO.t.forEach(clearTimeout); HERO.t = []; }
+function finishStory() {
+  HERO.done = true; job.setAttribute('aria-live', 'polite');
+  hs.querySelector('[data-part=maintenance]').classList.remove('cur');
+  hs.classList.add('on'); renderJob();
+}
+function playStory() {
+  stopStory(); selectPart(null, true);
+  HERO.done = false; job.removeAttribute('aria-live'); hs.classList.remove('on');
+  if (reduce) { setStage(2); finishStory(); return; }
+  setStage(0);
+  HERO.t = [setTimeout(() => setStage(1), 2000), setTimeout(() => setStage(2), 4200), setTimeout(finishStory, 5000)];
+}
+function selectPart(id, quiet) {
+  if (id && !HERO.done) { stopStory(); setStage(2); finishStory(); }
+  HERO.part = id;
+  hs.querySelectorAll('.hp').forEach(b => { const on = b.dataset.part === id; b.classList.toggle('sel', on); b.setAttribute('aria-pressed', String(on)); });
+  if (HERO.api) { HERO.api.select(id); if (id) HERO.api.turnTo(id); }
+  if (!quiet) renderJob();
+}
+hs.addEventListener('click', e => { const b = e.target.closest('.hp'); if (b) selectPart(HERO.part === b.dataset.part ? null : b.dataset.part); });
+hs.addEventListener('pointerover', e => { const b = e.target.closest('.hp'); if (b && HERO.api) HERO.api.hover(b.dataset.part); });
+hs.addEventListener('pointerout', e => { if (e.target.closest('.hp') && HERO.api) HERO.api.hover(null); });
+job.addEventListener('click', e => { if (e.target.closest('[data-act=replay]')) playStory(); });
+function onPick(id, pt) {
+  if (!id && pt && HERO.an && !fineP) {
+    let best = null, bd = 30 * 30;
+    for (const k in HERO.an) { const p = HERO.an[k]; if (p.hid) continue; const d = (p.x - pt.x) ** 2 + (p.y - pt.y) ** 2; if (d < bd) { bd = d; best = k; } }
+    id = best;
+  }
+  selectPart(id);
+}
+function onHover(id) { hs.querySelectorAll('.hp').forEach(b => b.classList.toggle('hov', b.dataset.part === id)); }
+function mount3d(m, intro) {
+  const api = m.createScene(stage, { gsap: window.gsap, calm: reduce, frame: () => phoneMQ.matches ? { margin: .95, lift: 0 } : { margin: .88, lift: .2 }, still: /[?&]still\b/.test(location.search), onFrame: placePins, onPick, onHover, onLost: () => { stage.classList.remove('is3d'); HERO.api = null; placeStill(); } });
+  HERO.api = api;
+  api.story(Math.max(0, HERO.stage), true);
+  if (HERO.part) api.select(HERO.part);
+  stage.classList.add('is3d');
+  return api;
+}
+const STILL_MODE = /[?&]still=/.test(location.search);
+// skip the 3D on Data Saver and on very low-memory devices; the stills stand in
+const want3d = !(navigator.connection && navigator.connection.saveData) && (navigator.deviceMemory || 4) >= 2 && 'ResizeObserver' in window;
+const sceneP = want3d ? import('/assets/scene.js') : Promise.reject(new Error('2d'));
+sceneP.catch(() => {});
+placeStill();
+addEventListener('resize', () => { if (!HERO.api) placeStill(); });
+
+// ---- coverage map, mounted when the Areas section comes near
+const mapEl = $('#map'), areasWrap = mapEl.parentElement;
+const hotArea = id => $$('#pins li, #mlabs .ml').forEach(el => el.classList.toggle('hot', el.dataset.area === id));
+const noMap = () => areasWrap.classList.toggle('has-map', false);
+$('#pins').addEventListener('pointerover', e => { const li = e.target.closest('li'); if (li && window.__pfMap) { window.__pfMap.focus(li.dataset.area); hotArea(li.dataset.area); } });
+$('#pins').addEventListener('pointerleave', () => { if (window.__pfMap) { window.__pfMap.focus(null); hotArea(null); } });
+if (want3d && !STILL_MODE) {
+  areasWrap.classList.add('has-map');
+  const mio = new IntersectionObserver(es => {
+    if (!es[0].isIntersecting) return;
+    mio.disconnect();
+    sceneP.then(m => {
+      try {
+        window.__pfMap = m.createMap(mapEl, {
+          gsap: window.gsap, calm: reduce,
+          points: AREAS.filter(a => AREA_LL[a[0]]).map(a => ({ id: a[0], lat: AREA_LL[a[0]][0], lon: AREA_LL[a[0]][1] })),
+          onFrame: an => {
+            const W = mapEl.clientWidth;
+            mapEl.classList.toggle('nolab', W < 440);
+            $$('#mlabs .ml').forEach(el => {
+              const p = an[el.dataset.area]; if (!p) return;
+              const w = el.offsetWidth + 14, pref = AREA_LL[el.dataset.area][2];
+              const side = pref === 'e' ? (p.x + w > W ? 'w' : 'e') : (p.x - w < 0 ? 'e' : 'w');
+              el.classList.toggle('e', side === 'e'); el.classList.toggle('w', side === 'w');
+              el.style.left = p.x + 'px'; el.style.top = p.y + 'px';
+            });
+          },
+          onHover: hotArea, onShown: () => mapEl.classList.add('on'), onLost: noMap
+        });
+      } catch (e) { noMap(); }
+    }, noMap);
+  }, { rootMargin: '400px 0px' });
+  mio.observe(mapEl);
+}
+
 
 langBtn.addEventListener('click', () => setLang(lang === 'ar' ? 'en' : 'ar'));
 if (lang === 'ar') setLang('ar'); else { renderLists(); setPhones(); }
@@ -582,33 +748,43 @@ $('#cp').addEventListener('click', async () => {
   catch (e) { cps.textContent = UI[lang].blocked; }
 });
 
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-if (window.gsap && !reduce) {
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const STILL = (location.search.match(/[?&]still=(d|m)/) || [])[1];
+const fontsP = Promise.race([document.fonts ? document.fonts.ready : null, wait(700)]);
+if (STILL) {
+  // render the fallback image: tools/scene/poster.js
+  H.classList.remove('anim'); H.classList.add('still', 'still-' + STILL);
+  sceneP.then(m => { mount3d(m); HERO.api.story(2, true); setTimeout(() => { const a = HERO.api.anchors(), w = stage.clientWidth, h = stage.clientHeight, o = {}; for (const k in a) o[k] = [+(a[k].x / w).toFixed(4), +(a[k].y / h).toFixed(4)]; window.__pose = o; }, 300); });
+} else if (window.gsap && !reduce) {
   try {
-    const run = () => {
+    const run = m => {
+      let api = null;
+      if (m) { try { api = mount3d(m); } catch (e) { api = null; } }
       const hero = $('.hero'), fly = document.createElement('span');
       fly.className = 'fly'; fly.setAttribute('aria-hidden', 'true'); hero.appendChild(fly);
-      const hr = hero.getBoundingClientRect(), mk = $('#hm').getBoundingClientRect(), sc = $('#scene').getBoundingClientRect();
-      const a = $('#hm-dot').getBoundingClientRect(), b = $('#job-dot').getBoundingClientRect();
-      const dA = mk.width / 120 * 18, dB = sc.width / 640 * 18;
+      const pin = hs.querySelector('[data-part=maintenance]');
+      if (api) placePins(api.anchors()); else placeStill();
+      const hr = hero.getBoundingClientRect(), mk = $('#hm').getBoundingClientRect(), sr = stage.getBoundingClientRect();
+      const a = $('#hm-dot').getBoundingClientRect(), pa = HERO.an && HERO.an.maintenance;
+      const dA = mk.width / 120 * 18, dB = 14;
       const ax = a.left + a.width / 2 - hr.left, ay = a.top + a.height / 2 - hr.top;
-      const bx = b.left + b.width / 2 - hr.left, by = b.top + b.height / 2 - hr.top;
-      gsap.set(['#job-dot', '#job-ring', '#job-line', '#job'], { autoAlpha: 0 });
+      const bx = sr.left + (pa ? pa.x : sr.width / 2) - hr.left, by = sr.top + (pa ? pa.y : sr.height / 2) - hr.top;
       const land = gsap.timeline({ paused: true })
-        .set('#job-dot', { autoAlpha: 1 })
-        .fromTo('#job-pulse', { attr: { r: 12 }, opacity: .9 }, { attr: { r: 42 }, opacity: 0, duration: .8, ease: 'power2.out', immediateRender: false })
-        .fromTo('#job-ring', { strokeDashoffset: 106.81, autoAlpha: 1 }, { strokeDashoffset: 0, duration: .6, ease: 'power2.inOut', immediateRender: false }, '<')
-        .fromTo(['#job-line', '#job'], { autoAlpha: 0, y: 6 }, { autoAlpha: 1, y: 0, duration: .4, ease: 'power2.out', immediateRender: false }, '-=.25');
+        .add(() => { setStage(0); pin.classList.add('cur'); })
+        .fromTo(pin, { scale: 0 }, { scale: 1, duration: .45, ease: 'back.out(2)', immediateRender: false })
+        .fromTo('#job', { autoAlpha: 0, y: 8 }, { autoAlpha: 1, y: 0, duration: .45, ease: 'power2.out', immediateRender: false }, '-=.2')
+        .add(() => { gsap.set(pin, { clearProps: 'transform' }); placePins(HERO.api ? HERO.api.anchors() : HERO.an); playStory(); });
+      gsap.set('#job', { autoAlpha: 0 });
       const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
       tl.from('#hm-dot', { scale: 0, svgOrigin: '74 48', duration: .5 })
         .from('#hm-ring', { strokeDashoffset: 157.08, duration: .75, ease: 'power2.inOut' }, '+=.05')
         .from('#hm-stem', { scaleY: 0, svgOrigin: '35 14', duration: .5 }, '-=.3')
-        .from('.hl .l > span', { yPercent: 110, duration: .7, stagger: .08 }, '-=.35')
-        .from('.sl', { autoAlpha: 0, y: 24, duration: .7, stagger: .1 }, '-=.6')
-        .from('.hero .r', { autoAlpha: 0, y: 12, duration: .5, stagger: .07 }, '-=.5');
-      if (b.top < innerHeight - 40) {
+        .from('.hl .l > span', { yPercent: 110, duration: .7, stagger: .08 }, '-=.35');
+      if (api) api.intro(tl, '-=.55'); else tl.from('.pst', { autoAlpha: 0, y: 24, duration: .7 }, '-=.55');
+      tl.from('.hero .r', { autoAlpha: 0, y: 12, duration: .5, stagger: .07 }, api ? '-=1.4' : '-=.5');
+      if (hr.top + by < innerHeight - 40 && pa) {
         gsap.set(fly, { width: dA, height: dA, x: ax - dA / 2, y: ay - dA / 2 });
-        tl.set(fly, { visibility: 'visible' }, '-=.3')
+        tl.set(fly, { visibility: 'visible' }, '-=.25')
           .to(fly, { x: bx - dB / 2, width: dB, height: dB, duration: .85, ease: 'power1.inOut' })
           .to(fly, { y: by - dB / 2, duration: .85, ease: 'power2.in' }, '<')
           .set(fly, { visibility: 'hidden' })
@@ -619,17 +795,23 @@ if (window.gsap && !reduce) {
         else land.play();
       }
       H.classList.remove('anim');
+      if (!api) sceneP.then(late => {
+        if (HERO.api) return;
+        try { mount3d(late); gsap.from('.gl', { autoAlpha: 0, duration: .6 }); } catch (e) {}
+      }, () => {});
     };
-    Promise.race([document.fonts ? document.fonts.ready : null, new Promise(r => setTimeout(r, 700))]).then(run, run);
+    fontsP.then(() => Promise.race([sceneP.catch(() => null), wait(500).then(() => null)])).then(run, () => run(null));
     if (window.ScrollTrigger) {
       gsap.registerPlugin(ScrollTrigger);
       gsap.matchMedia().add('(min-width: 761px)', () => {
         gsap.fromTo('#trk', { '--p': 0 }, { '--p': 1, ease: 'none', scrollTrigger: { trigger: '#trk', start: 'top 80%', end: 'bottom 45%', scrub: .6 } });
       });
     }
-  } catch (err) { H.classList.remove('anim'); }
+  } catch (err) { H.classList.remove('anim'); playStory(); }
 } else {
   H.classList.remove('anim');
+  sceneP.then(m => { try { mount3d(m); } catch (e) {} }, () => {});
+  playStory();
 }
 }
 </script>
