@@ -129,7 +129,7 @@ html[dir=ltr] .ar{text-align:left}
 html[dir=rtl] .ar{text-align:right}
 .who{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:var(--g)}
 .c3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--g)}
-.wim{display:block;width:100%;height:auto;aspect-ratio:4/3;border-radius:12px;background:var(--navy);margin-bottom:20px}
+.wim{display:block;width:100%;height:auto;aspect-ratio:4/3;margin-bottom:12px}
 .c3 p,.head p,.st p{color:var(--mut)}
 .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--g);align-items:end;margin-bottom:clamp(40px,5vw,64px)}
 .head h2{margin:0}
@@ -155,15 +155,15 @@ html[dir=rtl] .ar{text-align:right}
 .tb:hover{text-decoration-thickness:2px}
 .cat{border-top:2px solid var(--navy)}
 .svc{border-bottom:1px solid var(--rule)}
-.svc>summary{display:grid;grid-template-columns:88px minmax(0,4fr) minmax(0,7fr) 24px;gap:24px;align-items:center;padding:14px 12px;list-style:none;cursor:pointer;transition:background-color .2s}
+.svc>summary{display:grid;grid-template-columns:120px minmax(0,4fr) minmax(0,7fr) 24px;gap:24px;align-items:center;padding:8px 12px;list-style:none;cursor:pointer;transition:background-color .2s}
 .svc>summary::-webkit-details-marker{display:none}
 .svc>summary:hover{background:var(--mist)}
 .svc h3{margin:0;font-size:21px}
-.sth{display:block;width:88px;height:66px;border-radius:8px;background:var(--navy)}
+.sth{display:block;width:120px;height:90px}
 .svc .sd{color:var(--mut)}
 .chev{align-self:center;color:var(--navy);transition:transform .2s}
 .svc[open] .chev{transform:rotate(180deg)}
-.pan{display:grid;grid-template-columns:88px minmax(0,4fr) minmax(0,7fr) 24px;gap:24px;padding:2px 12px 36px;animation:pin .25s ease-out}
+.pan{display:grid;grid-template-columns:120px minmax(0,4fr) minmax(0,7fr) 24px;gap:24px;padding:2px 12px 36px;animation:pin .25s ease-out}
 .side{grid-row:1;grid-column:1/3;align-self:start;position:sticky;top:96px;display:flex;flex-direction:column;align-items:flex-start;gap:16px}
 .body{grid-column:3/5;grid-row:1}
 .lead2{font-weight:500;color:var(--navy);margin-bottom:6px}
@@ -254,7 +254,7 @@ html[lang=ar] .hl .l{padding-bottom:.12em}
 html[lang=ar] .lead,html[lang=ar] .onet>p,html[lang=ar] .head p,html[lang=ar] .svhd p,html[lang=ar] .cti>p{line-height:1.8}
 .anim #hm,.anim .hl,.anim .hero .r,.anim .pst,.anim .gl,.anim #job,.anim .hp{visibility:hidden}
 @media (max-width:900px){.who,.svhd,.one,.areas,.areas.has-map,.ct,.head{grid-template-columns:minmax(0,1fr)}.map{aspect-ratio:1/1;max-width:520px;margin-inline:auto}.onet{order:-1}.ft{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fl{grid-column:1/-1}.menu{display:inline-flex}#nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;padding:8px max(5vw,16px) 20px;background:#fff;border-bottom:1px solid var(--rule)}#nav.open{display:flex}#nav a:not(.btn){padding-block:14px;border-bottom:1px solid var(--rule)}#nav .btn{margin-top:14px}}
-@media (max-width:760px){.rail{display:none}.steps{grid-template-columns:minmax(0,1fr)}.st{padding-inline-start:42px}.dot{position:absolute;inset-inline-start:0;top:0}html[lang=ar] .dot{top:4px}.st h3{margin-top:0}.st:not(:last-child)::after{content:"";position:absolute;inset-inline-start:10px;top:26px;bottom:calc(-1 * var(--g));width:2px;background:var(--line)}.svc>summary{grid-template-columns:64px minmax(0,1fr) 24px;gap:4px 14px;padding-inline:4px}.sth{width:64px;height:48px;grid-row:1/3;align-self:start}.svc h3{grid-column:2}.svc .sd{grid-row:2;grid-column:2;font-size:15px}.chev{grid-column:3;grid-row:1/3}.pan{grid-template-columns:minmax(0,1fr);gap:20px;padding-inline:4px}.body{grid-column:1}.side{grid-row:2;grid-column:1;position:static}}
+@media (max-width:760px){.rail{display:none}.steps{grid-template-columns:minmax(0,1fr)}.st{padding-inline-start:42px}.dot{position:absolute;inset-inline-start:0;top:0}html[lang=ar] .dot{top:4px}.st h3{margin-top:0}.st:not(:last-child)::after{content:"";position:absolute;inset-inline-start:10px;top:26px;bottom:calc(-1 * var(--g));width:2px;background:var(--line)}.svc>summary{grid-template-columns:80px minmax(0,1fr) 24px;gap:4px 12px;padding-inline:4px}.sth{width:80px;height:60px;grid-row:1/3;align-self:start}.svc h3{grid-column:2}.svc .sd{grid-row:2;grid-column:2;font-size:15px}.chev{grid-column:3;grid-row:1/3}.pan{grid-template-columns:minmax(0,1fr);gap:20px;padding-inline:4px}.body{grid-column:1}.side{grid-row:2;grid-column:1;position:static}}
 @media (max-width:900px){.hero{padding-top:20px;padding-bottom:36px}.hgrid{display:flex;flex-direction:column;align-items:stretch;gap:0}.htext{display:contents}.hmk{order:0;width:32px;margin-bottom:12px}.hl{order:1;margin-bottom:14px}.scene{order:2;max-width:none;aspect-ratio:auto;display:flex;flex-direction:column;gap:8px;margin-bottom:16px}.stage{position:relative;inset:auto;aspect-ratio:3/2}.job{position:relative;width:auto;padding:10px 12px;height:120px;overflow:hidden;font-size:13px}.job.is-part .jk,.job.is-part small,.job.is-done small{display:none}.job.is-part b{min-height:40px}.job b{font-size:15px}.job small{font-size:13px}.jst{margin-bottom:6px}.jac{padding-top:4px}.lead{order:3;margin-bottom:18px}.acts{order:4}#tag{order:5;margin-top:22px}.hp::before{inset:14px;box-shadow:0 0 0 2px #fff}.tip{display:none}}
 @media (max-width:640px){.c3,.r2{grid-template-columns:minmax(0,1fr)}.c3>div{display:grid;grid-template-columns:104px minmax(0,1fr);gap:0 16px;align-items:start}.wim{grid-row:1/3;margin:4px 0 0}.c3 h3{margin-bottom:4px}.ft{grid-template-columns:minmax(0,1fr)}.logo{font-size:18px}}
 @media (pointer:coarse){.is3d .hp{pointer-events:none}}
@@ -312,9 +312,9 @@ html.still,html.still body,html.still .hero{background:transparent!important}htm
 <div class="wrap who">
 <h2 id="who-h" data-t="whoH">Who calls us</h2>
 <div class="c3">
-<div><img class="wim" src="/assets/v/home.webp" width="640" height="480" loading="lazy" decoding="async" alt=""><h3 data-t="w1h">Homes</h3><p data-t="w1p">Apartments, villas and mountain chalets. Repairs and upgrades, and someone on the ground when you live abroad, with photos of the work sent to you on WhatsApp.</p></div>
-<div><img class="wim" src="/assets/v/bldg.webp" width="640" height="480" loading="lazy" decoding="async" alt=""><h3 data-t="w2h">Buildings</h3><p data-t="w2p">Building committees and owners. Generators, water tanks, pumps and common areas, looked after on a schedule instead of after a breakdown.</p></div>
-<div><img class="wim" src="/assets/v/shop.webp" width="640" height="480" loading="lazy" decoding="async" alt=""><h3 data-t="w3h">Businesses</h3><p data-t="w3p">Shops, offices, clinics, schools and restaurants. Work planned around your opening hours, with one person to call about all of it.</p></div>
+<div><img class="wim" src="/assets/p/home.webp" width="1200" height="900" loading="lazy" decoding="async" alt=""><h3 data-t="w1h">Homes</h3><p data-t="w1p">Apartments, villas and mountain chalets. Repairs and upgrades, and someone on the ground when you live abroad, with photos of the work sent to you on WhatsApp.</p></div>
+<div><img class="wim" src="/assets/p/bldg.webp" width="1200" height="900" loading="lazy" decoding="async" alt=""><h3 data-t="w2h">Buildings</h3><p data-t="w2p">Building committees and owners. Generators, water tanks, pumps and common areas, looked after on a schedule instead of after a breakdown.</p></div>
+<div><img class="wim" src="/assets/p/shop.webp" width="1200" height="900" loading="lazy" decoding="async" alt=""><h3 data-t="w3h">Businesses</h3><p data-t="w3p">Shops, offices, clinics, schools and restaurants. Work planned around your opening hours, with one person to call about all of it.</p></div>
 </div>
 </div>
 </section>
@@ -533,7 +533,7 @@ function renderCat() {
     n++;
     let k = 0;
     const groups = s.g.map(g => `<div class="gp">${g.h ? `<h4>${esc(g.h[lang])}</h4>` : ''}<ul class="its">${g.it.map(it => `<li${m && m.has(k++) ? ' class="hit"' : ''}>${esc(it[lang])}</li>`).join('')}</ul></div>`).join('');
-    return `<details class="svc" id="svc-${s.id}" data-id="${s.id}"${m || openSet.has(s.id) ? ' open' : ''}><summary><img class="sth" src="/assets/v/${s.id}.webp" width="640" height="480" loading="lazy" decoding="async" alt=""><h3>${esc(s.n[lang])}</h3><span class="sd">${esc(s.s[lang])}</span>${chev}</summary><div class="pan"><div class="body">${s.lead ? `<p class="lead2">${esc(s.lead[lang])}</p>` : ''}<div${s.g.length > 1 ? ' class="gps"' : ''}>${groups}</div></div><div class="side"><a class="btn ln sm" href="#contact" data-svc="${s.id}">${esc(u.req)}</a>${s.note ? `<p class="snote">${esc(s.note[lang])}</p>` : ''}</div></div></details>`;
+    return `<details class="svc" id="svc-${s.id}" data-id="${s.id}"${m || openSet.has(s.id) ? ' open' : ''}><summary><img class="sth" src="/assets/p/${s.id}.webp" width="400" height="300" loading="lazy" decoding="async" alt=""><h3>${esc(s.n[lang])}</h3><span class="sd">${esc(s.s[lang])}</span>${chev}</summary><div class="pan"><div class="body">${s.lead ? `<p class="lead2">${esc(s.lead[lang])}</p>` : ''}<div${s.g.length > 1 ? ' class="gps"' : ''}>${groups}</div></div><div class="side"><a class="btn ln sm" href="#contact" data-svc="${s.id}">${esc(u.req)}</a>${s.note ? `<p class="snote">${esc(s.note[lang])}</p>` : ''}</div></div></details>`;
   }).join('');
   const searching = q.length >= 2;
   $('#cnt').textContent = searching && n ? u.count(n) : '';
