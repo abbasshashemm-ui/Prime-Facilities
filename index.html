@@ -181,9 +181,30 @@ html[lang=ar] .its li::before{top:18px}
 .none a{color:var(--navy);font-weight:500}
 @keyframes pin{from{opacity:0;transform:translateY(-4px)}}
 .one{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,96px);align-items:center}
-.thr{margin:0;justify-self:center;width:100%;max-width:440px;border-radius:20px;background:var(--mist);color:var(--ink);padding:16px;box-shadow:0 2px 0 rgba(0,0,0,.18)}
-.thd{display:flex;align-items:center;gap:12px;padding:2px 4px 14px;margin-bottom:12px;border-bottom:1px solid var(--line)}
-.thav{flex:none;width:40px;height:40px;padding:7px;border-radius:50%;background:var(--navy);color:#fff}
+.phone{position:relative;justify-self:center;width:min(100%,372px);border:11px solid #1b1f27;border-radius:56px;background:#fff;color:var(--ink);outline:1px solid #3b414c;outline-offset:-1px}
+.phone::before,.phone::after{content:"";position:absolute;width:3px;border-radius:2px;background:#2a2f39}
+.phone::before{inset-inline-end:-14px;top:150px;height:76px}
+.phone::after{inset-inline-start:-14px;top:120px;height:120px;background:linear-gradient(#2a2f39 0 44px,transparent 44px 56px,#2a2f39 56px)}
+.sb{position:relative;display:flex;align-items:center;justify-content:space-between;height:46px;padding:4px 26px 0;font-size:15px;font-weight:600}
+.sb::after{content:"";position:absolute;top:10px;left:50%;width:96px;height:28px;margin-left:-48px;border-radius:14px;background:#0d0f13}
+.sb svg{display:block}
+.thr{margin:0}
+.thd{display:flex;align-items:center;gap:10px;padding:6px 14px 10px;border-bottom:1px solid var(--line)}
+.thbk{flex:none;width:20px;height:20px;margin-inline-end:-2px;color:var(--navy)}
+html[dir=rtl] .thbk{transform:scaleX(-1)}
+.thr .msgs{background:var(--mist);padding:12px 12px 14px;gap:6px}
+.thr .msgs li{display:flow-root;font-size:14px;line-height:1.4;padding:7px 11px 6px}
+.thr .msgs li.pic{width:64%;padding:4px 11px 6px}
+.thr .msgs li.pic img{width:calc(100% + 14px);margin:0 -7px 6px}
+.thr .msgs li.pic p,.thr .msgs li.pic time{padding-inline:0}
+.thr .msgs p{display:inline;margin:0}
+.thr .msgs time{float:inline-end;margin:5px 0 -3px 10px;margin-inline:10px 0;font-size:11px;line-height:1.2}
+html[lang=ar] .thr .msgs li{line-height:1.6}
+.cmp{position:relative;display:flex;align-items:center;gap:10px;padding:8px 14px 30px;border-top:1px solid var(--line);color:var(--navy)}
+.cmp span{flex:1;height:34px;border:1px solid var(--line);border-radius:17px;background:#fff}
+.cmp svg{flex:none;display:block}
+.cmp::after{content:"";position:absolute;bottom:8px;left:50%;width:124px;height:5px;margin-left:-62px;border-radius:3px;background:#0d0f13}
+.thav{flex:none;width:36px;height:36px;padding:6px;border-radius:50%;background:var(--navy);color:#fff}
 .thd b{display:block;color:var(--navy);font-weight:600;line-height:1.3}
 .thd small{display:block;font-size:13px;line-height:1.4;color:var(--mut)}
 .msgs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
@@ -356,8 +377,10 @@ html.still,html.still body,html.still .hero{background:transparent!important}htm
 
 <section class="band dk" aria-labelledby="one-h">
 <div class="wrap one">
+<div class="phone">
+<div class="sb" aria-hidden="true"><span dir="ltr">17:05</span><span><svg width="70" height="13" viewBox="0 0 70 13" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="6" width="3" height="6" rx="1"/><rect x="10" y="3.5" width="3" height="8.5" rx="1"/><rect x="15" y="1" width="3" height="11" rx="1"/><path d="M31.5 11.6 29.4 9.4a3 3 0 0 1 4.2 0zM26.6 6.7a7 7 0 0 1 9.8 0l-1.4 1.4a5 5 0 0 0-7 0zM23.8 3.9a11 11 0 0 1 15.4 0l-1.4 1.4a9 9 0 0 0-12.6 0z"/><rect x="44.5" y="1" width="22" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".4"/><rect x="46.5" y="3" width="15" height="7" rx="1.6"/><rect x="67.5" y="4.5" width="1.6" height="4" rx=".8" opacity=".4"/></svg></span></div>
 <figure class="thr" id="thr">
-<figcaption class="thd"><svg class="thav" viewBox="0 0 120 120" aria-hidden="true"><use href="#pm"/></svg><span><b data-t="thN">Karim, your site lead</b><small data-t="thS">An example job in Achrafieh</small></span></figcaption>
+<figcaption class="thd"><svg class="thbk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><svg class="thav" viewBox="0 0 120 120" aria-hidden="true"><use href="#pm"/></svg><span><b data-t="thN">Karim, your site lead</b><small data-t="thS">An example job in Achrafieh</small></span></figcaption>
 <ol class="msgs">
 <li class="me"><p data-t="m1">Water is coming through the bathroom ceiling, 3rd floor.</p><time>09:12</time></li>
 <li><p data-t="m2">I'm Karim, I'm responsible for your job. The team is booked for tomorrow, between 10:00 and 12:00.</p><time>09:20</time></li>
@@ -366,6 +389,8 @@ html.still,html.still body,html.still .hero{background:transparent!important}htm
 <li class="me"><p data-t="m5">Checked. Signed off, thank you.</p><time>17:05</time></li>
 </ol>
 </figure>
+<div class="cmp" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span></span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></div>
+</div>
 <div class="onet">
 <h2 id="one-h" data-t="oneH">One name on every job</h2>
 <p data-t="oneP">You never chase three contractors. Your quotation names the person responsible, and that person stays with the job until you sign off.</p>
