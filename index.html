@@ -576,6 +576,8 @@ function setPhones() {
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fineP = matchMedia('(pointer: fine)').matches;
 const phoneMQ = matchMedia('(max-width: 900px)');
+// phones: touch screen with a short side under 600px. They get the 3D without shadows.
+const PHONE = matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) < 600 || /[?&]still=m/.test(location.search);
 // hotspot positions on the still image, as fractions of its box (written by tools/scene/poster.js)
 const POSE = {"d":{"solar":[0.5673,0.3544],"maintenance":[0.546,0.5483],"fm":[0.4786,0.5786],"construction":[0.3434,0.357],"engineering":[0.2102,0.4507],"civil":[0.3007,0.4738],"materials":[0.3478,0.5612],"transport":[0.1886,0.5368],"prefab":[0.7688,0.5361],"gardens":[0.7801,0.6778]},"m":{"solar":[0.5715,0.1337],"maintenance":[0.5483,0.4122],"fm":[0.4747,0.4604],"construction":[0.3348,0.1715],"engineering":[0.1953,0.2992],"civil":[0.2867,0.3228],"materials":[0.335,0.4405],"transport":[0.1629,0.4041],"prefab":[0.7912,0.3965],"gardens":[0.8136,0.5907]}};
 const HERO = { api: null, stage: -1, part: null, done: false, an: null, t: [] };
@@ -659,7 +661,7 @@ function onPick(id, pt) {
 }
 function onHover(id) { hs.querySelectorAll('.hp').forEach(b => b.classList.toggle('hov', b.dataset.part === id)); }
 function mount3d(m, intro) {
-  const api = m.createScene(stage, { gsap: window.gsap, calm: reduce, frame: () => phoneMQ.matches ? { margin: .95, lift: 0 } : { margin: .88, lift: .2 }, still: /[?&]still\b/.test(location.search), onFrame: placePins, onPick, onHover, onLost: () => { stage.classList.remove('is3d'); HERO.api = null; placeStill(); } });
+  const api = m.createScene(stage, { gsap: window.gsap, calm: reduce, shadows: !PHONE, frame: () => phoneMQ.matches ? { margin: .95, lift: 0 } : { margin: .88, lift: .2 }, still: /[?&]still\b/.test(location.search), onFrame: placePins, onPick, onHover, onLost: () => { stage.classList.remove('is3d'); HERO.api = null; placeStill(); } });
   HERO.api = api;
   api.story(Math.max(0, HERO.stage), true);
   if (HERO.part) api.select(HERO.part);
@@ -688,7 +690,7 @@ if (want3d && !STILL_MODE) {
     sceneP.then(m => {
       try {
         window.__pfMap = m.createMap(mapEl, {
-          gsap: window.gsap, calm: reduce,
+          gsap: window.gsap, calm: reduce, shadows: !PHONE,
           points: AREAS.filter(a => AREA_LL[a[0]]).map(a => ({ id: a[0], lat: AREA_LL[a[0]][0], lon: AREA_LL[a[0]][1] })),
           onFrame: an => {
             const W = mapEl.clientWidth;

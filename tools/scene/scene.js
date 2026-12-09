@@ -32,7 +32,8 @@ export function createScene(host, opt = {}) {
   const renderer = new WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: !!opt.still, powerPreference: 'low-power' });
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, small ? 2 : 1.75));
   renderer.outputColorSpace = SRGBColorSpace;
-  renderer.shadowMap.enabled = true;
+  // shadows cost a second render pass; the page turns them off on phones
+  renderer.shadowMap.enabled = opt.shadows !== false;
   renderer.shadowMap.type = PCFSoftShadowMap;
   renderer.shadowMap.autoUpdate = true;
   const cv = renderer.domElement;
@@ -385,7 +386,7 @@ export function createMap(host, opt = {}) {
   const renderer = new WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'low-power' });
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
   renderer.outputColorSpace = SRGBColorSpace;
-  renderer.shadowMap.enabled = true; renderer.shadowMap.type = PCFSoftShadowMap;
+  renderer.shadowMap.enabled = opt.shadows !== false; renderer.shadowMap.type = PCFSoftShadowMap;
   const cv = renderer.domElement; cv.className = 'gl'; cv.setAttribute('aria-hidden', 'true');
   host.prepend(cv);
   const scene = new Scene(), cam = new PerspectiveCamera(28, 1, 1, 200);
