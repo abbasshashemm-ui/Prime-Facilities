@@ -22,7 +22,7 @@ export const PARTS = ['solar', 'maintenance', 'fm', 'construction', 'engineering
 const ANCHOR = {
   solar: [1.1, 7.35, -1.2], maintenance: [2.1, 3.3, 1.6], fm: [0, 1.75, 2.0],
   construction: [-8.2, 3.6, -2.6], engineering: [-11, 1.5, 1.2], civil: [-7, 2.3, 1.5],
-  materials: [-4.3, 1.15, 2.8], transport: [-8.3, 2.1, 5.5], prefab: [7.4, 3.25, -2.4], gardens: [9.9, 2.75, 2.1]
+  materials: [-4.3, 1.15, 2.8], transport: [-8.3, 2.1, 6.4], prefab: [7.4, 3.25, -2.4], gardens: [9.9, 2.75, 2.1]
 };
 
 export function createScene(host, opt = {}) {
@@ -138,6 +138,18 @@ export function createScene(host, opt = {}) {
     const edge = new Mesh(CB, mat(C.steel, 'solar')); edge.scale.set(1.17, .03, .05); edge.position.set(0, -.3, .78); add(pv, edge, 'solar');
     box(pv, .06, .55, .06, C.steel, -.45, -.55, -.5, 'solar'); box(pv, .06, .55, .06, C.steel, .45, -.55, -.5, 'solar');
   });
+  // Lebanese flag on the front corner of the roof: red, white with the green cedar, red (3:2)
+  const flag = new Group(); flag.position.set(-2.62, 0, 2.02); roof.add(flag); roofItems.push(flag);
+  cyl(flag, .04, 2.3, C.white, 0, 0, 0, null, 8);
+  const FW = 1.35, FHh = .9, fx = FW / 2 + .05, fy = 2.26 - FHh;
+  box(flag, FW, FHh / 4, .025, 0xd52b1e, fx, fy, 0, null, { center: false });
+  box(flag, FW, FHh / 2, .025, 0xf7f7f2, fx, fy + FHh / 4, 0);
+  box(flag, FW, FHh / 4, .025, 0xd52b1e, fx, fy + FHh * .75, 0);
+  const cs = new Shape(), CP = [[-.02, -.15], [.02, -.15], [.02, -.11], [.15, -.11], [.05, -.04], [.12, -.04], [.04, .03], [.09, .03], [0, .15], [-.09, .03], [-.04, .03], [-.12, -.04], [-.05, -.04], [-.15, -.11], [-.02, -.11]];
+  CP.forEach(([x, y], i) => i ? cs.lineTo(x, y) : cs.moveTo(x, y));
+  const cg = new ExtrudeGeometry(cs, { depth: .045, bevelEnabled: false }); cg.translate(0, 0, -.0225);
+  const cedar = new Mesh(cg, mat(0x00a651)); cedar.position.set(fx, fy + FHh / 2, 0); cedar.scale.setScalar(1.25); add(flag, cedar, null, { cast: false });
+
   // generator next to the building
   const gen = new Group(); gen.position.set(3.75, 0, .5); root.add(gen);
   box(gen, .7, .62, .95, C.steel, 0, 0, 0, 'maintenance');
@@ -178,7 +190,7 @@ export function createScene(host, opt = {}) {
   box(tp, .26, .2, .2, C.white, 0, 1.05, 0, 'engineering');
   box(tp, .14, .1, .3, C.steel, 0, 1.25, 0, 'engineering');
   // flatbed truck parked on the street
-  const tr = new Group(); tr.position.set(-8.3, 0, 5.4); root.add(tr);
+  const tr = new Group(); tr.position.set(-8.3, 0, 6.4); root.add(tr);
   box(tr, 1, .95, 1.05, C.white, 1.25, .25, 0, 'transport');
   box(tr, .06, .35, .9, C.win, 1.76, .72, 0, 'transport');
   box(tr, 2.5, .15, 1.1, C.steel, -.5, .3, 0, 'transport');
@@ -211,7 +223,7 @@ export function createScene(host, opt = {}) {
   box(van, 1.75, .07, .97, 0xd9772f, 0, .62, 0, null, { cast: false });
   for (const x of [-.85, .55]) for (const z of [-.48, .48]) cyl(van, .19, .12, C.dark, x, .2, z, null, 12, { rx: Math.PI / 2 });
   const VAN0 = 10.4, VAN1 = 3.3;
-  van.position.set(VAN0, 0, 6.35);
+  van.position.set(VAN0, 0, 5.22);
 
   // ---- camera framing: fit the model to the box we are given
   const T = new Vector3(), tmp = new Vector3();
