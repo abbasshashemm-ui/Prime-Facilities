@@ -27,7 +27,7 @@ cd tools/scene
 npm ci
 npm run build        # writes assets/scene.js
 npm run poster       # re-renders the stills and prints a new POSE line to paste into index.html (needs Playwright)
-npm run vignettes    # re-renders the close-ups in assets/v (service rows, the example job thread). The "Who calls us" tiles in assets/p are generated images cut out of their background (rembg, isnet-general-use), trimmed and centred on a transparent 1200x900 WebP
+npm run vignettes    # re-renders the two job-thread photos in assets/v. The service and "Who calls us" images in assets/p are generated model images cut out of their navy background with rembg (bria-rmbg keeps the navy plinths; run one image per process, it runs out of memory on a batch), trimmed and centred on transparent 4:3 WebPs: 400x300 for services, 1200x900 for Who calls us
 npm run map-data     # only if the border data changes: writes lebanon.json
 ```
 

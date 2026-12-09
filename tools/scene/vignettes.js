@@ -1,6 +1,6 @@
 // Renders close-ups of the hero street, used as the page's illustrations:
-// one per service (catalogue rows) and two for the example job thread.
-// The "Who calls us" tiles are separate images in assets/p. Needs Playwright with Chromium.  Run: npm run vignettes
+// the two photos in the example job thread. The service and "Who calls us"
+// images are separate, generated model images in assets/p. Needs Playwright with Chromium.  Run: npm run vignettes
 const http = require('http'), fs = require('fs'), path = require('path');
 const { chromium } = require('playwright');
 const sharp = require('sharp');
@@ -11,16 +11,6 @@ const TYPES = { '.html': 'text/html', '.js': 'text/javascript' };
 // focus: a part id, a list of them, or a model-space box [x0,y0,z0,x1,y1,z1]
 // s: job story stage (0 leak, 1 van arrived, 2 fixed)
 const SHOTS = {
-  solar: { f: 'solar', m: .8 },
-  maintenance: { f: [3.1, 0, -.3, 4.4, 1.3, 1.3], m: .6, s: 0 },
-  fm: { f: [-1.4, 0, 2, 1.4, 1.7, 3.4], m: .72, s: 2 },
-  construction: { f: 'construction', m: .86 },
-  engineering: { f: [-11.3, 0, .9, -10.7, 1.35, 1.5], m: .5 },
-  civil: { f: [-10.2, 0, .4, -5.6, 1.9, 2.6], m: .82 },
-  materials: { f: 'materials', m: .7 },
-  transport: { f: 'transport', m: .72 },
-  prefab: { f: 'prefab', m: .8 },
-  gardens: { f: 'gardens', m: .88, s: 0 },
   j1: { f: [.4, 0, 3.6, 6.2, 2.2, 7.4], m: .86, s: 1 },
   j2: { f: [-.4, 1.2, 1.2, 3.4, 4.4, 2.8], m: .82, s: 2 }
 };
