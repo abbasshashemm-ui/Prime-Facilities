@@ -3,17 +3,17 @@
 // Build: cd tools/scene && npm ci && npm run build  ->  /assets/scene.js
 import {
   WebGLRenderer, Scene, PerspectiveCamera, Group, Mesh, BoxGeometry, CylinderGeometry,
-  IcosahedronGeometry, CircleGeometry, SphereGeometry, PlaneGeometry, MeshLambertMaterial, ShadowMaterial,
+  IcosahedronGeometry, CircleGeometry, SphereGeometry, PlaneGeometry, MeshLambertMaterial, ShadowMaterial, Box3,
   HemisphereLight, DirectionalLight, Shape, ExtrudeGeometry, Vector3, Vector2, Raycaster, PCFSoftShadowMap, SRGBColorSpace
 } from 'three';
 import LEBANON from './lebanon.json';
 
 const C = {
-  slab: 0x1a3460, dirt: 0x172d52, mound: 0x2e4670, road: 0x0c1a33, walk: 0x2a4570, paint: 0xc9d3e1,
-  bldg: 0x2d4e84, band: 0x4a6da3, win: 0x0e2040, lit: 0xd9e2ee, rail: 0x7f98be,
-  white: 0xe8edf3, pale: 0xc6d0de, concrete: 0xaab7c9, steel: 0x8fa3c2, dark: 0x0f2342,
-  tree: 0x2f5b8c, tree2: 0x3a6a9e, trunk: 0x0d1d38, lawn: 0x22466f, pool: 0xa8c8e8,
-  roof: 0x36578a, pv: 0x1f3d6b, damp: 0x091631
+  slab: 0x1a3460, dirt: 0x8c7150, mound: 0x77603f, road: 0x262b33, walk: 0x9ea4aa, paint: 0xf1f1ec,
+  bldg: 0xd3c3a1, band: 0xeee5d1, win: 0x2b3446, lit: 0xf4dca0, rail: 0x8e959e,
+  white: 0xf3f2ee, pale: 0xdcdcd8, concrete: 0xbfc0bd, steel: 0x8e959e, dark: 0x22262c,
+  tree: 0x4f7f4b, tree2: 0x6a9757, trunk: 0x5a4331, lawn: 0x66904c, pool: 0x58c1d3,
+  roof: 0x9c4936, pv: 0x1f3d6b, damp: 0x6d5a41, yellow: 0xe2b23a, chalet: 0xefe4cf
 };
 const FH = 1.3, NF = 5;
 
@@ -163,10 +163,10 @@ export function createScene(host, opt = {}) {
   mound.scale.set(1.2, .55, 1); mound.position.set(-9.1, .15, 1.6); add(site, mound, 'civil');
   const ex = new Group(); ex.position.set(-6.8, 0, 1.4); ex.rotation.y = .25; site.add(ex);
   box(ex, 1.35, .3, .3, C.dark, 0, 0, -.38, 'civil'); box(ex, 1.35, .3, .3, C.dark, 0, 0, .38, 'civil');
-  box(ex, 1.05, .42, 1, C.white, .1, .3, 0, 'civil');
+  box(ex, 1.05, .42, 1, C.yellow, .1, .3, 0, 'civil');
   box(ex, .5, .55, .55, C.pale, -.12, .72, .18, 'civil');
-  const boom = new Mesh(CB, mat(C.white, 'civil')); boom.scale.set(1.5, .16, .16); boom.position.set(-.85, 1.05, -.15); boom.rotation.z = -.55; add(ex, boom, 'civil');
-  const stick = new Mesh(CB, mat(C.white, 'civil')); stick.scale.set(.14, .95, .14); stick.position.set(-1.6, .9, -.15); stick.rotation.z = -.25; add(ex, stick, 'civil');
+  const boom = new Mesh(CB, mat(C.yellow, 'civil')); boom.scale.set(1.5, .16, .16); boom.position.set(-.85, 1.05, -.15); boom.rotation.z = -.55; add(ex, boom, 'civil');
+  const stick = new Mesh(CB, mat(C.yellow, 'civil')); stick.scale.set(.14, .95, .14); stick.position.set(-1.6, .9, -.15); stick.rotation.z = -.25; add(ex, stick, 'civil');
   box(ex, .4, .3, .45, C.steel, -1.78, .2, -.15, 'civil');
   // materials stacked on pallets by the pavement
   const mt = new Group(); mt.position.set(-4.3, 0, 2.6); site.add(mt);
@@ -188,7 +188,7 @@ export function createScene(host, opt = {}) {
   // ---- prefab chalet and garden on the right
   const ch = new Group(); ch.position.set(7.4, 0, -2.4); root.add(ch);
   box(ch, 4, .2, 3.2, C.white, 0, 0, 0, 'prefab');
-  box(ch, 3.4, 1.45, 2.5, C.pale, 0, .2, 0, 'prefab');
+  box(ch, 3.4, 1.45, 2.5, C.chalet, 0, .2, 0, 'prefab');
   const rf = new Mesh(new CylinderGeometry(1.75, 1.75, 3.9, 3), mat(C.roof, 'prefab', true));
   rf.rotation.set(-Math.PI / 2, 0, Math.PI / 2);
   rf.scale.set(1, 1, .62); rf.position.set(0, 2.15, 0); add(ch, rf, 'prefab');
@@ -216,18 +216,27 @@ export function createScene(host, opt = {}) {
   // ---- camera framing: fit the model to the box we are given
   const T = new Vector3(), tmp = new Vector3();
   const DIR = new Vector3(.62, .82, 1).normalize();
-  const KEY = [];
-  const XR = opt.tight ? [-11.5, 11.5] : [-12, 12];
-  for (const x of XR) for (const z of [-5.5, 7.6]) KEY.push(new Vector3(x, 0, z));
-  for (const x of [-3, 3]) for (const z of [-3.5, 1.5]) KEY.push(new Vector3(x, 7.7, z));
+  const KEY = [], C0 = new Vector3(0, 2, .5);
+  if (opt.focus) {
+    // a close-up of one corner of the street: frame a box instead of the whole model
+    const f = opt.focus, bx = new Box3();
+    if (Array.isArray(f) && typeof f[0] === 'number') bx.set(new Vector3(f[0], f[1], f[2]), new Vector3(f[3], f[4], f[5]));
+    else { root.updateMatrixWorld(true); for (const id of [].concat(f)) for (const m of partMeshes.get(id) || []) bx.expandByObject(m); }
+    for (const x of [bx.min.x, bx.max.x]) for (const y of [bx.min.y, bx.max.y]) for (const z of [bx.min.z, bx.max.z]) KEY.push(new Vector3(x, y, z));
+    bx.getCenter(C0);
+  } else {
+    const XR = opt.tight ? [-11.5, 11.5] : [-12, 12];
+    for (const x of XR) for (const z of [-5.5, 7.6]) KEY.push(new Vector3(x, 0, z));
+    for (const x of [-3, 3]) for (const z of [-3.5, 1.5]) KEY.push(new Vector3(x, 7.7, z));
+  }
   let W = 1, H = 1;
   function fit() {
     W = Math.max(1, host.clientWidth); H = Math.max(1, host.clientHeight);
     renderer.setSize(W, H, false);
     cam.aspect = W / H; cam.updateProjectionMatrix();
     const fr = opt.frame ? opt.frame() : {}, m = fr.margin || .9, lift = fr.lift || 0;
-    T.set(0, 2, .5); let d = 50;
-    for (let it = 0; it < 6; it++) {
+    T.copy(C0); let d = opt.focus ? 25 : 50;
+    for (let it = 0; it < (opt.focus ? 12 : 6); it++) {
       cam.position.copy(T).addScaledVector(DIR, d); cam.lookAt(T); cam.updateMatrixWorld(); cam.updateProjectionMatrix();
       let x0 = 9, x1 = -9, y0 = 9, y1 = -9;
       for (const p of KEY) { tmp.copy(p).project(cam); x0 = Math.min(x0, tmp.x); x1 = Math.max(x1, tmp.x); y0 = Math.min(y0, tmp.y); y1 = Math.max(y1, tmp.y); }

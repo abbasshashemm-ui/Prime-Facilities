@@ -6,7 +6,8 @@
     "build": "esbuild scene.js --bundle --format=esm --minify --target=es2020 --outfile=../../assets/scene.js",
     "watch": "esbuild scene.js --bundle --format=esm --target=es2020 --outfile=../../assets/scene.js --watch",
     "poster": "node poster.js",
-    "map-data": "node gen-map.js"
+    "map-data": "node gen-map.js",
+    "vignettes": "node vignettes.js"
   },
   "devDependencies": {
     "esbuild": "^0.24.0",

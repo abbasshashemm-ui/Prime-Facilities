@@ -27,10 +27,11 @@ cd tools/scene
 npm ci
 npm run build        # writes assets/scene.js
 npm run poster       # re-renders the stills and prints a new POSE line to paste into index.html (needs Playwright)
+npm run vignettes    # re-renders the close-ups in assets/v (service rows, Who calls us, the example job thread)
 npm run map-data     # only if the border data changes: writes lebanon.json
 ```
 
-Run `npm run poster` after any change to the model or its camera, or the stills and hotspots will drift from the live 3D.
+Run `npm run poster` and `npm run vignettes` after any change to the model, its colours or its camera, or the stills, close-ups and hotspots will drift from the live 3D. The close-up crops are listed in `tools/scene/vignettes.js`.
 
 Map border: Natural Earth 1:10m (public domain), via the world-atlas package. Area posts sit at each governorate's main town (`AREA_LL` in `index.html`). Add coordinates there for any new area.
 

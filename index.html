@@ -125,7 +125,7 @@ html[dir=ltr] .ar{text-align:left}
 html[dir=rtl] .ar{text-align:right}
 .who{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:var(--g)}
 .c3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--g)}
-.c3>div{border-top:2px solid var(--navy);padding-top:18px}
+.wim{display:block;width:100%;height:auto;aspect-ratio:4/3;border-radius:12px;background:var(--navy);margin-bottom:20px}
 .c3 p,.head p,.st p{color:var(--mut)}
 .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--g);align-items:end;margin-bottom:clamp(40px,5vw,64px)}
 .head h2{margin:0}
@@ -151,16 +151,17 @@ html[dir=rtl] .ar{text-align:right}
 .tb:hover{text-decoration-thickness:2px}
 .cat{border-top:2px solid var(--navy)}
 .svc{border-bottom:1px solid var(--rule)}
-.svc>summary{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr) 24px;gap:24px;align-items:baseline;padding:22px 12px;list-style:none;cursor:pointer;transition:background-color .2s}
+.svc>summary{display:grid;grid-template-columns:88px minmax(0,4fr) minmax(0,7fr) 24px;gap:24px;align-items:center;padding:14px 12px;list-style:none;cursor:pointer;transition:background-color .2s}
 .svc>summary::-webkit-details-marker{display:none}
 .svc>summary:hover{background:var(--mist)}
 .svc h3{margin:0;font-size:21px}
+.sth{display:block;width:88px;height:66px;border-radius:8px;background:var(--navy)}
 .svc .sd{color:var(--mut)}
 .chev{align-self:center;color:var(--navy);transition:transform .2s}
 .svc[open] .chev{transform:rotate(180deg)}
-.pan{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr) 24px;gap:24px;padding:2px 12px 36px;animation:pin .25s ease-out}
-.side{grid-row:1;align-self:start;position:sticky;top:96px;display:flex;flex-direction:column;align-items:flex-start;gap:16px}
-.body{grid-column:2/4;grid-row:1}
+.pan{display:grid;grid-template-columns:88px minmax(0,4fr) minmax(0,7fr) 24px;gap:24px;padding:2px 12px 36px;animation:pin .25s ease-out}
+.side{grid-row:1;grid-column:1/3;align-self:start;position:sticky;top:96px;display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+.body{grid-column:3/5;grid-row:1}
 .lead2{font-weight:500;color:var(--navy);margin-bottom:6px}
 .its{list-style:none;margin:0;padding:0;columns:2 220px;column-gap:32px}
 .its li{break-inside:avoid;position:relative;padding:7px 0;padding-inline-start:18px;border-bottom:1px solid var(--rule)}
@@ -176,9 +177,20 @@ html[lang=ar] .its li::before{top:18px}
 .none a{color:var(--navy);font-weight:500}
 @keyframes pin{from{opacity:0;transform:translateY(-4px)}}
 .one{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,96px);align-items:center}
-.ph{margin:0;aspect-ratio:4/5;border-radius:16px;background:var(--steel);color:var(--soft);display:flex;flex-direction:column;justify-content:space-between;padding:24px}
-.ph b{display:block;color:#fff;font-weight:600;margin-bottom:4px}
-.ph figcaption{font-size:15px;line-height:1.5;max-width:26em}
+.thr{margin:0;justify-self:center;width:100%;max-width:440px;border-radius:20px;background:var(--mist);color:var(--ink);padding:16px;box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.thd{display:flex;align-items:center;gap:12px;padding:2px 4px 14px;margin-bottom:12px;border-bottom:1px solid var(--line)}
+.thav{flex:none;width:40px;height:40px;padding:7px;border-radius:50%;background:var(--navy);color:#fff}
+.thd b{display:block;color:var(--navy);font-weight:600;line-height:1.3}
+.thd small{display:block;font-size:13px;line-height:1.4;color:var(--mut)}
+.msgs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.msgs li{align-self:flex-start;max-width:84%;padding:9px 12px 7px;border-radius:14px;border-end-start-radius:4px;background:#fff;font-size:15px;line-height:1.45}
+.msgs li.me{align-self:flex-end;background:var(--navy);color:#fff;border-end-start-radius:14px;border-end-end-radius:4px}
+.msgs li.pic{width:58%;padding:4px 4px 7px}
+.msgs li.pic p,.msgs li.pic time{padding-inline:8px}
+.msgs img{display:block;width:100%;height:auto;aspect-ratio:4/3;border-radius:11px;background:var(--navy);margin-bottom:7px}
+.msgs time{display:block;font-size:12px;color:var(--mut);text-align:end}
+.msgs .me time{color:var(--soft)}
+html[lang=ar] .msgs li{line-height:1.7}
 .onet>p{font-size:18px;color:var(--soft);max-width:32em}
 .pts{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:14px}
 .pts li{display:flex;gap:14px;align-items:baseline;font-size:17px}
@@ -237,10 +249,10 @@ html[lang=ar] .hl{line-height:1.3;font-size:clamp(36px,4.8vw,66px)}
 html[lang=ar] .hl .l{padding-bottom:.12em}
 html[lang=ar] .lead,html[lang=ar] .onet>p,html[lang=ar] .head p,html[lang=ar] .svhd p,html[lang=ar] .cti>p{line-height:1.8}
 .anim #hm,.anim .hl,.anim .hero .r,.anim .pst,.anim .gl,.anim #job,.anim .hp{visibility:hidden}
-@media (max-width:900px){.who,.svhd,.one,.areas,.areas.has-map,.ct,.head{grid-template-columns:minmax(0,1fr)}.map{aspect-ratio:1/1;max-width:520px;margin-inline:auto}.ph{max-width:420px}.ft{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fl{grid-column:1/-1}.menu{display:inline-flex}#nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;padding:8px max(5vw,16px) 20px;background:#fff;border-bottom:1px solid var(--rule)}#nav.open{display:flex}#nav a:not(.btn){padding-block:14px;border-bottom:1px solid var(--rule)}#nav .btn{margin-top:14px}}
-@media (max-width:760px){.rail{display:none}.steps{grid-template-columns:minmax(0,1fr)}.st{padding-inline-start:42px}.dot{position:absolute;inset-inline-start:0;top:0}html[lang=ar] .dot{top:4px}.st h3{margin-top:0}.st:not(:last-child)::after{content:"";position:absolute;inset-inline-start:10px;top:26px;bottom:calc(-1 * var(--g));width:2px;background:var(--line)}.svc>summary{grid-template-columns:minmax(0,1fr) 24px;gap:6px 16px;padding-inline:4px}.svc .sd{grid-row:2}.chev{grid-column:2;grid-row:1/3}.pan{grid-template-columns:minmax(0,1fr);gap:20px;padding-inline:4px}.body{grid-column:1}.side{grid-row:2;position:static}}
+@media (max-width:900px){.who,.svhd,.one,.areas,.areas.has-map,.ct,.head{grid-template-columns:minmax(0,1fr)}.map{aspect-ratio:1/1;max-width:520px;margin-inline:auto}.onet{order:-1}.ft{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fl{grid-column:1/-1}.menu{display:inline-flex}#nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;padding:8px max(5vw,16px) 20px;background:#fff;border-bottom:1px solid var(--rule)}#nav.open{display:flex}#nav a:not(.btn){padding-block:14px;border-bottom:1px solid var(--rule)}#nav .btn{margin-top:14px}}
+@media (max-width:760px){.rail{display:none}.steps{grid-template-columns:minmax(0,1fr)}.st{padding-inline-start:42px}.dot{position:absolute;inset-inline-start:0;top:0}html[lang=ar] .dot{top:4px}.st h3{margin-top:0}.st:not(:last-child)::after{content:"";position:absolute;inset-inline-start:10px;top:26px;bottom:calc(-1 * var(--g));width:2px;background:var(--line)}.svc>summary{grid-template-columns:64px minmax(0,1fr) 24px;gap:4px 14px;padding-inline:4px}.sth{width:64px;height:48px;grid-row:1/3;align-self:start}.svc h3{grid-column:2}.svc .sd{grid-row:2;grid-column:2;font-size:15px}.chev{grid-column:3;grid-row:1/3}.pan{grid-template-columns:minmax(0,1fr);gap:20px;padding-inline:4px}.body{grid-column:1}.side{grid-row:2;grid-column:1;position:static}}
 @media (max-width:900px){.hero{padding-top:20px;padding-bottom:36px}.hgrid{display:flex;flex-direction:column;align-items:stretch;gap:0}.htext{display:contents}.hmk{order:0;width:32px;margin-bottom:12px}.hl{order:1;margin-bottom:14px}.scene{order:2;max-width:none;aspect-ratio:auto;display:flex;flex-direction:column;gap:8px;margin-bottom:16px}.stage{position:relative;inset:auto;aspect-ratio:3/2}.job{position:relative;width:auto;padding:10px 12px;height:120px;overflow:hidden;font-size:13px}.job.is-part .jk,.job.is-part small,.job.is-done small{display:none}.job.is-part b{min-height:40px}.job b{font-size:15px}.job small{font-size:13px}.jst{margin-bottom:6px}.jac{padding-top:4px}.lead{order:3;margin-bottom:18px}.acts{order:4}#tag{order:5;margin-top:22px}.hp::before{inset:14px;box-shadow:0 0 0 2px #fff}.tip{display:none}}
-@media (max-width:640px){.c3,.r2{grid-template-columns:minmax(0,1fr)}.ft{grid-template-columns:minmax(0,1fr)}.logo{font-size:18px}}
+@media (max-width:640px){.c3,.r2{grid-template-columns:minmax(0,1fr)}.c3>div{display:grid;grid-template-columns:104px minmax(0,1fr);gap:0 16px;align-items:start}.wim{grid-row:1/3;margin:4px 0 0}.c3 h3{margin-bottom:4px}.ft{grid-template-columns:minmax(0,1fr)}.logo{font-size:18px}}
 @media (pointer:coarse){.is3d .hp{pointer-events:none}}
 html.still,html.still body,html.still .hero{background:transparent!important}html.still .top,html.still .htext,html.still .job,html.still .hs,html.still .pst,html.still main>section:not(.hero),html.still footer{visibility:hidden}html.still .stage{position:fixed;left:0;top:0;width:680px;height:510px;aspect-ratio:auto}html.still-m .stage{width:360px;height:240px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
@@ -296,9 +308,9 @@ html.still,html.still body,html.still .hero{background:transparent!important}htm
 <div class="wrap who">
 <h2 id="who-h" data-t="whoH">Who calls us</h2>
 <div class="c3">
-<div><h3 data-t="w1h">Homes</h3><p data-t="w1p">Apartments, villas and mountain chalets. Repairs and upgrades, and someone on the ground when you live abroad, with photos of the work sent to you on WhatsApp.</p></div>
-<div><h3 data-t="w2h">Buildings</h3><p data-t="w2p">Building committees and owners. Generators, water tanks, pumps and common areas, looked after on a schedule instead of after a breakdown.</p></div>
-<div><h3 data-t="w3h">Businesses</h3><p data-t="w3p">Shops, offices, clinics, schools and restaurants. Work planned around your opening hours, with one person to call about all of it.</p></div>
+<div><img class="wim" src="/assets/v/home.webp" width="640" height="480" loading="lazy" decoding="async" alt=""><h3 data-t="w1h">Homes</h3><p data-t="w1p">Apartments, villas and mountain chalets. Repairs and upgrades, and someone on the ground when you live abroad, with photos of the work sent to you on WhatsApp.</p></div>
+<div><img class="wim" src="/assets/v/bldg.webp" width="640" height="480" loading="lazy" decoding="async" alt=""><h3 data-t="w2h">Buildings</h3><p data-t="w2p">Building committees and owners. Generators, water tanks, pumps and common areas, looked after on a schedule instead of after a breakdown.</p></div>
+<div><img class="wim" src="/assets/v/shop.webp" width="640" height="480" loading="lazy" decoding="async" alt=""><h3 data-t="w3h">Businesses</h3><p data-t="w3p">Shops, offices, clinics, schools and restaurants. Work planned around your opening hours, with one person to call about all of it.</p></div>
 </div>
 </div>
 </section>
@@ -340,9 +352,15 @@ html.still,html.still body,html.still .hero{background:transparent!important}htm
 
 <section class="band dk" aria-labelledby="one-h">
 <div class="wrap one">
-<figure class="ph">
-<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8h3.5l2-3h6l2 3h3.5v11h-17z"/><circle cx="12" cy="13" r="3.5"/></svg>
-<figcaption data-t="phC"><b>Photo, 4:5</b>A Prime Facilities site lead on a real job, in uniform, in daylight, looking at the work rather than the camera.</figcaption>
+<figure class="thr" id="thr">
+<figcaption class="thd"><svg class="thav" viewBox="0 0 120 120" aria-hidden="true"><use href="#pm"/></svg><span><b data-t="thN">Karim, your site lead</b><small data-t="thS">An example job in Achrafieh</small></span></figcaption>
+<ol class="msgs">
+<li class="me"><p data-t="m1">Water is coming through the bathroom ceiling, 3rd floor.</p><time>09:12</time></li>
+<li><p data-t="m2">I'm Karim, I'm responsible for your job. The team is booked for tomorrow, between 10:00 and 12:00.</p><time>09:20</time></li>
+<li class="pic"><img src="/assets/v/j1.webp" width="640" height="480" loading="lazy" decoding="async" data-ta="alt|j1Al" alt="The team's van arriving on the street"><p data-t="m3">On our way, there at 10:15.</p><time>10:02</time></li>
+<li class="pic"><img src="/assets/v/j2.webp" width="640" height="480" loading="lazy" decoding="async" data-ta="alt|j2Al" alt="The building after the repair"><p data-t="m4">Done. Pipe fixed, ceiling replastered and painted. Please check it and sign off.</p><time>16:40</time></li>
+<li class="me"><p data-t="m5">Checked. Signed off, thank you.</p><time>17:05</time></li>
+</ol>
 </figure>
 <div class="onet">
 <h2 id="one-h" data-t="oneH">One name on every job</h2>
@@ -441,7 +459,13 @@ const AR = {
   s3h: 'أُنجز العمل وتم التوقيع', s3p: 'نرافقك في جولة على العمل المنجز. لا يُغلق الطلب إلا بعد توقيعك، وإن ظهرت مشكلة لاحقاً نعود لإصلاحها.',
   svH: 'عشر خدمات. مسؤول واحد.', svP: 'معظم مشاكل العقارات تحتاج أكثر من اختصاص. تسرّب المياه يتحوّل إلى أعمال تلييس، ثم إلى دهان. نحن ننسّق مع أصحاب الاختصاص، ونتحقق من العمل، ونتحمّل مسؤوليته كاملة.',
   findL: 'ابحث عن خدمة', findPh: 'مثلاً: مولّد، مسبح، تزفيت',
-  phC: '<b>صورة، 4:5</b>مسؤول موقع من برايم فاسيليتيز خلال عمل حقيقي، بلباس العمل وفي ضوء النهار، ينظر إلى العمل لا إلى الكاميرا.',
+  thN: 'كريم، مسؤول طلبك', thS: 'مثال على طلب في الأشرفية',
+  m1: 'في تسرّب مياه من سقف الحمّام، الطابق الثالث.',
+  m2: 'معك كريم، أنا المسؤول عن طلبك. حجزنا الفريق ليوم غد بين الساعة 10:00 و12:00.',
+  m3: 'نحن في الطريق، نصل عند 10:15.',
+  m4: 'انتهينا. أصلحنا الأنبوب، وأعدنا تلييس السقف ودهانه. يرجى المعاينة والتوقيع.',
+  m5: 'عاينت العمل. تم التوقيع، شكراً.',
+  j1Al: 'سيارة الفريق تصل إلى الشارع', j2Al: 'المبنى بعد الإصلاح',
   oneH: 'اسم واحد على كل طلب', oneP: 'لن تلاحق ثلاثة متعهدين بعد اليوم. عرض السعر يحمل اسم الشخص المسؤول، وهذا الشخص يبقى مع الطلب حتى توقيعك.',
   o1: 'اسمه ورقمه مطبوعان على عرض السعر.', o2: 'كل تحديث يصلك منه على واتساب، بالعربية أو الإنكليزية.', o3: 'إن ظهر خلل بعد التوقيع، يعود لإصلاحه.',
   arH: 'أين نعمل', arP: 'أخبرنا أين يقع العقار. نؤكد لك الفريق والتوقيت قبل تقديم عرض السعر، فتعرف متى يمكننا الوصول فعلاً.',
@@ -505,7 +529,7 @@ function renderCat() {
     n++;
     let k = 0;
     const groups = s.g.map(g => `<div class="gp">${g.h ? `<h4>${esc(g.h[lang])}</h4>` : ''}<ul class="its">${g.it.map(it => `<li${m && m.has(k++) ? ' class="hit"' : ''}>${esc(it[lang])}</li>`).join('')}</ul></div>`).join('');
-    return `<details class="svc" id="svc-${s.id}" data-id="${s.id}"${m || openSet.has(s.id) ? ' open' : ''}><summary><h3>${esc(s.n[lang])}</h3><span class="sd">${esc(s.s[lang])}</span>${chev}</summary><div class="pan"><div class="body">${s.lead ? `<p class="lead2">${esc(s.lead[lang])}</p>` : ''}<div${s.g.length > 1 ? ' class="gps"' : ''}>${groups}</div></div><div class="side"><a class="btn ln sm" href="#contact" data-svc="${s.id}">${esc(u.req)}</a>${s.note ? `<p class="snote">${esc(s.note[lang])}</p>` : ''}</div></div></details>`;
+    return `<details class="svc" id="svc-${s.id}" data-id="${s.id}"${m || openSet.has(s.id) ? ' open' : ''}><summary><img class="sth" src="/assets/v/${s.id}.webp" width="640" height="480" loading="lazy" decoding="async" alt=""><h3>${esc(s.n[lang])}</h3><span class="sd">${esc(s.s[lang])}</span>${chev}</summary><div class="pan"><div class="body">${s.lead ? `<p class="lead2">${esc(s.lead[lang])}</p>` : ''}<div${s.g.length > 1 ? ' class="gps"' : ''}>${groups}</div></div><div class="side"><a class="btn ln sm" href="#contact" data-svc="${s.id}">${esc(u.req)}</a>${s.note ? `<p class="snote">${esc(s.note[lang])}</p>` : ''}</div></div></details>`;
   }).join('');
   const searching = q.length >= 2;
   $('#cnt').textContent = searching && n ? u.count(n) : '';
@@ -823,6 +847,7 @@ if (STILL) {
       gsap.matchMedia().add('(min-width: 761px)', () => {
         gsap.fromTo('#trk', { '--p': 0 }, { '--p': 1, ease: 'none', scrollTrigger: { trigger: '#trk', start: 'top 80%', end: 'bottom 45%', scrub: .6 } });
       });
+      gsap.from('#thr .msgs li', { autoAlpha: 0, y: 10, duration: .4, stagger: .45, ease: 'power2.out', scrollTrigger: { trigger: '#thr', start: 'top 70%', once: true } });
     }
   } catch (err) { H.classList.remove('anim'); playStory(); }
 } else {
