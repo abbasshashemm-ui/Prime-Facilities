@@ -27,7 +27,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
 <link rel="modulepreload" href="/assets/scene.js">
 <script>
-(function(){var d=document.documentElement;try{if(localStorage.getItem('pf-lang')==='ar'){d.lang='ar';d.dir='rtl'}}catch(e){}if(!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('anim');setTimeout(function(){if(!window.gsap)d.classList.remove('anim')},2500)}})();
+(function(){var d=document.documentElement;try{if(localStorage.getItem('pf-lang')==='ar'){d.lang='ar';d.dir='rtl'}}catch(e){}if(!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('anim');var i=!location.hash&&!/[?&]still=/.test(location.search);try{i=i&&!sessionStorage.getItem('pf-intro');sessionStorage.setItem('pf-intro','1')}catch(e){}if(i)d.classList.add('intro');setTimeout(function(){if(!window.gsap)d.classList.remove('anim','intro')},2500);setTimeout(function(){d.classList.remove('intro')},6000)}})();
 </script>
 <style>
 /* VOICE everyday service: calm, organised, accountable, in English and Arabic
@@ -66,6 +66,8 @@ a{color:inherit}
 .btn.sm{min-height:44px;padding:0 18px;font-size:15px}
 .pt{flex:none;display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--cu)}
 .top{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--rule);padding-inline:max(5vw,16px)}
+.top{transition:background-color .5s ease,border-color .5s ease}.top>*{transition:opacity .45s ease .15s}
+.intro .top{background:var(--navy);border-bottom-color:var(--navy)}.intro .top>*{opacity:0;visibility:hidden}
 .bar{display:flex;align-items:center;gap:24px;min-height:72px}
 .logo{display:flex;align-items:center;gap:10px;margin-inline-end:auto;text-decoration:none;color:var(--navy);font-size:20px;font-weight:300;white-space:nowrap}
 .logo b{font-weight:700}
@@ -823,7 +825,7 @@ const STILL = (location.search.match(/[?&]still=(d|m)/) || [])[1];
 const fontsP = Promise.race([document.fonts ? document.fonts.ready : null, wait(700)]);
 if (STILL) {
   // render the fallback image: tools/scene/poster.js
-  H.classList.remove('anim'); H.classList.add('still', 'still-' + STILL);
+  H.classList.remove('anim', 'intro'); H.classList.add('still', 'still-' + STILL);
   sceneP.then(m => { mount3d(m); HERO.api.story(2, true); setTimeout(() => { const a = HERO.api.anchors(), w = stage.clientWidth, h = stage.clientHeight, o = {}; for (const k in a) o[k] = [+(a[k].x / w).toFixed(4), +(a[k].y / h).toFixed(4)]; window.__pose = o; }, 300); });
 } else if (window.gsap && !reduce) {
   try {
@@ -846,18 +848,19 @@ if (STILL) {
         .add(() => { gsap.set(pin, { clearProps: 'transform' }); placePins(HERO.api ? HERO.api.anchors() : HERO.an); playStory(); });
       gsap.set('#job', { autoAlpha: 0 });
       // First load of a visit, opened at the top: the mark draws in the middle of the screen, then settles into place.
-      let big = scrollY < 40 && !location.hash;
-      try { big = big && !sessionStorage.getItem('pf-intro'); sessionStorage.setItem('pf-intro', '1'); } catch (e) {}
-      if (big) {
-        const top = Math.max($('header').getBoundingClientRect().bottom, hr.top), bot = Math.min(innerHeight, hr.bottom);
-        const sz = Math.max(mk.width, Math.min(128, innerWidth * .28));
+      // The header is hidden meanwhile (html.intro, set in <head>) and comes back as the mark leaves the middle.
+      const big = H.classList.contains('intro') && scrollY < 40;
+      if (!big) H.classList.remove('intro');
+      else {
+        const top = 0, bot = Math.min(innerHeight, hr.bottom);
+        const sz = Math.max(mk.width, Math.min(240, innerWidth * .42, (bot - top) * .32));
         gsap.set('#hm', { x: innerWidth / 2 - (mk.left + mk.width / 2), y: (top + bot) / 2 - (mk.top + mk.height / 2), scale: sz / mk.width, transformOrigin: '50% 50%' });
       }
       const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
       tl.from('#hm-dot', { scale: 0, svgOrigin: '74 48', duration: .5 })
         .from('#hm-ring', { strokeDashoffset: 157.08, duration: .75, ease: 'power2.inOut' }, '+=.05')
         .from('#hm-stem', { scaleY: 0, svgOrigin: '35 14', duration: .5 }, '-=.3');
-      if (big) tl.to('#hm', { x: 0, y: 0, scale: 1, duration: .85, ease: 'power3.inOut', clearProps: 'transform' }, '+=.15');
+      if (big) tl.to('#hm', { x: 0, y: 0, scale: 1, duration: .85, ease: 'power3.inOut', clearProps: 'transform' }, '+=.2').add(() => H.classList.remove('intro'), '<.1');
       tl.from('.hl .l > span', { yPercent: 110, duration: .7, stagger: .08 }, big ? '-=.3' : '-=.35');
       if (api) api.intro(tl, '-=.55'); else tl.from('.pst', { autoAlpha: 0, y: 24, duration: .7 }, '-=.55');
       tl.from('.hero .r', { autoAlpha: 0, y: 12, duration: .5, stagger: .07 }, api ? '-=1.4' : '-=.5');
