@@ -5,7 +5,7 @@ import {
   WebGLRenderer, Scene, PerspectiveCamera, Group, Mesh, BoxGeometry, CylinderGeometry,
   IcosahedronGeometry, CircleGeometry, SphereGeometry, PlaneGeometry, MeshStandardMaterial, ShadowMaterial, Box3,
   HemisphereLight, DirectionalLight, Shape, ExtrudeGeometry, Vector3, Vector2, Raycaster, PCFSoftShadowMap, SRGBColorSpace, Matrix4,
-  ACESFilmicToneMapping, PMREMGenerator, CanvasTexture, EdgesGeometry, LineSegments, LineBasicMaterial, BufferGeometry, Float32BufferAttribute
+  ACESFilmicToneMapping, PMREMGenerator, CanvasTexture, EdgesGeometry, LineSegments, LineBasicMaterial, LineDashedMaterial, GreaterDepth, BufferGeometry, Float32BufferAttribute
 } from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { mergeVertices } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
@@ -123,12 +123,22 @@ float vn(vec3 x) {
   // outlines: one material per part so a hovered or selected part can turn copper
   const LINE = 0xbcd3f0, LINE_CU = 0xe58a45;
   const lineMats = new Map(), edgeCache = new Map();
-  const lmat = part => { const k = part || ''; let m = lineMats.get(k); if (!m) { m = new LineBasicMaterial({ color: LINE, transparent: true, opacity: .8 }); lineMats.set(k, m); } return m; };
-  const edgesOf = g => { let e = edgeCache.get(g); if (!e) { e = new EdgesGeometry(g, 28); edgeCache.set(g, e); } return e; };
-  const outline = (m, part, color) => {
+  // two line weights, like a drawing: main outlines bright, small details fainter
+  const LW = { main: .9, fine: .45 };
+  const lmat = (part, w) => { const k = (part || '') + '|' + w; let m = lineMats.get(k); if (!m) { m = new LineBasicMaterial({ color: LINE, transparent: true, opacity: LW[w] }); m.userData = { part: part || '', w }; lineMats.set(k, m); } return m; };
+  // hidden edges show through as faint dashes, the way a draughtsman marks what's behind a wall
+  const hidMat = new LineDashedMaterial({ color: LINE, transparent: true, opacity: .16, dashSize: .14, gapSize: .12, depthFunc: GreaterDepth, depthWrite: false });
+  const edgesOf = (g, a = 28) => { const k = g.uuid + a; let e = edgeCache.get(k); if (!e) { e = new EdgesGeometry(g, a); edgeCache.set(k, e); } return e; };
+  const sz = new Vector3();
+  const outline = (m, part, color, angle) => {
     if (!BP || !m.geometry || m.material.transparent) return;
-    const l = new LineSegments(edgesOf(m.geometry), color ? new LineBasicMaterial({ color, transparent: true, opacity: .95 }) : lmat(part));
+    if (!m.geometry.boundingBox) m.geometry.computeBoundingBox();
+    m.geometry.boundingBox.getSize(sz).multiply(m.scale);
+    const big = Math.max(sz.x, sz.y, sz.z);
+    const e = edgesOf(m.geometry, angle);
+    const l = new LineSegments(e, color ? new LineBasicMaterial({ color, transparent: true, opacity: .95 }) : lmat(part, big < .6 ? 'fine' : 'main'));
     l.raycast = () => {}; m.add(l);
+    if (big > 2.5 && sz.y > 1) { const h = new LineSegments(e, hidMat); h.computeLineDistances(); h.raycast = () => {}; h.renderOrder = 2; m.add(h); }
   };
   const mat = (c, part, extra) => {
     const k = c + '|' + (part || '') + (extra ? '|f' : '');
@@ -147,7 +157,7 @@ float vn(vec3 x) {
   const UB = new BoxGeometry(1, 1, 1); UB.translate(0, .5, 0);
   const CB = new BoxGeometry(1, 1, 1);
   const tag = (m, part) => { if (!part) return; m.userData.part = part; if (!partMeshes.has(part)) partMeshes.set(part, []); partMeshes.get(part).push(m); };
-  const add = (p, m, part, o = {}) => { m.castShadow = o.cast !== false; m.receiveShadow = o.recv !== false; tag(m, part); p.add(m); outline(m, part, o.line); return m; };
+  const add = (p, m, part, o = {}) => { m.castShadow = o.cast !== false; m.receiveShadow = o.recv !== false; tag(m, part); p.add(m); outline(m, part, o.line, o.angle); return m; };
   const box = (p, w, h, d, c, x, y, z, part, o = {}) => {
     const m = new Mesh(o.center ? CB : UB, mat(c, part));
     m.scale.set(w, h, d); m.position.set(x, y, z);
@@ -162,6 +172,12 @@ float vn(vec3 x) {
   const tree = (p, x, z, s, part, c = C.tree) => {
     const g = new Group(); g.position.set(x, 0, z); p.add(g);
     cyl(g, .07 * s, .7 * s, C.trunk, 0, 0, 0, part, 6);
+    if (BP) {
+      // a faceted crown reads as a drawn tree; every facet edge is a line
+      const crown = new Mesh(new IcosahedronGeometry(.62 * s, 1), mat(c, part, true));
+      crown.position.y = 1.15 * s; crown.scale.set(1, 1.18, 1); add(g, crown, part, { angle: 1 });
+      return g;
+    }
     let cg = new IcosahedronGeometry(.62 * s, 3); cg.deleteAttribute('normal'); cg.deleteAttribute('uv'); cg = mergeVertices(cg);
     const cp = cg.attributes.position, cv = new Vector3(), ph = x * 1.7 + z * 2.3;
     for (let i = 0; i < cp.count; i++) {
@@ -208,6 +224,16 @@ float vn(vec3 x) {
         for (const z of Z) { pos.push(sd * 12, 0, z, sd * 22, 0, z); col.push(lc.r, lc.g, lc.b, 0, 0, 0); }
         for (let x = 13; x < 21; x += 2) { const a = Math.max(0, 1 - (x - 12) / 9); pos.push(sd * x, .02, 5.8, sd * (x + .9), .02, 5.8); col.push(lc.r * a, lc.g * a, lc.b * a, lc.r * a * .8, lc.g * a * .8, lc.b * a * .8); }
       }
+      // dimension lines along the front and the side of the plinth, with end ticks and a scale every 2 m
+      const dc = [lc.r * .7, lc.g * .7, lc.b * .7];
+      const seg = (a, b) => { pos.push(...a, ...b); col.push(...dc, ...dc); };
+      const DZ = 7.85 + .9, DX = 12.15 + .9, Y = -.82;
+      seg([-12.15, Y, DZ], [12.15, Y, DZ]);
+      for (const x of [-12.15, 12.15]) { seg([x, Y, 7.85 + .15], [x, Y, DZ + .3]); seg([x - .18, Y, DZ + .18], [x + .18, Y, DZ - .18]); }
+      for (let x = -10; x <= 10; x += 2) seg([x, Y, DZ - .1], [x, Y, DZ + .1]);
+      seg([DX, Y, -6.25], [DX, Y, 7.85]);
+      for (const z of [-6.25, 7.85]) { seg([12.15 + .15, Y, z], [DX + .3, Y, z]); seg([DX - .18, Y, z + .18], [DX + .18, Y, z - .18]); }
+      for (let z = -4; z <= 6; z += 2) seg([DX - .1, Y, z], [DX + .1, Y, z]);
       const lg = new BufferGeometry(); lg.setAttribute('position', new Float32BufferAttribute(pos, 3)); lg.setAttribute('color', new Float32BufferAttribute(col, 3));
       // additive blending: black is invisible, so the vertex colours fade the lines out
       const ln = new LineSegments(lg, new LineBasicMaterial({ vertexColors: true, transparent: true, opacity: .8, blending: 2, depthWrite: false }));
@@ -301,8 +327,8 @@ float vn(vec3 x) {
   for (const y of [1.3, 2.7]) { box(sc, 4.1, .04, .42, C.pale, 0, y, .05, 'construction'); box(sc, 4.1, .04, .04, C.steel, 0, y + .55, 0, 'construction'); }
   lv.push(sc);
   // excavator digging the foundations next door
-  const mound = new Mesh(new IcosahedronGeometry(.75, 2), mat(C.mound, 'civil'));
-  mound.scale.set(1.2, .55, 1); mound.position.set(-9.1, .15, 1.6); add(site, mound, 'civil');
+  const mound = new Mesh(new IcosahedronGeometry(.75, BP ? 1 : 2), mat(C.mound, 'civil', BP));
+  mound.scale.set(1.2, .55, 1); mound.position.set(-9.1, .15, 1.6); add(site, mound, 'civil', { angle: BP ? 1 : undefined });
   const ex = new Group(); ex.position.set(-6.8, 0, 1.4); ex.rotation.y = .25; site.add(ex);
   box(ex, 1.35, .3, .3, C.dark, 0, 0, -.38, 'civil'); box(ex, 1.35, .3, .3, C.dark, 0, 0, .38, 'civil');
   box(ex, 1.05, .42, 1, C.yellow, .1, .3, 0, 'civil');
@@ -405,7 +431,7 @@ float vn(vec3 x) {
     return hit && hit.object.userData.part || null;
   };
   const glow = () => {
-    if (BP) for (const [p, m] of lineMats) { m.color.setHex(p && (p === sel || p === hover) ? LINE_CU : LINE); m.opacity = p && p === sel ? 1 : .8; }
+    if (BP) for (const m of lineMats.values()) { const p = m.userData.part, on = p && (p === sel || p === hover); m.color.setHex(on ? LINE_CU : LINE); m.opacity = on ? 1 : LW[m.userData.w]; }
     for (const [p, set] of partMats) for (const m of set) {
       if (p === sel) m.emissive.setHex(0xffffff).multiplyScalar(.22);
       else if (p === hover) m.emissive.setHex(0xffffff).multiplyScalar(.1);
@@ -484,6 +510,13 @@ float vn(vec3 x) {
     t.set(cv, { autoAlpha: 0 }, 0)
       .to(cv, { autoAlpha: 1, duration: 1.1, ease: 'power1.out' }, 0)
       .to(root.position, { y: 0, duration: 1.6, ease: 'power2.out' }, 0);
+    if (BP) {
+      const fills = [...mats.values()].filter(m => !m.transparent);
+      const k = { v: 0 };
+      t.call(() => { for (const m of fills) { m.transparent = true; m.opacity = 0; m.needsUpdate = true; } }, null, 0)
+        .to(k, { v: 1, duration: 1.3, ease: 'power1.inOut', onUpdate: () => { for (const m of fills) m.opacity = k.v; invalidate(); },
+          onComplete: () => { for (const m of fills) { m.transparent = false; m.opacity = 1; m.needsUpdate = true; } invalidate(); } }, .9);
+    }
     gsap.set(cv, { autoAlpha: 0 });
     tl.add(t, at);
     return t;
