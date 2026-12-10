@@ -81,9 +81,6 @@ a{color:inherit}
 .menu{display:none}
 .hero{position:relative;padding-top:clamp(40px,5vw,72px);padding-inline:max(5vw,16px)}
 .hero{isolation:isolate;background:linear-gradient(180deg,var(--navy) 35%,#0b1d3a 100%)}
-.hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px) 0 0/48px 48px;--m:radial-gradient(ellipse 52% 72% at 74% 62%,#000 25%,transparent 100%);-webkit-mask-image:var(--m);mask-image:var(--m)}
-html[dir=rtl] .hero::before{--m:radial-gradient(ellipse 52% 72% at 26% 62%,#000 25%,transparent 100%)}
-@media (max-width:900px){.hero::before,html[dir=rtl] .hero::before{--m:radial-gradient(ellipse 90% 40% at 50% 52%,#000 20%,transparent 100%)}}
 .hgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:var(--g);align-items:end}
 .htext{padding-bottom:clamp(56px,7vw,104px)}
 .hmk{display:block;width:clamp(64px,6vw,84px);height:auto;margin-bottom:28px;overflow:visible}
@@ -288,7 +285,7 @@ html[lang=ar] .lead,html[lang=ar] .onet>p,html[lang=ar] .head p,html[lang=ar] .s
 @media (max-width:900px){.hero{padding-top:20px;padding-bottom:36px}.hgrid{display:flex;flex-direction:column;align-items:stretch;gap:0}.htext{display:contents}.hmk{order:0;width:32px;margin-bottom:12px}.hl{order:1;margin-bottom:14px}.scene{order:2;max-width:none;aspect-ratio:auto;display:flex;flex-direction:column;gap:8px;margin-bottom:16px}.stage{position:relative;inset:auto;aspect-ratio:3/2}.job{position:relative;width:auto;padding:10px 12px;height:120px;overflow:hidden;font-size:13px}.job.is-part .jk,.job.is-part small,.job.is-done small{display:none}.job.is-part b{min-height:40px}.job b{font-size:15px}.job small{font-size:13px}.jst{margin-bottom:6px}.jac{padding-top:4px}.lead{order:3;margin-bottom:18px}.acts{order:4}#tag{order:5;margin-top:22px}.hp::before{inset:14px;box-shadow:0 0 0 2px #fff}.tip{display:none}}
 @media (max-width:640px){.c3,.r2{grid-template-columns:minmax(0,1fr)}.c3>div{display:grid;grid-template-columns:104px minmax(0,1fr);gap:0 16px;align-items:start}.wim{grid-row:1/3;margin:4px 0 0}.c3 h3{margin-bottom:4px}.ft{grid-template-columns:minmax(0,1fr)}.logo{font-size:18px}}
 @media (pointer:coarse){.is3d .hp{pointer-events:none}}
-html.still,html.still body,html.still .hero{background:transparent!important}html.still .hero::before{display:none}html.still .top,html.still .htext,html.still .job,html.still .hs,html.still .pst,html.still main>section:not(.hero),html.still footer{visibility:hidden}html.still .stage{position:fixed;left:0;top:0;width:680px;height:510px;aspect-ratio:auto}html.still-m .stage{width:360px;height:240px}
+html.still,html.still body,html.still .hero{background:transparent!important}html.still .top,html.still .htext,html.still .job,html.still .hs,html.still .pst,html.still main>section:not(.hero),html.still footer{visibility:hidden}html.still .stage{position:fixed;left:0;top:0;width:680px;height:510px;aspect-ratio:auto}html.still-m .stage{width:360px;height:240px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 </style>
 </head>
