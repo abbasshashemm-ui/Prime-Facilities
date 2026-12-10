@@ -3,18 +3,20 @@
 // Build: cd tools/scene && npm ci && npm run build  ->  /assets/scene.js
 import {
   WebGLRenderer, Scene, PerspectiveCamera, Group, Mesh, BoxGeometry, CylinderGeometry,
-  IcosahedronGeometry, CircleGeometry, SphereGeometry, PlaneGeometry, MeshLambertMaterial, ShadowMaterial, Box3,
-  HemisphereLight, DirectionalLight, Shape, ExtrudeGeometry, Vector3, Vector2, Raycaster, PCFSoftShadowMap, SRGBColorSpace, Matrix4
+  IcosahedronGeometry, CircleGeometry, SphereGeometry, PlaneGeometry, MeshStandardMaterial, ShadowMaterial, Box3,
+  HemisphereLight, DirectionalLight, Shape, ExtrudeGeometry, Vector3, Vector2, Raycaster, PCFSoftShadowMap, SRGBColorSpace, Matrix4,
+  ACESFilmicToneMapping, PMREMGenerator
 } from 'three';
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { mergeVertices } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import LEBANON from './lebanon.json';
 
 const C = {
-  slab: 0x1a3460, board: 0xd3cfc6, dirt: 0xb9ad94, mound: 0xa99c82, road: 0x5b5f66, walk: 0xbdbdb8, paint: 0xe8e8e3,
-  bldg: 0xe4dfd3, band: 0xf3f0e9, win: 0x3b4658, lit: 0xc5d0dc, rail: 0x9a9fa6,
+  slab: 0x23457d, board: 0xd3cfc6, dirt: 0xb9ad94, mound: 0xa99c82, road: 0x4a4e55, walk: 0xbdbdb8, paint: 0xe8e8e3,
+  bldg: 0xe4dfd3, band: 0xf3f0e9, win: 0x3e5470, lit: 0xa9bfd3, rail: 0x9a9fa6,
   white: 0xf1f0ec, pale: 0xdddcd7, concrete: 0xc6c5c0, steel: 0x9a9fa6, dark: 0x3a3e45,
-  tree: 0x87a07a, tree2: 0x95ab86, trunk: 0x8a8378, lawn: 0xa7b298, pool: 0xa9c6cd,
-  roof: 0x5f646c, pv: 0x2c3b53, damp: 0x8f8675, yellow: 0xd6cfba, chalet: 0xece8df
+  tree: 0x87a07a, tree2: 0x95ab86, trunk: 0x8a8378, lawn: 0xa7b298, pool: 0x5fa6b4,
+  roof: 0x5f646c, pv: 0x1f2d45, damp: 0x8f8675, yellow: 0xd6cfba, chalet: 0xece8df
 };
 const FH = 1.3, NF = 5;
 
@@ -33,8 +35,9 @@ export function createScene(host, opt = {}) {
   const renderer = new WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: !!opt.still, powerPreference: 'low-power' });
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, small ? 2 : 1.75));
   renderer.outputColorSpace = SRGBColorSpace;
-  // the street is drawn without cast shadows (flat, illustrated look); pass shadows: true to bring them back
-  renderer.shadowMap.enabled = opt.shadows === true;
+  renderer.toneMapping = ACESFilmicToneMapping; renderer.toneMappingExposure = .85;
+  // soft daylight shadows; pass shadows: false for the flat look
+  renderer.shadowMap.enabled = opt.shadows !== false;
   renderer.shadowMap.type = PCFSoftShadowMap;
   renderer.shadowMap.autoUpdate = true;
   const cv = renderer.domElement;
@@ -43,13 +46,17 @@ export function createScene(host, opt = {}) {
 
   const scene = new Scene();
   const cam = new PerspectiveCamera(26, 1, 1, 200);
-  scene.add(new HemisphereLight(0xf4f5f7, 0x58657a, 2.3));
-  const sun = new DirectionalLight(0xfff8ef, 1.9);
-  sun.position.set(-9, 17, 11);
+  // soft daylight: a dim studio environment for reflections on glass, water and metal, a sky/ground fill and a warm low sun
+  const pm = new PMREMGenerator(renderer);
+  scene.environment = pm.fromScene(new RoomEnvironment(), .04).texture; pm.dispose();
+  scene.environmentIntensity = .3;
+  scene.add(new HemisphereLight(0xe3eaf4, 0x5e574c, .9));
+  const sun = new DirectionalLight(0xffeccf, 3.4);
+  sun.position.set(-10, 15, 9);
   sun.castShadow = true;
   sun.shadow.mapSize.set(small ? 1024 : 2048, small ? 1024 : 2048);
   Object.assign(sun.shadow.camera, { left: -16, right: 16, top: 14, bottom: -14, near: 1, far: 60 });
-  sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.02;
+  sun.shadow.bias = -0.0005; sun.shadow.normalBias = 0.03; sun.shadow.radius = 4;
   scene.add(sun);
 
   const root = new Group(); scene.add(root);
@@ -102,11 +109,19 @@ float vn(vec3 x) {
     };
     m.customProgramCacheKey = () => 'pf-finish';
   };
+  // physical surface per colour: r roughness, m metalness. Glass, water, panels and metal reflect the environment.
+  const SURF = {
+    [C.win]: { r: .12, m: .1 }, [C.lit]: { r: .15, m: .1 }, [C.pool]: { r: .06, m: 0 }, [C.pv]: { r: .22, m: .35 },
+    [C.steel]: { r: .45, m: .55 }, [C.rail]: { r: .4, m: .6 }, [C.dark]: { r: .8, m: 0 }, [C.road]: { r: .95, m: 0 },
+    [C.roof]: { r: .7, m: .15 }, [C.paint]: { r: .7, m: 0 }, [C.yellow]: { r: .55, m: .05 }, [C.white]: { r: .6, m: 0 },
+    [C.slab]: { r: .5, m: 0 }, 0xd9772f: { r: .5, m: 0 }
+  };
   const mat = (c, part, extra) => {
     const k = c + '|' + (part || '') + (extra ? '|f' : '');
     let m = mats.get(k);
     if (!m) {
-      m = new MeshLambertMaterial({ color: c, flatShading: !!extra });
+      const sf = SURF[c] || { r: .88, m: 0 };
+      m = new MeshStandardMaterial({ color: c, roughness: sf.r, metalness: sf.m, flatShading: !!extra });
       finish(m, c);
       mats.set(k, m);
       if (part) { if (!partMats.has(part)) partMats.set(part, new Set()); partMats.get(part).add(m); }
@@ -180,7 +195,7 @@ float vn(vec3 x) {
   box(f0, 2, .08, .8, C.white, 0, 1.08, 2.9, 'fm');
   box(f0, .08, 1.08, .08, C.steel, -.9, 0, 3.22, 'fm'); box(f0, .08, 1.08, .08, C.steel, .9, 0, 3.22, 'fm');
   // the leak: a damp patch under the second-floor window
-  const dampMat = new MeshLambertMaterial({ color: C.damp, transparent: true, opacity: .9, depthWrite: false });
+  const dampMat = new MeshStandardMaterial({ color: C.damp, roughness: .9, transparent: true, opacity: .9, depthWrite: false });
   const damp = new Mesh(new CircleGeometry(.5, 18), dampMat);
   damp.scale.set(.9, 1.25, 1); damp.position.set(2.1, 2 * FH - .1, 2.515); bld.add(damp);
   // roof
@@ -334,8 +349,8 @@ float vn(vec3 x) {
   };
   const glow = () => {
     for (const [p, set] of partMats) for (const m of set) {
-      if (p === sel) m.emissive.setHex(0xffffff).multiplyScalar(.3);
-      else if (p === hover) m.emissive.setHex(0xffffff).multiplyScalar(.14);
+      if (p === sel) m.emissive.setHex(0xffffff).multiplyScalar(.22);
+      else if (p === hover) m.emissive.setHex(0xffffff).multiplyScalar(.1);
       else m.emissive.setHex(0);
     }
     invalidate();
@@ -358,7 +373,7 @@ float vn(vec3 x) {
         return;
       }
       if (fine) {
-        if (!opt.calm) yawT = Math.max(-LIM, Math.min(LIM, rest + ((e.clientX - r.left) / r.width - .5) * .14));
+        if (!opt.calm) yawT = Math.max(-LIM, Math.min(LIM, rest + ((e.clientX - r.left) / r.width - .5) * .06));
         const p = pick(e);
         if (p !== hover) { hover = p; cv.style.cursor = p ? 'pointer' : ''; glow(); if (opt.onHover) opt.onHover(p); }
         invalidate();
@@ -387,7 +402,7 @@ float vn(vec3 x) {
     raf = 0;
     if (dead) return;
     const dy = yawT - yaw;
-    yaw = Math.abs(dy) < 1e-4 ? yawT : yaw + dy * (drag ? .35 : .1);
+    yaw = Math.abs(dy) < 1e-4 ? yawT : yaw + dy * (drag ? .3 : .06);
     root.rotation.y = yaw;
     root.updateMatrixWorld();
     RINV.value.copy(root.matrixWorld).invert();
@@ -405,24 +420,12 @@ float vn(vec3 x) {
 
   // ---- the build-up when the page opens
   function intro(tl, at) {
-    const S = .001, all = [];
-    const prep = (arr, axes) => arr.forEach(o => { axes === 'y' ? (o.scale.y = S) : o.scale.setScalar(S); o.visible = false; all.push(o); });
-    prep(floors, 'y'); prep(lv, 'y'); prep([roof, gd], 'y');
-    prep(roofItems); prep([gen, ch, mt, tp, ex, mound, tr, pg, van]); prep(trees);
-    damp.visible = false;
-    base.position.y = -.9;
-    const t = gsap.timeline({ defaults: { ease: 'power3.out', onUpdate: invalidate }, onStart: () => { busy++; invalidate(); }, onComplete: () => { busy--; all.forEach(o => { o.visible = true; }); damp.visible = dampMat.opacity > 0; invalidate(); } });
-    const grow = (arr, vars, pos, gap) => arr.forEach((o, i) => t.to(o.scale, Object.assign({ onStart: () => { o.visible = true; } }, vars), i ? '<' + gap : pos));
-    t.set(cv, { autoAlpha: 0 }, 0).to(cv, { autoAlpha: 1, duration: .35, ease: 'none' }, 0)
-      .to(base.position, { y: 0, duration: .55 }, 0);
-    grow(floors, { y: 1, duration: .32, ease: 'power2.out' }, '-=.25', .09);
-    t.to(roof.scale, { y: 1, duration: .2, onStart: () => { roof.visible = true; } });
-    grow(lv, { y: 1, duration: .35, ease: 'power2.out' }, '-=.75', .1);
-    t.to(gd.scale, { y: 1, duration: .3, onStart: () => { gd.visible = true; } }, '<');
-    grow([ch, gen, tr, mt, tp, ex, mound, pg, van], { x: 1, y: 1, z: 1, duration: .45 }, '-=.3', .05);
-    grow(roofItems, { x: 1, y: 1, z: 1, duration: .4 }, '-=.35', .05);
-    grow(trees, { x: 1, y: 1, z: 1, duration: .5 }, '-=.4', .04);
-    t.add(() => { damp.visible = true; damp.scale.set(.9, 1.25, 1); invalidate(); });
+    // calm: the finished model fades in and settles a little; nothing pops
+    root.position.y = -.35;
+    const t = gsap.timeline({ defaults: { onUpdate: invalidate }, onStart: () => { busy++; invalidate(); }, onComplete: () => { busy--; invalidate(); } });
+    t.set(cv, { autoAlpha: 0 }, 0)
+      .to(cv, { autoAlpha: 1, duration: 1.1, ease: 'power1.out' }, 0)
+      .to(root.position, { y: 0, duration: 1.6, ease: 'power2.out' }, 0);
     gsap.set(cv, { autoAlpha: 0 });
     tl.add(t, at);
     return t;
@@ -439,8 +442,8 @@ float vn(vec3 x) {
     if (now) { van.position.x = vx; dampMat.opacity = op; damp.visible = op > 0; invalidate(); return; }
     if (op > 0) damp.visible = true;
     if (n === 0) { van.position.x = VAN0; }
-    if (n === 1) tw(van.position, { x: vx, duration: 1.4, ease: 'power2.out' });
-    tw(dampMat, { opacity: op, duration: .9, ease: 'power1.inOut', onComplete: () => { busy--; damp.visible = dampMat.opacity > 0; invalidate(); } });
+    if (n === 1) tw(van.position, { x: vx, duration: 2.2, ease: 'power1.inOut' });
+    tw(dampMat, { opacity: op, duration: 1.4, ease: 'power1.inOut', onComplete: () => { busy--; damp.visible = dampMat.opacity > 0; invalidate(); } });
   }
 
   return {
@@ -453,7 +456,7 @@ float vn(vec3 x) {
       const t = Math.max(-LIM, Math.min(LIM, -a * .028));
       rest = t;
       if (opt.calm || !gsap) { yawT = yaw = t; invalidate(); return; }
-      tw({ v: yawT }, { v: t, duration: .8, ease: 'power2.inOut', onUpdate() { yawT = this.targets()[0].v; yaw = yawT; invalidate(); } });
+      tw({ v: yawT }, { v: t, duration: 1.1, ease: 'power2.inOut', onUpdate() { yawT = this.targets()[0].v; yaw = yawT; invalidate(); } });
     },
     destroy() { dead = true; ro.disconnect(); io.disconnect(); renderer.dispose(); cv.remove(); }
   };
@@ -466,12 +469,16 @@ export function createMap(host, opt = {}) {
   const renderer = new WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'low-power' });
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
   renderer.outputColorSpace = SRGBColorSpace;
+  renderer.toneMapping = ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
   renderer.shadowMap.enabled = opt.shadows !== false; renderer.shadowMap.type = PCFSoftShadowMap;
   const cv = renderer.domElement; cv.className = 'gl'; cv.setAttribute('aria-hidden', 'true');
   host.prepend(cv);
   const scene = new Scene(), cam = new PerspectiveCamera(28, 1, 1, 200);
-  scene.add(new HemisphereLight(0xeef3fa, 0x8a9bb6, 2.2));
-  const sun = new DirectionalLight(0xffffff, 2);
+  const pm = new PMREMGenerator(renderer);
+  scene.environment = pm.fromScene(new RoomEnvironment(), .04).texture; pm.dispose();
+  scene.environmentIntensity = .45;
+  scene.add(new HemisphereLight(0xeef3fa, 0x8a9bb6, 1.4));
+  const sun = new DirectionalLight(0xfff4e6, 2.4);
   sun.position.set(-6, 14, 6); sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024);
   Object.assign(sun.shadow.camera, { left: -10, right: 10, top: 10, bottom: -10, near: 1, far: 40 });
   sun.shadow.bias = -0.0008; sun.shadow.radius = 6;
@@ -481,7 +488,7 @@ export function createMap(host, opt = {}) {
   const px = lon => (lon - LON0) * CL * K, py = lat => (lat - LAT0) * K;
   const shape = new Shape(LEBANON.map(([lo, la]) => new Vector2(px(lo), py(la))));
   const geo = new ExtrudeGeometry(shape, { depth: .55, bevelEnabled: true, bevelThickness: .06, bevelSize: .06, bevelSegments: 1, curveSegments: 1 });
-  const land = new Mesh(geo, [new MeshLambertMaterial({ color: 0x2d4e84 }), new MeshLambertMaterial({ color: 0x10264a })]);
+  const land = new Mesh(geo, [new MeshStandardMaterial({ color: 0x2d4e84, roughness: .75 }), new MeshStandardMaterial({ color: 0x10264a, roughness: .6 })]);
   land.rotation.x = -Math.PI / 2; land.castShadow = true; land.receiveShadow = true;
   const slab = new Group(); slab.add(land); root.add(slab);
   const floor = new Mesh(new PlaneGeometry(40, 40), new ShadowMaterial({ opacity: .16 }));
@@ -492,7 +499,7 @@ export function createMap(host, opt = {}) {
   const pins = {};
   for (const p of opt.points || []) {
     const g = new Group(); g.position.set(px(p.lon), TOP, -py(p.lat)); root.add(g);
-    const mp = new MeshLambertMaterial({ color: 0xe8edf3 }), mh = new MeshLambertMaterial({ color: 0xffffff });
+    const mp = new MeshStandardMaterial({ color: 0xe8edf3, roughness: .35, metalness: .5 }), mh = new MeshStandardMaterial({ color: 0xffffff, roughness: .3 });
     const st = new Mesh(post, mp); st.scale.y = .9; st.castShadow = true; g.add(st);
     const hd = new Mesh(head, mh); hd.position.y = 1.05; hd.castShadow = true; hd.userData.area = p.id; st.userData.area = p.id; g.add(hd);
     pins[p.id] = { g, mh, top: new Vector3(px(p.lon), TOP + 1.05, -py(p.lat)) };
@@ -524,7 +531,7 @@ export function createMap(host, opt = {}) {
   if (fine && !opt.calm) {
     host.addEventListener('pointermove', e => {
       const r = host.getBoundingClientRect();
-      yawT = ((e.clientX - r.left) / r.width - .5) * .22; tiltT = ((e.clientY - r.top) / r.height - .5) * .1;
+      yawT = ((e.clientX - r.left) / r.width - .5) * .08; tiltT = ((e.clientY - r.top) / r.height - .5) * .04;
       nv.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1);
       ray.setFromCamera(nv, cam);
       const h = ray.intersectObject(root, true).find(x => x.object.userData.area);
@@ -547,7 +554,7 @@ export function createMap(host, opt = {}) {
   function frame() {
     raf = 0; if (dead) return;
     const dy = yawT - yaw, dt = tiltT - tilt;
-    yaw = Math.abs(dy) < 1e-4 ? yawT : yaw + dy * .08; tilt = Math.abs(dt) < 1e-4 ? tiltT : tilt + dt * .08;
+    yaw = Math.abs(dy) < 1e-4 ? yawT : yaw + dy * .05; tilt = Math.abs(dt) < 1e-4 ? tiltT : tilt + dt * .05;
     root.rotation.set(tilt, yaw, 0); root.updateMatrixWorld();
     renderer.render(scene, cam);
     if (opt.onFrame) opt.onFrame(anchors());
@@ -561,8 +568,8 @@ export function createMap(host, opt = {}) {
   function reveal() {
     if (shown) return; shown = true;
     const t = gsap.timeline({ defaults: { onUpdate: invalidate }, onStart: () => busy++, onComplete: () => { busy--; invalidate(); if (opt.onShown) opt.onShown(); } });
-    t.to(slab.scale, { y: 1, duration: .7, ease: 'power3.out' })
-      .to(Object.values(pins).map(p => p.g.scale), { x: 1, y: 1, z: 1, duration: .45, ease: 'back.out(1.6)', stagger: .06 }, '-=.25');
+    t.to(slab.scale, { y: 1, duration: 1.1, ease: 'power2.out' })
+      .to(Object.values(pins).map(p => p.g.scale), { x: 1, y: 1, z: 1, duration: .6, ease: 'power2.out', stagger: .05 }, '-=.4');
   }
   const ro = new ResizeObserver(fit); ro.observe(host);
   const io = new IntersectionObserver(es => { visible = es[0].isIntersecting; if (visible && es[0].intersectionRatio > .35) reveal(); invalidate(); }, { threshold: [0, .35] });
