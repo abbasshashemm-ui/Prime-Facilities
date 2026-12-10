@@ -175,15 +175,17 @@ float vn(vec3 x) {
     gr.addColorStop(0, '#fff'); gr.addColorStop(.3, '#8a8a8a'); gr.addColorStop(.85, '#000'); gr.addColorStop(1, '#000');
     cx.fillStyle = gr; cx.fillRect(0, 0, 64, 1);
     const fade = new CanvasTexture(cvs);
-    const LEN = 5;
-    const ext = (c, w, h, z, side) => {
+    const LEN = 6;
+    const ext = (c, w, h, z, side, ro = -1) => {
       const m = new MeshStandardMaterial({ color: c, roughness: (SURF[c] || { r: .88 }).r, transparent: true, alphaMap: fade, depthWrite: false });
       const g = new BoxGeometry(1, 1, 1); g.translate(side * .5, .5, 0);
       if (side < 0) { const uv = g.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setX(i, 1 - uv.getX(i)); }
       const e = new Mesh(g, m); e.scale.set(w, h, 1); e.scale.z = z[1]; e.position.set(side * 12, z[2] || 0, z[0]);
-      e.receiveShadow = true; e.castShadow = false; e.renderOrder = -1; base.add(e); return e;
+      e.receiveShadow = true; e.castShadow = false; e.renderOrder = ro; base.add(e); return e;
     };
     for (const sd of [-1, 1]) {
+      ext(C.slab, LEN, .62, [.8, 14.1, -.82], sd, -4);
+      ext(C.board, LEN, .14, [.8, 13.8, -.14], sd, -3);
       ext(C.road, LEN, .03, [5.8, 2.4], sd);
       ext(C.walk, LEN, .06, [4.25, .7], sd);
       ext(C.walk, LEN, .06, [7.3, .55], sd);
