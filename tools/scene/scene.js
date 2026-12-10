@@ -5,18 +5,19 @@ import {
   WebGLRenderer, Scene, PerspectiveCamera, Group, Mesh, BoxGeometry, CylinderGeometry,
   IcosahedronGeometry, CircleGeometry, SphereGeometry, PlaneGeometry, MeshStandardMaterial, ShadowMaterial, Box3,
   HemisphereLight, DirectionalLight, Shape, ExtrudeGeometry, Vector3, Vector2, Raycaster, PCFSoftShadowMap, SRGBColorSpace, Matrix4,
-  ACESFilmicToneMapping, PMREMGenerator, CanvasTexture
+  ACESFilmicToneMapping, PMREMGenerator, CanvasTexture, EdgesGeometry, LineSegments, LineBasicMaterial, BufferGeometry, Float32BufferAttribute
 } from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { mergeVertices } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import LEBANON from './lebanon.json';
 
 const C = {
-  slab: 0x23457d, board: 0xd3cfc6, dirt: 0xb9ad94, mound: 0xa99c82, road: 0x4a4e55, walk: 0xbdbdb8, paint: 0xe8e8e3,
-  bldg: 0xe4dfd3, band: 0xf3f0e9, win: 0x3e5470, lit: 0xa9bfd3, rail: 0x9a9fa6,
-  white: 0xf1f0ec, pale: 0xdddcd7, concrete: 0xc6c5c0, steel: 0x9a9fa6, dark: 0x3a3e45,
-  tree: 0x87a07a, tree2: 0x95ab86, trunk: 0x8a8378, lawn: 0xa7b298, pool: 0x5fa6b4,
-  roof: 0x5f646c, pv: 0x1f2d45, damp: 0x8f8675, yellow: 0xd6cfba, chalet: 0xece8df
+  // architect's presentation model: white and warm-grey card, glass, one navy base, copper only on the team's van
+  slab: 0x23457d, board: 0xe6e3dd, dirt: 0xd6d0c4, mound: 0xcbc4b6, road: 0x5d6168, walk: 0xd9d6cf, paint: 0xf2f1ed,
+  bldg: 0xf0eee9, band: 0xf8f7f3, win: 0x2f3e52, lit: 0x4d6078, rail: 0xa4a8ad,
+  white: 0xf4f3ef, pale: 0xe3e1dc, concrete: 0xd0cec8, steel: 0x9ea2a8, dark: 0x4a4e55,
+  tree: 0xe9e8e3, tree2: 0xdfded8, trunk: 0xb5b3ad, lawn: 0xd3d6cb, pool: 0x8fb3c0,
+  roof: 0xb8bbbf, pv: 0x222f42, damp: 0xa79f90, yellow: 0xdcd8cf, chalet: 0xedebe6
 };
 const FH = 1.3, NF = 5;
 
@@ -29,6 +30,8 @@ const ANCHOR = {
 };
 
 export function createScene(host, opt = {}) {
+  // blueprint: navy faces drawn with fine light-blue outlines, like a technical drawing come to life
+  const BP = opt.style !== 'model';
   const gsap = opt.gsap;
   const fine = matchMedia('(pointer: fine)').matches;
   const small = host.clientWidth < 560;
@@ -37,7 +40,7 @@ export function createScene(host, opt = {}) {
   renderer.outputColorSpace = SRGBColorSpace;
   renderer.toneMapping = ACESFilmicToneMapping; renderer.toneMappingExposure = .85;
   // soft daylight shadows; pass shadows: false for the flat look
-  renderer.shadowMap.enabled = opt.shadows !== false;
+  renderer.shadowMap.enabled = !BP && opt.shadows !== false;
   renderer.shadowMap.type = PCFSoftShadowMap;
   renderer.shadowMap.autoUpdate = true;
   const cv = renderer.domElement;
@@ -70,7 +73,7 @@ export function createScene(host, opt = {}) {
     [C.bldg]: { s: 1, g: .07, f: 22 }, [C.chalet]: { s: 1, g: .07, f: 22 },
     [C.dirt]: { g: .2, f: 34 }, [C.mound]: { g: .24, f: 30 }, [C.lawn]: { g: .26, f: 38 },
     [C.road]: { g: .14, f: 46 }, [C.walk]: { g: .08, f: 30 }, [C.board]: { g: .06, f: 26 },
-    [C.tree]: { g: .34, f: 9 }, [C.tree2]: { g: .34, f: 9 }, [C.slab]: { g: .03, f: 20, a: 0 }
+    [C.tree]: { g: .12, f: 9 }, [C.tree2]: { g: .12, f: 9 }, [C.slab]: { g: .03, f: 20, a: 0 }
   };
   const RINV = { value: new Matrix4() };
   const finish = (m, c) => {
@@ -111,17 +114,30 @@ float vn(vec3 x) {
   };
   // physical surface per colour: r roughness, m metalness. Glass, water, panels and metal reflect the environment.
   const SURF = {
-    [C.win]: { r: .12, m: .1 }, [C.lit]: { r: .15, m: .1 }, [C.pool]: { r: .06, m: 0 }, [C.pv]: { r: .22, m: .35 },
+    [C.win]: { r: .08, m: .2 }, [C.lit]: { r: .1, m: .2 }, [C.pool]: { r: .06, m: 0 }, [C.pv]: { r: .22, m: .35 },
     [C.steel]: { r: .45, m: .55 }, [C.rail]: { r: .4, m: .6 }, [C.dark]: { r: .8, m: 0 }, [C.road]: { r: .95, m: 0 },
     [C.roof]: { r: .7, m: .15 }, [C.paint]: { r: .7, m: 0 }, [C.yellow]: { r: .55, m: .05 }, [C.white]: { r: .6, m: 0 },
     [C.slab]: { r: .5, m: 0 }, 0xd9772f: { r: .5, m: 0 }
+  };
+  const BPF = { def: 0x163463, [C.win]: 0x1f4378, [C.lit]: 0x1f4378, [C.pool]: 0x2a5d8f, [C.pv]: 0x10284d, [C.road]: 0x122c55, [C.slab]: 0x0f2449, 0xd9772f: 0x163463 };
+  // outlines: one material per part so a hovered or selected part can turn copper
+  const LINE = 0xbcd3f0, LINE_CU = 0xe58a45;
+  const lineMats = new Map(), edgeCache = new Map();
+  const lmat = part => { const k = part || ''; let m = lineMats.get(k); if (!m) { m = new LineBasicMaterial({ color: LINE, transparent: true, opacity: .8 }); lineMats.set(k, m); } return m; };
+  const edgesOf = g => { let e = edgeCache.get(g); if (!e) { e = new EdgesGeometry(g, 28); edgeCache.set(g, e); } return e; };
+  const outline = (m, part, color) => {
+    if (!BP || !m.geometry || m.material.transparent) return;
+    const l = new LineSegments(edgesOf(m.geometry), color ? new LineBasicMaterial({ color, transparent: true, opacity: .95 }) : lmat(part));
+    l.raycast = () => {}; m.add(l);
   };
   const mat = (c, part, extra) => {
     const k = c + '|' + (part || '') + (extra ? '|f' : '');
     let m = mats.get(k);
     if (!m) {
       const sf = SURF[c] || { r: .88, m: 0 };
-      m = new MeshStandardMaterial({ color: c, roughness: sf.r, metalness: sf.m, flatShading: !!extra });
+      m = BP
+        ? new MeshStandardMaterial({ color: BPF[c] || BPF.def, roughness: .85, metalness: 0, envMapIntensity: .25, flatShading: !!extra, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 })
+        : new MeshStandardMaterial({ color: c, roughness: sf.r, metalness: sf.m, flatShading: !!extra });
       finish(m, c);
       mats.set(k, m);
       if (part) { if (!partMats.has(part)) partMats.set(part, new Set()); partMats.get(part).add(m); }
@@ -131,7 +147,7 @@ float vn(vec3 x) {
   const UB = new BoxGeometry(1, 1, 1); UB.translate(0, .5, 0);
   const CB = new BoxGeometry(1, 1, 1);
   const tag = (m, part) => { if (!part) return; m.userData.part = part; if (!partMeshes.has(part)) partMeshes.set(part, []); partMeshes.get(part).push(m); };
-  const add = (p, m, part, o = {}) => { m.castShadow = o.cast !== false; m.receiveShadow = o.recv !== false; tag(m, part); p.add(m); return m; };
+  const add = (p, m, part, o = {}) => { m.castShadow = o.cast !== false; m.receiveShadow = o.recv !== false; tag(m, part); p.add(m); outline(m, part, o.line); return m; };
   const box = (p, w, h, d, c, x, y, z, part, o = {}) => {
     const m = new Mesh(o.center ? CB : UB, mat(c, part));
     m.scale.set(w, h, d); m.position.set(x, y, z);
@@ -150,7 +166,7 @@ float vn(vec3 x) {
     const cp = cg.attributes.position, cv = new Vector3(), ph = x * 1.7 + z * 2.3;
     for (let i = 0; i < cp.count; i++) {
       cv.fromBufferAttribute(cp, i); const n = cv.clone().normalize();
-      cv.multiplyScalar(1 + .1 * Math.sin(n.x * 5.1 + ph) * Math.sin(n.y * 4.3 + 1.7) * Math.sin(n.z * 4.7 + ph * .5) + .05 * Math.sin(n.x * 11 + n.z * 9 + ph));
+      cv.multiplyScalar(1 + .05 * Math.sin(n.x * 5.1 + ph) * Math.sin(n.y * 4.3 + 1.7) * Math.sin(n.z * 4.7 + ph * .5) + .025 * Math.sin(n.x * 11 + n.z * 9 + ph));
       cp.setXYZ(i, cv.x, cv.y, cv.z);
     }
     cg.computeVertexNormals();
@@ -183,7 +199,20 @@ float vn(vec3 x) {
       const e = new Mesh(g, m); e.scale.set(w, h, 1); e.scale.z = z[1]; e.position.set(side * 12, z[2] || 0, z[0]);
       e.receiveShadow = true; e.castShadow = false; e.renderOrder = ro; base.add(e); return e;
     };
-    for (const sd of [-1, 1]) {
+    if (BP) {
+      // the street's edges carry on as lines that thin out
+      const pos = [], col = [];
+      const Z = [-6.1, 4.25 - .35, 4.25 + .35, 5.8 - 1.2, 5.8 + 1.2, 7.3 - .275, 7.3 + .275, 7.7];
+      const lc = { r: 0xbc / 255, g: 0xd3 / 255, b: 0xf0 / 255 };
+      for (const sd of [-1, 1]) {
+        for (const z of Z) { pos.push(sd * 12, 0, z, sd * 22, 0, z); col.push(lc.r, lc.g, lc.b, 0, 0, 0); }
+        for (let x = 13; x < 21; x += 2) { const a = Math.max(0, 1 - (x - 12) / 9); pos.push(sd * x, .02, 5.8, sd * (x + .9), .02, 5.8); col.push(lc.r * a, lc.g * a, lc.b * a, lc.r * a * .8, lc.g * a * .8, lc.b * a * .8); }
+      }
+      const lg = new BufferGeometry(); lg.setAttribute('position', new Float32BufferAttribute(pos, 3)); lg.setAttribute('color', new Float32BufferAttribute(col, 3));
+      // additive blending: black is invisible, so the vertex colours fade the lines out
+      const ln = new LineSegments(lg, new LineBasicMaterial({ vertexColors: true, transparent: true, opacity: .8, blending: 2, depthWrite: false }));
+      ln.raycast = () => {}; base.add(ln);
+    } else for (const sd of [-1, 1]) {
       ext(C.slab, LEN, .62, [.8, 14.1, -.82], sd, -4);
       ext(C.board, LEN, .14, [.8, 13.8, -.14], sd, -3);
       ext(C.road, LEN, .03, [5.8, 2.4], sd);
@@ -223,7 +252,7 @@ float vn(vec3 x) {
   box(f0, 2, .08, .8, C.white, 0, 1.08, 2.9, 'fm');
   box(f0, .08, 1.08, .08, C.steel, -.9, 0, 3.22, 'fm'); box(f0, .08, 1.08, .08, C.steel, .9, 0, 3.22, 'fm');
   // the leak: a damp patch under the second-floor window
-  const dampMat = new MeshStandardMaterial({ color: C.damp, roughness: .9, transparent: true, opacity: .9, depthWrite: false });
+  const dampMat = new MeshStandardMaterial({ color: BP ? 0xd9772f : C.damp, emissive: BP ? 0xd9772f : 0, emissiveIntensity: BP ? .6 : 0, roughness: .9, transparent: true, opacity: .9, depthWrite: false });
   const damp = new Mesh(new CircleGeometry(.5, 18), dampMat);
   damp.scale.set(.9, 1.25, 1); damp.position.set(2.1, 2 * FH - .1, 2.515); bld.add(damp);
   // roof
@@ -240,7 +269,7 @@ float vn(vec3 x) {
     box(pv, .06, .55, .06, C.steel, -.45, -.55, -.5, 'solar'); box(pv, .06, .55, .06, C.steel, .45, -.55, -.5, 'solar');
   });
   // Lebanese flag on the front corner of the roof: red, white with the green cedar, red (3:2)
-  const flag = new Group(); flag.position.set(-2.62, 0, 2.02); roof.add(flag); roofItems.push(flag);
+  const flag = new Group(); flag.position.set(-2.62, 0, 2.02); flag.visible = false; roof.add(flag);
   cyl(flag, .04, 2.3, C.white, 0, 0, 0, null, 8);
   const FW = 1.35, FHh = .9, fx = FW / 2 + .05, fy = 2.26 - FHh;
   box(flag, FW, FHh / 4, .025, 0xd52b1e, fx, fy, 0, null, { center: false });
@@ -321,7 +350,7 @@ float vn(vec3 x) {
   box(van, 1.75, .9, .95, C.white, 0, .22, 0);
   box(van, .5, .5, .9, C.white, -1.05, .22, 0);
   box(van, .05, .32, .8, C.win, -1.31, .48, 0);
-  box(van, 1.75, .07, .97, 0xd9772f, 0, .62, 0, null, { cast: false });
+  box(van, 1.75, .07, .97, 0xd9772f, 0, .62, 0, null, { cast: false, line: 0xe58a45 });
   for (const x of [-.85, .55]) for (const z of [-.48, .48]) cyl(van, .19, .12, C.dark, x, .2, z, null, 12, { rx: Math.PI / 2 });
   const VAN0 = 10.4, VAN1 = 3.3;
   van.position.set(VAN0, 0, 5.22);
@@ -376,6 +405,7 @@ float vn(vec3 x) {
     return hit && hit.object.userData.part || null;
   };
   const glow = () => {
+    if (BP) for (const [p, m] of lineMats) { m.color.setHex(p && (p === sel || p === hover) ? LINE_CU : LINE); m.opacity = p && p === sel ? 1 : .8; }
     for (const [p, set] of partMats) for (const m of set) {
       if (p === sel) m.emissive.setHex(0xffffff).multiplyScalar(.22);
       else if (p === hover) m.emissive.setHex(0xffffff).multiplyScalar(.1);
