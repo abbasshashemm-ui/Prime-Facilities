@@ -5,7 +5,7 @@ import {
   WebGLRenderer, Scene, PerspectiveCamera, Group, Mesh, BoxGeometry, CylinderGeometry,
   IcosahedronGeometry, CircleGeometry, SphereGeometry, PlaneGeometry, MeshStandardMaterial, ShadowMaterial, Box3,
   HemisphereLight, DirectionalLight, Shape, ExtrudeGeometry, Vector3, Vector2, Raycaster, PCFSoftShadowMap, SRGBColorSpace, Matrix4,
-  ACESFilmicToneMapping, PMREMGenerator
+  ACESFilmicToneMapping, PMREMGenerator, CanvasTexture
 } from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { mergeVertices } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
@@ -168,6 +168,32 @@ float vn(vec3 x) {
   box(base, 24, .06, .55, C.walk, 0, 0, 7.3, 'civil', { cast: false });
   for (let x = -11; x <= 11; x += 2) box(base, .9, .035, .08, C.paint, x, 0, 5.8, 'civil', { cast: false });
   box(base, .7, .07, .24, C.dark, .9, 0, 4.75, 'civil', { cast: false });
+  // the street carries on past the model on both sides and fades into the page, so it doesn't stop at the edge
+  {
+    const cvs = document.createElement('canvas'); cvs.width = 64; cvs.height = 1;
+    const cx = cvs.getContext('2d'), gr = cx.createLinearGradient(0, 0, 64, 0);
+    gr.addColorStop(0, '#fff'); gr.addColorStop(.3, '#8a8a8a'); gr.addColorStop(.85, '#000'); gr.addColorStop(1, '#000');
+    cx.fillStyle = gr; cx.fillRect(0, 0, 64, 1);
+    const fade = new CanvasTexture(cvs);
+    const LEN = 5;
+    const ext = (c, w, h, z, side) => {
+      const m = new MeshStandardMaterial({ color: c, roughness: (SURF[c] || { r: .88 }).r, transparent: true, alphaMap: fade, depthWrite: false });
+      const g = new BoxGeometry(1, 1, 1); g.translate(side * .5, .5, 0);
+      if (side < 0) { const uv = g.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setX(i, 1 - uv.getX(i)); }
+      const e = new Mesh(g, m); e.scale.set(w, h, 1); e.scale.z = z[1]; e.position.set(side * 12, z[2] || 0, z[0]);
+      e.receiveShadow = true; e.castShadow = false; e.renderOrder = -1; base.add(e); return e;
+    };
+    for (const sd of [-1, 1]) {
+      ext(C.road, LEN, .03, [5.8, 2.4], sd);
+      ext(C.walk, LEN, .06, [4.25, .7], sd);
+      ext(C.walk, LEN, .06, [7.3, .55], sd);
+      for (let i = 0; i < 2; i++) {
+        const x = 13 + i * 2, a = i ? .25 : .6;
+        const dm = new MeshStandardMaterial({ color: C.paint, roughness: .7, transparent: true, opacity: a, depthWrite: false });
+        const d = new Mesh(UB, dm); d.scale.set(.9, .035, .08); d.position.set(sd * x, 0, 5.8); d.renderOrder = -1; base.add(d);
+      }
+    }
+  }
 
   // ---- main building, floor by floor so the intro can build it
   const bld = new Group(); bld.position.set(0, 0, -1); root.add(bld);
