@@ -1,6 +1,6 @@
 /* ---- sub pages (service pages, privacy) */
 html[lang=ar] [data-l=en],html:not([lang=ar]) [data-l=ar]{display:none!important}
-html{scroll-padding-top:84px}
+html{scroll-padding-top:var(--hs,62px)}
 .phero{position:relative;isolation:isolate;padding:clamp(48px,7vw,104px) max(5vw,16px) clamp(56px,7vw,104px);background:var(--navy);overflow:hidden}
 .hdraw{position:absolute;z-index:-1;inset-block:0;inset-inline-end:0;width:min(50%,720px);height:100%;color:#fff;pointer-events:none;-webkit-mask-image:linear-gradient(to right,transparent,#000 45%);mask-image:linear-gradient(to right,transparent,#000 45%)}
 html[dir=rtl] .hdraw{transform:scaleX(-1)}

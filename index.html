@@ -40,7 +40,9 @@
 html[lang=ar]{--ff:'IBM Plex Sans Arabic','IBM Plex Sans',system-ui,sans-serif}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:84px}
+html{scroll-behavior:smooth;scroll-padding-top:var(--hs,62px)}
+/* anchor landings: the header (compact once scrolled: 62px, 58px on phones) plus 32px of the section's own top padding, not all of it */
+main>section[id]:not(#top){scroll-margin-top:calc(32px - var(--bpad))}
 body{margin:0;background:#fff;color:var(--ink);font:16px/1.55 var(--ff);overflow-x:clip}
 h1,h2,h3{font-weight:600;color:var(--navy);margin:0;text-wrap:balance}
 h2{font-size:clamp(30px,3.4vw,44px);line-height:1.05;letter-spacing:-.02em;margin-bottom:16px}
@@ -51,7 +53,8 @@ a{color:inherit}
 .dk :focus-visible{outline-color:#fff}
 .dk form :focus-visible{outline-color:var(--navy)}
 .wrap{max-width:1240px;margin-inline:auto}
-.band{padding-block:clamp(56px,8vw,112px);padding-inline:max(5vw,16px)}
+:root{--bpad:clamp(56px,7vw,96px)}
+.band{padding-block:var(--bpad);padding-inline:max(5vw,16px)}
 .mist{background:var(--mist)}
 .band.who-b{padding-bottom:0}
 .dk{background:var(--navy);color:#fff}
@@ -105,6 +108,7 @@ html[dir=rtl] #nav .nl::after{--o:right}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .nx{display:none}
 @media (max-width:900px){
+html{--hs:58px}
 .top{-webkit-backdrop-filter:none;backdrop-filter:none;background:#fff}
 .menu{display:inline-flex;padding:0 14px}
 .bar{min-height:64px}.top.scrolled .bar{min-height:58px}
@@ -249,6 +253,8 @@ html[lang=ar] .msgs li{line-height:1.6}
 /* work with us */
 .pt3{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(32px,5vw,80px);align-items:start}
 .ptl{position:sticky;top:96px}
+.pth2{margin-bottom:clamp(32px,4vw,48px)}
+@media (max-width:900px){.pt3{display:flex;flex-direction:column;gap:0}.ptl{display:contents}.ptl>*{order:2}.ptl>.eyb,.ptl>.pth2{order:0}.pt3>.apf{order:1;margin-bottom:48px}.pth2{margin-bottom:24px}}
 .pth{font-size:15px;font-weight:600;color:var(--steel);margin:0 0 18px;padding-bottom:12px;border-bottom:1px solid var(--line)}
 .pg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 32px;margin-bottom:44px}
 .pg h4{margin:0 0 6px;font-size:18px;font-weight:600;color:var(--navy)}
@@ -456,13 +462,10 @@ html[lang=ar] .lead,html[lang=ar] .onet>p,html[lang=ar] .head p,html[lang=ar] .s
 
 <section class="band" id="partners" aria-labelledby="pt-h">
 <div class="wrap">
-<div class="head">
-<div><p class="eyb" data-t="ptK">For contractors and suppliers</p>
-<h2 id="pt-h" data-t="ptH">Work with us</h2></div>
-<p data-t="ptP">We're building a network of vetted contractors, engineers and suppliers across Lebanon. Every job we run has one lead, who books the partners it needs. If you do careful work, quote honestly and turn up when you say you will, we want you in that network.</p>
-</div>
 <div class="pt3">
 <div class="ptl">
+<p class="eyb" data-t="ptK">For contractors and suppliers</p>
+<h2 id="pt-h" class="pth2" data-t="ptH">Work with us</h2>
 <h3 class="pth" data-t="ptWh">Who we work with</h3>
 <div class="pg">
 <div><h4 data-t="pg1h">Trades and technicians</h4><p data-t="pg1p">Electricians, plumbers, HVAC and generator technicians, plasterers, painters, tilers, waterproofing and roofing crews, solar installers and gardeners.</p></div>
@@ -589,7 +592,7 @@ const AR = {
   m4: 'انتهينا. أصلحنا الأنبوب، وأعدنا تلييس السقف ودهانه. يرجى المعاينة والتوقيع.',
   m5: 'عاينت العمل. تم التوقيع، شكراً.',
   day: 'اليوم', ph1: 'صورة واحدة', ph2: '3 صور',
-  ptK: 'للمتعهدين والمورّدين', ptH: 'اعمل معنا', ptP: 'نبني شبكة من المتعهدين والمهندسين والمورّدين الموثوقين في كل لبنان. لكل عمل نديره مسؤول واحد يكلّف الشركاء الذين يحتاجهم. إن كنت تعمل بإتقان، وتسعّر بصدق، وتصل في الموعد الذي تحدده، نريدك في هذه الشبكة.',
+  ptK: 'للمتعهدين والمورّدين', ptH: 'اعمل معنا',
   ptWh: 'مع مَن نعمل',
   pg1h: 'أصحاب الحِرف والفنيون', pg1p: 'كهربائيون وسبّاكون وفنيو تكييف ومولّدات، وفنيو تلييس ودهان وتبليط، وفرق عزل وأسطح، ومركّبو أنظمة شمسية، ومنسّقو حدائق.',
   pg2h: 'المهندسون والاستشاريون', pg2p: 'معماريون ومهندسون إنشائيون ومدنيون وميكانيكيون وكهربائيون، يصمّمون ويكشفون ويوقّعون ضمن حدود ترخيصهم.',

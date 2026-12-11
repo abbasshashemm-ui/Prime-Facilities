@@ -3,7 +3,9 @@
 html[lang=ar]{--ff:'IBM Plex Sans Arabic','IBM Plex Sans',system-ui,sans-serif}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:84px}
+html{scroll-behavior:smooth;scroll-padding-top:var(--hs,62px)}
+/* anchor landings: the header (compact once scrolled: 62px, 58px on phones) plus 32px of the section's own top padding, not all of it */
+main>section[id]:not(#top){scroll-margin-top:calc(32px - var(--bpad))}
 body{margin:0;background:#fff;color:var(--ink);font:16px/1.55 var(--ff);overflow-x:clip}
 h1,h2,h3{font-weight:600;color:var(--navy);margin:0;text-wrap:balance}
 h2{font-size:clamp(30px,3.4vw,44px);line-height:1.05;letter-spacing:-.02em;margin-bottom:16px}
@@ -14,7 +16,8 @@ a{color:inherit}
 .dk :focus-visible{outline-color:#fff}
 .dk form :focus-visible{outline-color:var(--navy)}
 .wrap{max-width:1240px;margin-inline:auto}
-.band{padding-block:clamp(56px,8vw,112px);padding-inline:max(5vw,16px)}
+:root{--bpad:clamp(56px,7vw,96px)}
+.band{padding-block:var(--bpad);padding-inline:max(5vw,16px)}
 .mist{background:var(--mist)}
 .band.who-b{padding-bottom:0}
 .dk{background:var(--navy);color:#fff}
@@ -68,6 +71,7 @@ html[dir=rtl] #nav .nl::after{--o:right}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .nx{display:none}
 @media (max-width:900px){
+html{--hs:58px}
 .top{-webkit-backdrop-filter:none;backdrop-filter:none;background:#fff}
 .menu{display:inline-flex;padding:0 14px}
 .bar{min-height:64px}.top.scrolled .bar{min-height:58px}
@@ -117,7 +121,7 @@ html[lang=ar] h1,html[lang=ar] h2,html[lang=ar] h3{letter-spacing:0;line-height:
 
 /* ---- sub pages (service pages, privacy) */
 html[lang=ar] [data-l=en],html:not([lang=ar]) [data-l=ar]{display:none!important}
-html{scroll-padding-top:84px}
+html{scroll-padding-top:var(--hs,62px)}
 .phero{position:relative;isolation:isolate;padding:clamp(48px,7vw,104px) max(5vw,16px) clamp(56px,7vw,104px);background:var(--navy);overflow:hidden}
 .hdraw{position:absolute;z-index:-1;inset-block:0;inset-inline-end:0;width:min(50%,720px);height:100%;color:#fff;pointer-events:none;-webkit-mask-image:linear-gradient(to right,transparent,#000 45%);mask-image:linear-gradient(to right,transparent,#000 45%)}
 html[dir=rtl] .hdraw{transform:scaleX(-1)}
