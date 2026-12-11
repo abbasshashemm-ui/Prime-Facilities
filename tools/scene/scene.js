@@ -433,8 +433,9 @@ float vn(vec3 x) {
   const glow = () => {
     if (BP) for (const m of lineMats.values()) { const p = m.userData.part, on = p && (p === sel || p === hover); m.color.setHex(on ? LINE_CU : LINE); m.opacity = on ? 1 : LW[m.userData.w]; }
     for (const [p, set] of partMats) for (const m of set) {
-      if (p === sel) m.emissive.setHex(0xffffff).multiplyScalar(.22);
-      else if (p === hover) m.emissive.setHex(0xffffff).multiplyScalar(.1);
+      // blueprint: the copper outline carries the highlight, the navy faces only lift a little; model: a white lift
+      if (p === sel) m.emissive.setHex(BP ? 0x4a78c0 : 0xffffff).multiplyScalar(BP ? .16 : .22);
+      else if (p === hover) m.emissive.setHex(BP ? 0x4a78c0 : 0xffffff).multiplyScalar(BP ? .08 : .1);
       else m.emissive.setHex(0);
     }
     invalidate();
