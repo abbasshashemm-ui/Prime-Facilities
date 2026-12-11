@@ -1,0 +1,4 @@
+# Review screenshots and build tools stay in the repo but are not deployed
+docs/
+tools/
+README.md
