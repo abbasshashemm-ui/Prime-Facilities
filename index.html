@@ -57,7 +57,15 @@ a{color:inherit}
 /* the trail: one faint line that leaves the hero and wanders down the page behind the content */
 main{position:relative}
 .trail{position:absolute;left:0;top:0;width:100%;pointer-events:none;z-index:1;overflow:visible}
-.trail path{fill:none;stroke:#7F9CC6;stroke-opacity:.45;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.trail path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.trail .tm{stroke:#fff;stroke-width:48}
+.trail .te{stroke:#9DB3D3;stroke-opacity:.35;stroke-width:30}
+.trail .tr{stroke:#C9D6E8;stroke-opacity:.38;stroke-width:26}
+.trail .tl{stroke:#6F8CB8;stroke-opacity:.6;stroke-width:2;stroke-dasharray:14 16;stroke-linecap:butt}
+.trail .tk circle:first-child{fill:#fff;stroke:#6F8CB8;stroke-opacity:.6;stroke-width:1.5}
+.trail .tk circle:last-child{fill:var(--cu)}
+.trail .tk{opacity:0;transition:opacity .35s cubic-bezier(.2,.7,.2,1)}
+.trail .tk.on{opacity:1}
 main>section:not(.hero) .wrap{position:relative;z-index:2}
 .band.who-b{padding-bottom:0}
 .dk{background:var(--navy);color:#fff}
@@ -365,7 +373,7 @@ html.still .hero::before{display:none}html.still,html.still body,html.still .her
 </header>
 
 <main>
-<svg class="trail" id="trail" aria-hidden="true" focusable="false"><path/></svg>
+<svg class="trail" id="trail" aria-hidden="true" focusable="false"><defs><mask id="trail-m" maskUnits="userSpaceOnUse"><path class="tm"/><g class="tun"></g></mask></defs><g mask="url(#trail-m)"><path class="te"/><path class="tr"/><path class="tl"/></g><g class="tk"><circle r="11"/><circle r="4.5"/></g></svg>
 <section class="hero dk" id="top" aria-labelledby="hero-h" data-dk-hero="shrink">
 <div class="wrap hgrid">
 <div class="htext">
@@ -872,33 +880,50 @@ if (STILL) {
   H.classList.remove('anim');
   sceneP.then(m => { try { mount3d(m); } catch (e) {} }, () => {});
 }
-// ---- the trail: a faint line from the bottom of the hero, wandering down to the footer, drawn as you scroll
+// ---- the trail: a little road that leaves the hero's street and winds down to the footer.
+// It is revealed as you scroll, and a marker (the copper point of the P) travels along it.
 (() => {
-  const svg = $('#trail'), path = svg.querySelector('path'), main = $('main'), hero = $('.hero');
+  const svg = $('#trail'), ps = [...svg.querySelectorAll('path')], mask = svg.querySelector('.tm'), tok = svg.querySelector('.tk'), main = $('main'), hero = $('.hero');
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let top = 0, len = 0, raf = 0;
+  let top = 0, len = 0, raf = 0, dark = [];
   const build = () => {
-    const W = main.clientWidth, Hm = main.scrollHeight, rtl = H.dir === 'rtl', X = f => (rtl ? 1 - f : f) * W;
+    const W = main.clientWidth, Hm = main.scrollHeight, rtl = H.dir === 'rtl', X = f => (rtl ? 1 - f : f) * W, wide = innerWidth > 900;
     top = hero.offsetTop + hero.offsetHeight;
-    const y0 = top - (innerWidth > 900 ? Math.min(140, hero.offsetHeight * .18) : 24), end = Hm - 24;
+    const y0 = top - (wide ? Math.min(120, hero.offsetHeight * .15) : 16), end = Hm - 40;
     svg.setAttribute('height', Hm); svg.setAttribute('viewBox', `0 0 ${W} ${Hm}`);
-    // long S-bends from side to side, with a small wiggle on each crossing
-    const step = Math.max(520, Math.min(900, innerHeight * .9)), xs = [.74, .9, .1, .86, .14, .88, .12];
-    let d = `M${X(.74).toFixed(1)} ${y0.toFixed(1)}`, y = y0, i = 0;
+    // long bends from side to side; every other crossing takes a small hairpin, like a mountain road
+    const step = Math.max(560, Math.min(920, innerHeight * .95)), xs = wide ? [.76, .93, .07, .9, .1, .92, .08] : [.86, .95, .05, .95, .05, .95, .05];
+    let d = `M${X(xs[0]).toFixed(1)} ${y0.toFixed(1)}`, y = y0, i = 0;
+    const f = n => n.toFixed(1);
     while (y < end) {
-      const ny = Math.min(end, y + step), a = xs[i % xs.length], b = xs[(i + 1) % xs.length], w = (i % 2 ? -1 : 1) * .03;
-      d += ` C${X(a).toFixed(1)} ${(y + step * .45).toFixed(1)} ${X(b + w).toFixed(1)} ${(ny - step * .55).toFixed(1)} ${X(b).toFixed(1)} ${ny.toFixed(1)}`;
+      const ny = Math.min(end, y + step), a = xs[i % xs.length], b = xs[(i + 1) % xs.length];
+      if (i % 2 && ny - y > 300 && wide) {
+        // hairpin: cross most of the way, double back briefly, then carry on
+        const my = y + (ny - y) * .5, mx = a + (b - a) * .62, back = (b > a ? -1 : 1) * .07;
+        d += ` C${f(X(a))} ${f(y + 120)} ${f(X(mx - back))} ${f(my - 160)} ${f(X(mx))} ${f(my - 40)}`;
+        d += ` S${f(X(mx + back))} ${f(my + 60)} ${f(X(mx))} ${f(my + 40)}`;
+        d += ` S${f(X(b))} ${f(ny - 140)} ${f(X(b))} ${f(ny)}`;
+      } else {
+        d += ` C${f(X(a))} ${f(y + step * .45)} ${f(X(b))} ${f(ny - step * .55)} ${f(X(b))} ${f(ny)}`;
+      }
       y = ny; i++;
     }
-    path.setAttribute('d', d);
-    len = path.getTotalLength();
-    path.style.strokeDasharray = len;
+    ps.forEach(p => p.setAttribute('d', d));
+    // the road goes under the dark bands, like a tunnel, so it never sits behind white text
+    dark = [...main.querySelectorAll(':scope > section.dk:not(.hero)')].map(el => [el.offsetTop - 2, el.offsetTop + el.offsetHeight + 2]);
+    svg.querySelector('.tun').innerHTML = dark.map(([a, b]) => `<rect x="-60" y="${a}" width="${W + 120}" height="${b - a}" fill="#000"/>`).join('');
+    len = mask.getTotalLength();
+    mask.style.strokeDasharray = `${len} ${len}`;
     paint();
   };
   const paint = () => {
     raf = 0;
-    const p = still ? 1 : Math.min(1, Math.max(0, (scrollY + innerHeight * .85 - top) / Math.max(1, main.scrollHeight - top - innerHeight * .4)));
-    path.style.strokeDashoffset = (len * (1 - Math.max(p, .04))).toFixed(1);
+    const p = still ? 1 : Math.min(1, Math.max(0, (scrollY + innerHeight * .7 - top) / Math.max(1, main.scrollHeight - top - innerHeight * .3)));
+    const at = len * Math.max(p, .03);
+    mask.style.strokeDashoffset = (len - at).toFixed(1);
+    const pt = mask.getPointAtLength(Math.max(0, at - 2));
+    tok.setAttribute('transform', `translate(${pt.x.toFixed(1)} ${pt.y.toFixed(1)})`);
+    tok.classList.toggle('on', p > .02 && p < 1 && !dark.some(([a, b]) => pt.y > a - 12 && pt.y < b + 12));
   };
   addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(paint); }, { passive: true });
   let bt = 0; const rebuild = () => { cancelAnimationFrame(bt); bt = requestAnimationFrame(build); };

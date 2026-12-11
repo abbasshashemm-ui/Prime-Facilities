@@ -19,7 +19,15 @@ a{color:inherit}
 /* the trail: one faint line that leaves the hero and wanders down the page behind the content */
 main{position:relative}
 .trail{position:absolute;left:0;top:0;width:100%;pointer-events:none;z-index:1;overflow:visible}
-.trail path{fill:none;stroke:#7F9CC6;stroke-opacity:.45;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.trail path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.trail .tm{stroke:#fff;stroke-width:48}
+.trail .te{stroke:#9DB3D3;stroke-opacity:.35;stroke-width:30}
+.trail .tr{stroke:#C9D6E8;stroke-opacity:.38;stroke-width:26}
+.trail .tl{stroke:#6F8CB8;stroke-opacity:.6;stroke-width:2;stroke-dasharray:14 16;stroke-linecap:butt}
+.trail .tk circle:first-child{fill:#fff;stroke:#6F8CB8;stroke-opacity:.6;stroke-width:1.5}
+.trail .tk circle:last-child{fill:var(--cu)}
+.trail .tk{opacity:0;transition:opacity .35s cubic-bezier(.2,.7,.2,1)}
+.trail .tk.on{opacity:1}
 main>section:not(.hero) .wrap{position:relative;z-index:2}
 .band.who-b{padding-bottom:0}
 .dk{background:var(--navy);color:#fff}
