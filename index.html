@@ -187,7 +187,7 @@ html[lang=ar] h1,html[lang=ar] h2,html[lang=ar] h3{letter-spacing:0;line-height:
 .job::before{top:-5px;inset-inline-start:-5px;border-width:1.5px 0 0 1.5px}
 .job::after{bottom:-5px;inset-inline-end:-5px;border-width:0 1.5px 1.5px 0}
 html[dir=rtl] .job::before{border-width:1.5px 1.5px 0 0}html[dir=rtl] .job::after{border-width:0 0 1.5px 1.5px}
-.jtop{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;font-size:13px;color:var(--bp)}
+.jtop{display:flex;align-items:center;justify-content:flex-end;gap:12px;margin-bottom:14px;font-size:13px;color:var(--bp)}
 .jtop .lv{display:inline-flex;align-items:center;gap:8px;color:#fff;font-weight:500}
 .jtop .lv i{width:8px;height:8px;border-radius:50%;background:var(--cu);box-shadow:0 0 0 0 rgba(217,119,47,.6);animation:lv 2.6s ease-out infinite}
 .is-done .jtop .lv i{background:#7FD1A8;animation:none}
@@ -676,7 +676,7 @@ UI.en.hero = {
   group: 'Parts of the street. Choose one to see which service covers it.',
   steps: ['Reported', 'Booked', 'Signed off'],
   story: [['Bathroom leak, 2nd floor', 'Reported on WhatsApp at 09:12'], ['Plumber and plasterer booked', 'Your project lead coordinates both'], ['Fixed, replastered, signed off', 'Photos sent to the owner on WhatsApp']],
-  hint: 'Tap any part of the street', hintF: 'Select any part of the street', replay: 'Replay the job', see: 'See the service', ex: 'An example job', live: 'In progress', closed: 'Closed',
+  hint: 'Tap any part of the street', hintF: 'Select any part of the street', replay: 'Replay the job', see: 'See the service', live: 'In progress', closed: 'Closed',
   parts: { construction: 'Building under construction', engineering: 'Site survey', prefab: 'Prefab chalet', maintenance: 'Leak, tanks and generator', fm: 'Entrance and common areas', gardens: 'Garden and pool', solar: 'Solar panels', civil: 'Road and excavation', materials: 'Blocks and steel', transport: 'Flatbed truck' },
   lines: { construction: 'New builds, extensions and additional floors, through to finishing.', engineering: 'Structural design, inspections, site supervision and permits.', prefab: 'Chalets and modular buildings, turnkey from foundations to finishing.', maintenance: 'Plumbing, electrics, waterproofing and generators, planned or urgent.', fm: 'Common areas, cleaning and security coordination, on an annual contract.', gardens: 'Garden design, irrigation, trees, pools and outdoor lighting.', solar: 'Panels, inverters and batteries, sized for the building and maintained.', civil: 'Excavation, roads, drainage and retaining walls.', materials: 'Steel, cement, blocks and ready-mix, delivered to site.', transport: 'Trucks and heavy-equipment transport, plus machinery hire.' }
 };
@@ -684,7 +684,7 @@ UI.ar.hero = {
   group: 'أجزاء الشارع. اختر جزءاً لتعرف الخدمة المسؤولة عنه.',
   steps: ['البلاغ', 'التكليف', 'التسليم'],
   story: [['تسرّب في الحمّام، الطابق الثاني', 'وصل البلاغ على واتساب الساعة 09:12'], ['تكليف سبّاك وفنّي تلييس', 'مسؤول مشروعك ينسّق بينهما'], ['تم الإصلاح والتلييس والتسليم', 'أُرسلت الصور إلى المالك على واتساب']],
-  hint: 'اضغط على أي جزء من الشارع', hintF: 'اختر أي جزء من الشارع', replay: 'أعد عرض العمل', see: 'تفاصيل الخدمة', ex: 'مثال على طلب', live: 'قيد التنفيذ', closed: 'مُغلق',
+  hint: 'اضغط على أي جزء من الشارع', hintF: 'اختر أي جزء من الشارع', replay: 'أعد عرض العمل', see: 'تفاصيل الخدمة', live: 'قيد التنفيذ', closed: 'مُغلق',
   parts: { construction: 'مبنى قيد الإنشاء', engineering: 'مسح الموقع', prefab: 'شاليه جاهز', maintenance: 'التسرّب والخزانات والمولّد', fm: 'المدخل والمساحات المشتركة', gardens: 'الحديقة والمسبح', solar: 'الألواح الشمسية', civil: 'الطريق والحفريات', materials: 'بلوك وحديد', transport: 'شاحنة نقل' },
   lines: { construction: 'أبنية جديدة وتوسعات وطوابق إضافية حتى التشطيب.', engineering: 'تصميم إنشائي وكشوفات وإشراف على الموقع ورخص.', prefab: 'شاليهات ومبانٍ مسبقة الصنع، تسليم مفتاح من الأساسات حتى التشطيب.', maintenance: 'سباكة وكهرباء وعزل ومولّدات، صيانة دورية أو طارئة.', fm: 'المساحات المشتركة وتنسيق التنظيف والحراسة، بعقد سنوي.', gardens: 'تصميم حدائق وري وأشجار ومسابح وإنارة خارجية.', solar: 'ألواح وعاكسات وبطاريات بقدرة تناسب المبنى، مع الصيانة.', civil: 'حفريات وطرقات وتصريف مياه وجدران دعم.', materials: 'حديد وإسمنت وبلوك وباطون جاهز، تُسلَّم إلى الموقع.', transport: 'شاحنات ونقل معدات ثقيلة واستئجار آليات.' }
 };
@@ -806,7 +806,7 @@ function renderJob() {
   }
   const st = Math.max(0, HERO.stage);
   job.className = HERO.done ? 'job is-done' : 'job';
-  job.innerHTML = `<div class="jtop"><span>${esc(u.ex)}</span><span class="lv"><i aria-hidden="true"></i>${esc(HERO.done ? u.closed : u.live)}</span></div><ol class="jst" style="--f:${st / 2}">${u.steps.map((t, i) => `<li class="${i < st || (HERO.done && i === st) ? 'dn' : i === st ? 'on' : ''}"${i === st ? ' aria-current="step"' : ''}><span class="nd" aria-hidden="true">${i < st || (HERO.done && i === st) ? '&#10003;' : i + 1}</span>${esc(t)}</li>`).join('')}</ol><div class="jbd"><b>${esc(u.story[st][0])}</b><small>${esc(u.story[st][1])}</small></div>` +
+  job.innerHTML = `<div class="jtop"><span class="lv"><i aria-hidden="true"></i>${esc(HERO.done ? u.closed : u.live)}</span></div><ol class="jst" style="--f:${st / 2}">${u.steps.map((t, i) => `<li class="${i < st || (HERO.done && i === st) ? 'dn' : i === st ? 'on' : ''}"${i === st ? ' aria-current="step"' : ''}><span class="nd" aria-hidden="true">${i < st || (HERO.done && i === st) ? '&#10003;' : i + 1}</span>${esc(t)}</li>`).join('')}</ol><div class="jbd"><b>${esc(u.story[st][0])}</b><small>${esc(u.story[st][1])}</small></div>` +
     (HERO.done ? `<div class="jac"><span class="jh">${esc(fineP ? u.hintF : u.hint)}</span><button type="button" class="jx" data-act="replay">${esc(u.replay)}</button></div>` : '');
 }
 function placePins(a) {
