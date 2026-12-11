@@ -10,7 +10,8 @@
     raf = 0;
     const y = scrollY, hh = top.offsetHeight;
     top.classList.toggle('scrolled', y > 24);
-    top.classList.toggle('on-dk', !!dark && dark.getBoundingClientRect().bottom > hh * .6);
+    // a hero marked "shrink" pulls away from the edges as soon as you scroll, so the header turns light with it
+    top.classList.toggle('on-dk', !!dark && dark.getBoundingClientRect().bottom > hh * .6 && (dark.dataset.dkHero !== 'shrink' || y < 8 || H.classList.contains('mopen')));
     H.style.setProperty('--hh', hh + 'px');
   };
   addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(paint); }, { passive: true });
