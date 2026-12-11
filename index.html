@@ -54,6 +54,17 @@ a{color:inherit}
 .wrap{max-width:1240px;margin-inline:auto}
 .band{padding-block:clamp(56px,8vw,112px);padding-inline:max(5vw,16px)}
 .mist{background:var(--mist)}
+/* the ribbon: a glass tube (WebGL, assets/scene.js createRibbon) that flows from the hero down the page behind the content,
+   growing as you scroll and swelling and narrowing over time; four stops along it tell a job's story */
+main{position:relative}
+.rib{position:fixed;inset:0;z-index:1;pointer-events:none}
+.rib canvas{display:block;width:100%;height:100%}
+main>section:not(.hero) .wrap{position:relative;z-index:2}
+.rbl{position:absolute;z-index:1;pointer-events:none;font:500 12px/1.2 var(--fm);letter-spacing:.04em;color:var(--steel);white-space:nowrap;opacity:0;transform:translateY(6px);transition:opacity .5s cubic-bezier(.2,.7,.2,1),transform .5s cubic-bezier(.2,.7,.2,1)}
+.rbl b{display:block;font:600 15px/1.3 var(--ff);letter-spacing:0;color:var(--navy)}
+.rbl.on{opacity:1;transform:none}
+html[lang=ar] .rbl{font-family:'IBM Plex Sans Arabic',sans-serif;letter-spacing:0}
+main>section:not(.hero) .wrap{position:relative;z-index:2}
 .band.who-b{padding-bottom:0}
 .dk{background:var(--navy);color:#fff}
 .dk h1,.dk h2,.dk h3{color:#fff}
@@ -154,7 +165,8 @@ html[dir=rtl] .ctb .wrap{position:relative}
 html[lang=ar] body{line-height:1.75}
 html[lang=ar] h1,html[lang=ar] h2,html[lang=ar] h3{letter-spacing:0;line-height:1.35}
 /* @shared:end */
-.hero{position:relative;padding-top:clamp(40px,5vw,72px);padding-inline:max(5vw,16px)}
+.hero{position:relative;padding-block:clamp(40px,5vw,72px);padding-inline:max(5vw,16px);min-height:calc(100svh - 76px);display:flex;flex-direction:column;justify-content:center}
+.hero>.wrap{width:100%}
 .hero{background:transparent;isolation:isolate;--hp:0;--hi:clamp(10px,1.8vw,24px);--hr:clamp(18px,2.2vw,32px)}
 /* the navy panel only: as you scroll it pulls in from the edges and its corners round off; the content keeps its size */
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,var(--navy) 35%,#0b1d3a 100%);clip-path:inset(calc(var(--hp) * var(--hi)) round calc(var(--hp) * var(--hr)));will-change:clip-path}
@@ -330,7 +342,7 @@ html[lang=ar] .lead,html[lang=ar] .onet>p,html[lang=ar] .head p,html[lang=ar] .s
 .anim #hm,.anim .hl,.anim .hero .r,.anim .pst,.anim .gl{visibility:hidden}
 @media (max-width:900px){.how2 .one{display:flex;flex-direction:column;align-items:stretch;gap:0}.how2 .onet{display:contents}.how2 .eyb,.how2 h2,.how2 .onet>p{order:0}.how2 .phone{order:1;margin:32px auto 4px}.how2 .sts{order:2}.pt3,.who,.svhd,.one,.areas,.areas.has-map,.ct,.head{grid-template-columns:minmax(0,1fr)}.ptl{position:static}.map{aspect-ratio:1/1;max-width:520px;margin-inline:auto}}
 @media (max-width:640px){.sgrid{grid-template-columns:minmax(0,1fr);gap:10px}.sc{display:grid;grid-template-columns:96px minmax(0,1fr);grid-template-rows:auto auto 1fr;gap:0 14px;padding:12px 14px 12px 0}html[dir=rtl] .sc{padding:12px 0 12px 14px}.sci{grid-row:1/4;margin:0;border:0;background:none;align-self:center}.sc h3,.sc p,.sc .hit,.sc .more{padding-inline:0}.sc h3{font-size:17px;margin:2px 0 4px}.sc p{font-size:14px;margin-bottom:8px}.sc .hit{margin:0 0 8px}.sc .more{font-size:14px}}
-@media (max-width:900px){.hero{padding-top:20px;padding-bottom:36px}.hgrid{display:flex;flex-direction:column;align-items:stretch;gap:0}.htext{display:contents}.hmk{order:0;width:32px;margin-bottom:12px}.hl{order:1;margin-bottom:14px}.scene{order:2;max-width:none;aspect-ratio:auto;display:flex;flex-direction:column;gap:8px;margin-bottom:16px}.stage{position:relative;inset:auto;aspect-ratio:3/2}.lead{order:3;margin-bottom:18px}.acts{order:4}#tag{order:5;margin-top:22px}}
+@media (max-width:900px){.hero{padding-top:20px;padding-bottom:36px;min-height:calc(100svh - 64px)}.hgrid{display:flex;flex-direction:column;align-items:stretch;gap:0}.htext{display:contents}.hmk{order:0;width:32px;margin-bottom:12px}.hl{order:1;margin-bottom:14px}.scene{order:2;max-width:none;aspect-ratio:auto;display:flex;flex-direction:column;gap:8px;margin-bottom:16px}.stage{position:relative;inset:auto;aspect-ratio:3/2}.lead{order:3;margin-bottom:18px}.acts{order:4}#tag{order:5;margin-top:22px}}
 @media (max-width:640px){.who .c3>div{padding:20px 0}.who .c3>div:first-child{padding-top:0}.who .c3>div+div::before{inset-inline:0;top:0;bottom:auto;width:auto;height:1px}.who .c3>div+div::after{top:-3px;inset-inline-start:0}.c3{gap:0}.c3,.r2,.pg{grid-template-columns:minmax(0,1fr)}.c3>div{display:grid;grid-template-columns:104px minmax(0,1fr);gap:0 16px;align-items:start}.wim{grid-row:1/3;margin:4px 0 0}.c3 h3{margin-bottom:4px}}
 html.still .hero::before{display:none}html.still,html.still body,html.still .hero{background:transparent!important}html.still .top,html.still .htext,html.still .pst,html.still main>section:not(.hero),html.still footer{visibility:hidden}html.still .stage{position:fixed;left:0;top:0;width:680px;height:510px;aspect-ratio:auto}html.still-m .stage{width:360px;height:240px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
@@ -359,6 +371,7 @@ html.still .hero::before{display:none}html.still,html.still body,html.still .her
 </header>
 
 <main>
+<div class="rib" id="rib" aria-hidden="true"></div>
 <section class="hero dk" id="top" aria-labelledby="hero-h" data-dk-hero="shrink">
 <div class="wrap hgrid">
 <div class="htext">
@@ -664,7 +677,7 @@ function renderLists() {
 function setLang(l) {
   lang = l;
   const D = l === 'ar' ? AR : EN, u = UI[l];
-  H.lang = l; H.dir = l === 'ar' ? 'rtl' : 'ltr';
+  H.lang = l; H.dir = l === 'ar' ? 'rtl' : 'ltr'; if (window.__pfTrail) window.__pfTrail();
   $$('[data-t]').forEach(el => { const v = D[el.dataset.t]; if (v != null) el.innerHTML = v; });
   $$('[data-ta]').forEach(el => { const [a, k] = el.dataset.ta.split('|'); if (D[k] != null) el.setAttribute(a, D[k]); });
   langBtn.textContent = u.toggle; langBtn.lang = u.toggleLang;
@@ -865,6 +878,82 @@ if (STILL) {
   H.classList.remove('anim');
   sceneP.then(m => { try { mount3d(m); } catch (e) {} }, () => {});
 }
+// ---- the ribbon: a glass tube that flows from the hero down to the footer behind the content (WebGL, in scene.js).
+// It is drawn as far as you have scrolled, easing after you; four stops along it light up and tell a job's story.
+(() => {
+  const host = $('#rib'), main = $('main'), hero = $('.hero');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const STOPS = {
+    en: [['01', 'Reported'], ['02', 'Booked'], ['03', 'On site'], ['04', 'Signed off']],
+    ar: [['01', 'البلاغ'], ['02', 'التكليف'], ['03', 'في الموقع'], ['04', 'التسليم']]
+  };
+  let rb = null, total = 0, top = 0, m = 0, goal = 0, loop = 0, labs = [], stopS = [];
+  const path = () => {
+    const W = main.clientWidth, Hm = main.scrollHeight, rtl = H.dir === 'rtl', X = v => (rtl ? 1 - v : v) * W, wide = innerWidth > 900;
+    top = hero.offsetTop + hero.offsetHeight;
+    const y0 = top + 8, end = Hm - 30;
+    const step = Math.max(600, Math.min(980, innerHeight)), xs = wide ? [.8, .9, .12, .86, .16, .9, .1] : [.9, .92, .08, .92, .08, .92, .08];
+    const tmp = document.createElementNS('http://www.w3.org/2000/svg', 'path'), f = n => n.toFixed(1);
+    let d = `M${f(X(xs[0]))} ${f(y0)}`, y = y0, i = 0;
+    while (y < end) {
+      const ny = Math.min(end, y + step), a = xs[i % xs.length], b = xs[(i + 1) % xs.length], o = (b - a) * .28;
+      d += ` C${f(X(a - o))} ${f(y + step * .55)} ${f(X(b + o))} ${f(ny - step * .62)} ${f(X(b))} ${f(ny)}`;
+      y = ny; i++;
+    }
+    tmp.setAttribute('d', d);
+    total = tmp.getTotalLength();
+    const pts = [];
+    for (let s = 0; s <= total; s += 40) { const q = tmp.getPointAtLength(s); pts.push([q.x, q.y]); }
+    const q = tmp.getPointAtLength(total); pts.push([q.x, q.y]);
+    // stops: the hero's foot, Services, Work with us, Where we work
+    const ar = $('#areas'), ys = [top + 70, $('#services').offsetTop + 40, $('#partners').offsetTop + 40, ar.offsetTop + ar.offsetHeight - 160];
+    stopS = ys.map(yy => { let lo = 0, hi = total; for (let k = 0; k < 24; k++) { const mid = (lo + hi) / 2; if (tmp.getPointAtLength(mid).y < yy) lo = mid; else hi = mid; } return lo; });
+    const L = STOPS[H.lang === 'ar' ? 'ar' : 'en'];
+    labs.forEach(l => l.remove());
+    labs = stopS.map((s, j) => {
+      const p = tmp.getPointAtLength(s), el = document.createElement('p'), left = p.x > W / 2;
+      el.className = 'rbl'; el.innerHTML = `${L[j][0]}<b>${L[j][1]}</b>`;
+      el.style.top = (p.y - 20) + 'px';
+      if (left) { el.style.right = (W - p.x + 56) + 'px'; el.style.textAlign = 'end'; } else el.style.left = (p.x + 56) + 'px';
+      main.appendChild(el); return el;
+    });
+    return { pts, wide };
+  };
+  const target = () => calm ? total : total * Math.min(1, Math.max(0, (scrollY + innerHeight * .75 - top) / Math.max(1, main.scrollHeight - top - innerHeight * .25)));
+  const build = () => {
+    if (!rb) return;
+    const { pts, wide } = path();
+    rb.setScale(wide ? 1 : .6);
+    rb.setDark([...main.querySelectorAll(':scope > section.dk:not(.hero)')].map(el => [el.offsetTop, el.offsetTop + el.offsetHeight]));
+    rb.setPath(pts, stopS);
+    goal = target(); if (calm || !m) m = goal;
+    rb.frame();
+  };
+  const tick = () => {
+    loop = 0; goal = target();
+    const dv = goal - m; m = Math.abs(dv) < .5 ? goal : m + dv * .08;
+    if (rb) rb.frame();
+    if (m !== goal) loop = requestAnimationFrame(tick);
+  };
+  addEventListener('scroll', () => { if (!loop) loop = requestAnimationFrame(tick); if (rb) rb.frame(); }, { passive: true });
+  let bt = 0; const rebuild = () => { cancelAnimationFrame(bt); bt = requestAnimationFrame(build); };
+  window.__pfTrail = rebuild;
+  // needs the 3D module; without it (no WebGL, Data Saver) there is simply no ribbon
+  sceneP.then(mod => {
+    if (!mod.createRibbon) return;
+    try {
+      rb = mod.createRibbon(host, {
+        still: calm,
+        reveal: () => m,
+        viewTop: () => scrollY - main.offsetTop,
+        onStop: (i, on) => labs[i] && labs[i].classList.toggle('on', on)
+      });
+    } catch (e) { rb = null; return; }
+    new ResizeObserver(rebuild).observe(main);
+    if (document.fonts) document.fonts.ready.then(rebuild);
+    rebuild();
+  }, () => {});
+})();
 }
 </script>
 </body>
