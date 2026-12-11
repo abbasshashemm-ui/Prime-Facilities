@@ -296,7 +296,7 @@ html[lang=ar] .msgs li{line-height:1.6}
 .map.is3d>.gl{opacity:1}
 .map.is3d{aspect-ratio:4/5;max-width:480px}
 .map.is3d .flat{display:none}
-.mlabs{position:absolute;inset:0;pointer-events:none;overflow:hidden;opacity:0;transition:opacity .4s}
+.mlabs{position:absolute;inset:0;pointer-events:none;overflow:visible;opacity:0;transition:opacity .4s}
 .map.is3d .mlabs{opacity:1}
 .ml{position:absolute;left:0;top:0;padding:3px 8px;border-radius:4px;background:#fff;color:var(--navy);font:500 13px/1.3 var(--ff);white-space:nowrap;border:1px solid var(--line);transition:background-color .2s,color .2s,border-color .2s}
 .ml.w{transform:translate(calc(-100% - 10px),-50%)}
@@ -757,7 +757,9 @@ if (want3d) {
             $$('#mlabs .ml').forEach(el => {
               const p = an[el.dataset.area]; if (!p) return;
               const w = el.offsetWidth + 12, pref = AREA_LL[el.dataset.area][2];
-              const side = pref === 'e' ? (p.x + w > W ? 'w' : 'e') : (p.x - w < 0 ? 'e' : 'w');
+              // labels may run past the map frame into the section's margin; flip only if they would leave the page
+              const mr = mapEl.getBoundingClientRect(), room = pref === 'e' ? innerWidth - (mr.left + p.x) : mr.left + p.x;
+              const side = room > w + 8 ? pref : (pref === 'e' ? 'w' : 'e');
               el.classList.toggle('e', side === 'e'); el.classList.toggle('w', side === 'w');
               el.style.left = p.x + 'px'; el.style.top = p.y + 'px';
             });
@@ -765,6 +767,8 @@ if (want3d) {
           onLost: () => mapEl.classList.remove('is3d')
         });
         requestAnimationFrame(() => mapEl.classList.add('is3d'));
+        // draw again whenever the map comes into view (the first frame can be missed if it mounted off screen)
+        new IntersectionObserver(es => { if (es[0].isIntersecting && window.__pfMap) window.__pfMap.invalidate(); }).observe(mapEl);
       } catch (e) { mapEl.classList.remove('is3d'); }
     }, () => {});
   }, { rootMargin: '400px 0px' });
