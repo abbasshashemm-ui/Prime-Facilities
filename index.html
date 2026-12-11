@@ -156,7 +156,7 @@ html[lang=ar] body{line-height:1.75}
 html[lang=ar] h1,html[lang=ar] h2,html[lang=ar] h3{letter-spacing:0;line-height:1.35}
 /* @shared:end */
 .hero{position:relative;padding-top:clamp(40px,5vw,72px);padding-inline:max(5vw,16px)}
-.hero{isolation:isolate;--hp:0;--hi:clamp(10px,1.8vw,24px);--hr:clamp(18px,2.2vw,32px)}
+.hero{background:transparent;isolation:isolate;--hp:0;--hi:clamp(10px,1.8vw,24px);--hr:clamp(18px,2.2vw,32px)}
 /* the navy panel only: as you scroll it pulls in from the edges and its corners round off; the content keeps its size */
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,var(--navy) 35%,#0b1d3a 100%);clip-path:inset(calc(var(--hp) * var(--hi)) round calc(var(--hp) * var(--hr)));will-change:clip-path}
 .hgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:var(--g);align-items:end}
