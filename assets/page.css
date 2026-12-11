@@ -16,24 +16,16 @@ a{color:inherit}
 .wrap{max-width:1240px;margin-inline:auto}
 .band{padding-block:clamp(56px,8vw,112px);padding-inline:max(5vw,16px)}
 .mist{background:var(--mist)}
-/* the trail: a job's road. Ahead of you it is only a dashed plan; as you scroll, the road is paved up to a marker,
-   swelling where it is being laid and settling behind, past four stops that tell the job's story */
+/* the ribbon: a glass tube (WebGL, assets/scene.js createRibbon) that flows from the hero down the page behind the content,
+   growing as you scroll and swelling and narrowing over time; four stops along it tell a job's story */
 main{position:relative}
-.trail{position:absolute;left:0;top:0;width:100%;pointer-events:none;z-index:1;overflow:visible}
-.trail path{fill:none;stroke-linecap:round;stroke-linejoin:round}
-.trail .pl{stroke:#7F9CC6;stroke-opacity:.5;stroke-width:1.5;stroke-dasharray:2 8}
-.trail .rd{fill:#D3DEEE;fill-opacity:.75;stroke:#9DB3D3;stroke-opacity:.6;stroke-width:1}
-.trail .ln{stroke:#6F8CB8;stroke-opacity:.7;stroke-width:2;stroke-dasharray:12 14;stroke-linecap:butt}
-.trail .tk circle:first-child{fill:#fff;stroke:#6F8CB8;stroke-width:1.5}
-.trail .tk circle:last-child{fill:var(--cu)}
-.trail .tk{opacity:0;transition:opacity .35s cubic-bezier(.2,.7,.2,1)}
-.trail .tk.on{opacity:1}
-.trail .st circle{fill:#fff;stroke:#9DB3D3;stroke-width:1.5;transition:fill .35s,stroke .35s}
-.trail .st text{font:500 12px var(--fm);fill:var(--steel);opacity:0;transition:opacity .5s cubic-bezier(.2,.7,.2,1),transform .5s cubic-bezier(.2,.7,.2,1);transform:translateY(6px);transform-box:fill-box}
-.trail .st text.tt{font:600 15px var(--ff);fill:var(--navy)}
-.trail .st.on circle{fill:var(--navy);stroke:var(--navy)}
-.trail .st.on text{opacity:1;transform:none}
-html[lang=ar] .trail .st text{font-family:'IBM Plex Sans Arabic',sans-serif}
+.rib{position:fixed;inset:0;z-index:1;pointer-events:none}
+.rib canvas{display:block;width:100%;height:100%}
+main>section:not(.hero) .wrap{position:relative;z-index:2}
+.rbl{position:absolute;z-index:1;pointer-events:none;font:500 12px/1.2 var(--fm);letter-spacing:.04em;color:var(--steel);white-space:nowrap;opacity:0;transform:translateY(6px);transition:opacity .5s cubic-bezier(.2,.7,.2,1),transform .5s cubic-bezier(.2,.7,.2,1)}
+.rbl b{display:block;font:600 15px/1.3 var(--ff);letter-spacing:0;color:var(--navy)}
+.rbl.on{opacity:1;transform:none}
+html[lang=ar] .rbl{font-family:'IBM Plex Sans Arabic',sans-serif;letter-spacing:0}
 main>section:not(.hero) .wrap{position:relative;z-index:2}
 .band.who-b{padding-bottom:0}
 .dk{background:var(--navy);color:#fff}

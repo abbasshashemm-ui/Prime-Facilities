@@ -10,6 +10,7 @@ import {
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { mergeVertices } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import LEBANON from './lebanon.json';
+export { createRibbon } from './ribbon.js';
 
 const C = {
   // architect's presentation model: white and warm-grey card, glass, one navy base, copper only on the team's van
