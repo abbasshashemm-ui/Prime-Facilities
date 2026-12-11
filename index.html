@@ -36,7 +36,8 @@
    COLOUR white and Mist carry the page, Deep Navy carries the weight, Copper only for the point and the WhatsApp action
    TYPE Outfit 600 display + Outfit 400 text, IBM Plex Sans Arabic for Arabic (the brand's own pairing)
    LAYOUT laptop: navy hero, headline at the reading start, mark opposite; phone: small mark, headline, actions; RTL mirrors all but the mark */
-:root{color-scheme:light;--navy:#10264A;--steel:#2C4670;--cu:#D9772F;--mist:#F3F5F8;--ink:#1D2430;--mut:#555E6E;--line:#C9D1DD;--rule:#E3E8EF;--soft:#D6DDE8;--g:clamp(20px,3vw,40px);--ff:Outfit,'IBM Plex Sans Arabic',system-ui,sans-serif}
+/* @shared:start (copied into assets/page.css by tools/pages/build.mjs) */
+:root{color-scheme:light;--bp:#BCD3F0;--navy:#10264A;--steel:#2C4670;--cu:#D9772F;--mist:#F3F5F8;--ink:#1D2430;--mut:#555E6E;--line:#C9D1DD;--rule:#E3E8EF;--soft:#D6DDE8;--g:clamp(20px,3vw,40px);--ff:Outfit,'IBM Plex Sans Arabic',system-ui,sans-serif}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
@@ -48,6 +49,7 @@ p{margin:0}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--navy);outline-offset:3px;border-radius:4px}
 .dk :focus-visible{outline-color:#fff}
+.dk form :focus-visible{outline-color:var(--navy)}
 .wrap{max-width:1240px;margin-inline:auto}
 .band{padding-block:clamp(56px,8vw,112px);padding-inline:max(5vw,16px)}
 .mist{background:var(--mist)}
@@ -65,22 +67,98 @@ a{color:inherit}
 .btn.ln:hover{background:var(--mist)}
 .btn.sm{min-height:44px;padding:0 18px;font-size:15px}
 .pt{flex:none;display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--cu)}
-.top{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--rule);padding-inline:max(5vw,16px)}
-.top{transition:background-color .5s ease,border-color .5s ease}.top>*{transition:opacity .45s ease .15s}
-.intro .top{background:var(--navy);border-bottom-color:var(--navy)}.intro .top>*{opacity:0;visibility:hidden}
-.bar{display:flex;align-items:center;gap:24px;min-height:72px}
-.logo{display:flex;align-items:center;gap:10px;margin-inline-end:auto;text-decoration:none;color:var(--navy);font-size:20px;font-weight:300;white-space:nowrap}
+.top{position:sticky;top:0;z-index:30;padding-inline:max(5vw,16px);background:rgba(255,255,255,.9);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);box-shadow:0 1px 0 var(--rule);transition:background-color .45s ease,box-shadow .45s ease}
+.top.scrolled{box-shadow:0 1px 0 var(--rule),0 10px 30px -18px rgba(16,38,74,.35)}
+.top.on-dk{background:var(--navy);box-shadow:0 1px 0 rgba(188,211,240,.12)}
+.top>*{transition:opacity .45s ease .15s}
+.intro .top{background:var(--navy);box-shadow:none}.intro .top>*{opacity:0;visibility:hidden}
+.bar{display:flex;align-items:center;gap:clamp(16px,2.4vw,36px);min-height:76px;transition:min-height .45s cubic-bezier(.2,.7,.2,1)}
+.top.scrolled .bar{min-height:62px}
+.logo{display:flex;align-items:center;gap:11px;margin-inline-end:auto;text-decoration:none;color:var(--navy);font-size:20px;font-weight:300;white-space:nowrap;transition:color .45s ease}
 .logo b{font-weight:700}
-.logo svg{width:36px;height:36px}
-#nav{display:flex;align-items:center;gap:28px}
-#nav a:not(.btn){text-decoration:none;font-weight:500;color:var(--navy);padding-block:10px}
-#nav a:not(.btn):hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
-.tools{display:flex;gap:8px}
-.pill{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1.5px solid var(--line);border-radius:999px;background:#fff;color:var(--navy);font:500 15px var(--ff);cursor:pointer;transition:border-color .2s,background-color .2s}
+.logo svg{width:36px;height:36px;transition:width .45s cubic-bezier(.2,.7,.2,1),height .45s cubic-bezier(.2,.7,.2,1)}
+.top.scrolled .logo svg{width:32px;height:32px}
+#nav{position:relative;display:flex;align-items:center;gap:clamp(18px,2.2vw,32px)}
+#nav .nl{position:relative;text-decoration:none;font-weight:500;font-size:15.5px;color:var(--navy);padding-block:12px;opacity:.78;transition:opacity .25s ease,color .45s ease}
+#nav .nl:hover,#nav .nl.cur{opacity:1}
+#nav .nl::after{content:"";position:absolute;inset-inline:0;bottom:4px;height:1.5px;background:currentColor;transform:scaleX(0);transform-origin:var(--o,left);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+html[dir=rtl] #nav .nl::after{--o:right}
+#nav .nl:hover::after{transform:scaleX(1)}
+#nav .ind{position:absolute;left:0;bottom:-1px;height:2px;width:var(--w,0);border-radius:2px;background:var(--cu);transform:translateX(var(--x,0));opacity:0;transition:transform .5s cubic-bezier(.2,.7,.2,1),width .5s cubic-bezier(.2,.7,.2,1),opacity .3s ease;pointer-events:none}
+#nav .ind.on{opacity:1}
+#nav .nreq{margin-inline-start:4px}
+.top.on-dk .logo,.top.on-dk #nav .nl{color:#fff}
+.top.on-dk .btn.nv{background:#fff;color:var(--navy)}
+.top.on-dk .btn.nv:hover{background:var(--soft)}
+.tools{display:flex;align-items:center;gap:8px}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:0 16px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--navy);font:500 15px var(--ff);cursor:pointer;transition:border-color .25s,background-color .25s,color .45s}
 .pill:hover{border-color:var(--navy);background:var(--mist)}
+.top.on-dk .pill{border-color:rgba(255,255,255,.32);color:#fff}
+.top.on-dk .pill:hover{border-color:#fff;background:rgba(255,255,255,.08)}
 .menu{display:none}
+.hb{position:relative;width:18px;height:12px}
+.hb i{position:absolute;left:0;width:18px;height:2px;border-radius:2px;background:currentColor;transition:transform .35s cubic-bezier(.2,.7,.2,1),top .35s cubic-bezier(.2,.7,.2,1)}
+.hb i:first-child{top:1px}.hb i:last-child{top:9px}
+.menu[aria-expanded=true] .hb i:first-child{top:5px;transform:rotate(45deg)}
+.menu[aria-expanded=true] .hb i:last-child{top:5px;transform:rotate(-45deg)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.nx{display:none}
+@media (max-width:900px){
+.top{-webkit-backdrop-filter:none;backdrop-filter:none;background:#fff}
+.menu{display:inline-flex;padding:0 14px}
+.bar{min-height:64px}.top.scrolled .bar{min-height:58px}
+#nav{position:fixed;inset:var(--hh,64px) 0 0;z-index:-1;flex-direction:column;align-items:stretch;gap:0;padding:12px max(5vw,16px) calc(24px + env(safe-area-inset-bottom));background:var(--navy);overflow-y:auto;visibility:hidden;opacity:0;transform:translateY(-8px);transition:opacity .35s ease,transform .45s cubic-bezier(.2,.7,.2,1),visibility 0s .45s}
+#nav.open{visibility:visible;opacity:1;transform:none;transition:opacity .35s ease,transform .45s cubic-bezier(.2,.7,.2,1),visibility 0s}
+#nav .nl{color:#fff;opacity:1;font-size:26px;font-weight:500;padding-block:16px;border-bottom:1px solid rgba(188,211,240,.16);transform:translateY(10px);opacity:0;transition:transform .5s cubic-bezier(.2,.7,.2,1) calc(var(--i,0) * 50ms + 80ms),opacity .4s ease calc(var(--i,0) * 50ms + 80ms)}
+#nav.open .nl{transform:none;opacity:1}
+#nav .nl::after,#nav .ind{display:none}
+#nav .nreq{margin:28px 0 0;min-height:54px;font-size:17px;background:var(--cu);color:var(--navy)}
+#nav .nreq:hover{background:#E58A45}
+.nx{display:block;margin-top:18px;color:var(--soft);font-size:15px}
+.nx a{color:#fff;text-decoration:none;font-weight:600}
+html.mopen{overflow:hidden}
+html.mopen .top{background:var(--navy);box-shadow:none}
+html.mopen .top .logo,html.mopen .top .pill{color:#fff;border-color:rgba(255,255,255,.32)}
+html.mopen .top .pill:hover{background:rgba(255,255,255,.08)}
+}
+@media (max-width:640px){.logo{font-size:18px}.logo svg{width:32px;height:32px}.pill{min-height:40px;padding:0 13px}}
+.ftr{background:#0b1d3a;color:#fff;padding:clamp(32px,4vw,48px) max(5vw,16px) 20px;border-top:1px solid rgba(188,211,240,.1)}
+.ft{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px 48px}
+.fl{display:flex;align-items:center;gap:16px;text-decoration:none;color:#fff}
+.fl svg{flex:none;width:72px;height:72px;color:#fff}
+.fl .fnm{display:flex;flex-direction:column;gap:2px}
+.fl .n{font-size:24px;font-weight:300;line-height:1.15}
+.fl .n b{font-weight:700}
+.fl .fa{font-family:'IBM Plex Sans Arabic',sans-serif;font-size:16px;font-weight:500;color:var(--soft);line-height:1.4}
+html[dir=rtl] .fl .fnm{align-items:flex-start}
+.fnav{display:flex;flex-wrap:wrap;gap:4px 26px}
+.fnav a{padding-block:8px;color:var(--soft);text-decoration:none;font-size:15px;transition:color .2s}
+.fnav a:hover{color:#fff;text-decoration:underline;text-underline-offset:5px}
+.fb{margin-top:clamp(24px,3vw,36px);padding-top:16px;border-top:1px solid rgba(188,211,240,.12);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;font-size:13px;color:rgba(214,221,232,.7)}
+.fb a{color:inherit}
+@media (max-width:640px){.fl svg{width:60px;height:60px}.fl .n{font-size:21px}.fnav{gap:0 20px}}
+html[dir=rtl] .fl-rtl{transform:scaleX(-1)}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.eyb{font-size:15px;font-weight:600;color:var(--steel);margin-bottom:10px;display:flex;align-items:center;gap:10px}
+.eyb::before{content:"";width:22px;height:1.5px;background:currentColor}
+.dk .eyb{color:var(--bp)}
+.ctb{position:relative;overflow:hidden;background:radial-gradient(ellipse 60% 80% at 0% 0%,rgba(44,70,112,.7),transparent 70%),var(--navy)}
+.ctb::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 47px,rgba(188,211,240,.05) 47px 48px),repeating-linear-gradient(90deg,transparent 0 47px,rgba(188,211,240,.05) 47px 48px);-webkit-mask-image:linear-gradient(100deg,#000,transparent 60%);mask-image:linear-gradient(100deg,#000,transparent 60%);pointer-events:none}
+html[dir=rtl] .ctb::before{-webkit-mask-image:linear-gradient(260deg,#000,transparent 60%);mask-image:linear-gradient(260deg,#000,transparent 60%)}
+.ctb .wrap{position:relative}
+.cth{font-size:clamp(40px,5.2vw,76px);line-height:1;letter-spacing:-.03em;margin-bottom:24px}
+.cth .l{display:block}
+.cth .cu-l{color:var(--bp)}
+.btn.lg{min-height:56px;padding:0 26px;font-size:17px}
+.btn.lg [data-phone]{font-size:18px}
+[data-phone]{unicode-bidi:isolate;white-space:nowrap}
+html[lang=ar] body{line-height:1.75}
+html[lang=ar] h1,html[lang=ar] h2,html[lang=ar] h3{letter-spacing:0;line-height:1.35}
+/* @shared:end */
 .hero{position:relative;padding-top:clamp(40px,5vw,72px);padding-inline:max(5vw,16px)}
-.hero{isolation:isolate;background:linear-gradient(180deg,var(--navy) 35%,#0b1d3a 100%)}
+.hero{background:transparent;isolation:isolate;--hp:0;--hi:clamp(10px,1.8vw,24px);--hr:clamp(18px,2.2vw,32px)}
+/* the navy panel only: as you scroll it pulls in from the edges and its corners round off; the content keeps its size */
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,var(--navy) 35%,#0b1d3a 100%);clip-path:inset(calc(var(--hp) * var(--hi)) round calc(var(--hp) * var(--hr)));will-change:clip-path}
 .hgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:var(--g);align-items:end}
 .htext{padding-bottom:clamp(56px,7vw,104px)}
 .hmk{display:block;width:clamp(64px,6vw,84px);height:auto;margin-bottom:28px;overflow:visible}
@@ -104,111 +182,111 @@ a{color:inherit}
 .hp:focus-visible::before{border-color:#fff;outline:3px solid rgba(255,255,255,.45);outline-offset:1px}
 .tip{position:absolute;bottom:calc(100% - 4px);left:50%;transform:translateX(-50%);padding:6px 10px;border-radius:8px;background:#fff;color:var(--navy);font:600 13px/1.2 var(--ff);white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s}
 .hp:hover .tip,.hp.hov .tip,.hp:focus-visible .tip{opacity:1}
-.job{position:relative;z-index:2;display:flex;flex-direction:column;padding:14px 16px;border-radius:14px;background:#fff;color:var(--navy);font-size:14px;line-height:1.4;box-shadow:0 2px 0 rgba(0,0,0,.18)}
-.job b{display:block;font-size:16px;font-weight:600;line-height:1.3}
-.job small{display:block;font-size:14px;color:var(--mut);margin-top:2px}
-.jk{font-size:12px;font-weight:600;letter-spacing:.02em;color:var(--mut);margin-bottom:4px}
-.jst{display:flex;gap:6px;list-style:none;margin:0 0 10px;padding:0;font-size:12px;font-weight:600;color:var(--mut)}
-.jst li{flex:1;padding-top:7px;border-top:3px solid var(--rule);transition:border-color .3s,color .3s}
-.jst li.dn{border-color:var(--navy);color:var(--navy)}
-.jst li.on{border-color:var(--cu);color:var(--navy)}
-.job small{margin-bottom:10px}
-.jac{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 14px;margin-top:auto;padding-top:8px;border-top:1px solid var(--rule)}
-.jl,.jx{display:inline-flex;align-items:center;min-height:32px;padding:0;border:0;background:none;font:600 14px var(--ff);color:var(--navy);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px;cursor:pointer}
-.jl:hover,.jx:hover{text-decoration-thickness:2.5px}
-.jh{font-size:13px;color:var(--mut)}
+.job{position:relative;z-index:2;display:flex;flex-direction:column;padding:18px 20px 16px;border-radius:14px;color:#fff;font-size:14px;line-height:1.4;background:linear-gradient(180deg,rgba(23,52,98,.82),rgba(11,29,58,.82)),repeating-linear-gradient(0deg,transparent 0 23px,rgba(188,211,240,.05) 23px 24px),repeating-linear-gradient(90deg,transparent 0 23px,rgba(188,211,240,.05) 23px 24px);border:1px solid rgba(188,211,240,.3);box-shadow:0 1px 0 rgba(255,255,255,.06) inset,0 24px 48px -24px rgba(0,0,0,.6);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.job::before,.job::after{content:"";position:absolute;width:12px;height:12px;border:1.5px solid var(--bp);pointer-events:none;opacity:.7}
+.job::before{top:-5px;inset-inline-start:-5px;border-width:1.5px 0 0 1.5px}
+.job::after{bottom:-5px;inset-inline-end:-5px;border-width:0 1.5px 1.5px 0}
+html[dir=rtl] .job::before{border-width:1.5px 1.5px 0 0}html[dir=rtl] .job::after{border-width:0 0 1.5px 1.5px}
+.jtop{display:flex;align-items:center;justify-content:flex-end;gap:12px;margin-bottom:14px;font-size:13px;color:var(--bp)}
+.jtop .lv{display:inline-flex;align-items:center;gap:8px;color:#fff;font-weight:500}
+.jtop .lv i{width:8px;height:8px;border-radius:50%;background:var(--cu);box-shadow:0 0 0 0 rgba(217,119,47,.6);animation:lv 2.6s ease-out infinite}
+.is-done .jtop .lv i{background:#7FD1A8;animation:none}
+@keyframes lv{0%{box-shadow:0 0 0 0 rgba(217,119,47,.55)}70%,100%{box-shadow:0 0 0 9px rgba(217,119,47,0)}}
+.jst{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));list-style:none;margin:0 0 16px;padding:0;font-size:13px;font-weight:500;color:rgba(188,211,240,.75)}
+.jst::before{content:"";position:absolute;top:12px;inset-inline:12px calc(33.33% - 12px);height:2px;background:rgba(188,211,240,.22)}
+.jst::after{content:"";position:absolute;top:12px;inset-inline-start:12px;height:2px;width:calc((100% - 33.33% ) * var(--f,0));background:linear-gradient(90deg,var(--bp),var(--cu));transition:width 1.1s cubic-bezier(.4,0,.2,1)}
+html[dir=rtl] .jst::after{background:linear-gradient(270deg,var(--bp),var(--cu))}
+.jst li{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:8px;transition:color .4s}
+.jst li .nd{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;border:1.5px solid rgba(188,211,240,.45);background:#0e2246;color:var(--bp);font-size:12px;font-weight:600;transition:background-color .4s,border-color .4s,color .4s}
+.jst li.dn{color:var(--bp)}
+.jst li.dn .nd{background:var(--bp);border-color:var(--bp);color:var(--navy)}
+.jst li.on{color:#fff}
+.jst li.on .nd{background:var(--cu);border-color:var(--cu);color:var(--navy);box-shadow:0 0 0 5px rgba(217,119,47,.18)}
+.jbd{padding-top:14px;border-top:1px solid rgba(188,211,240,.18)}
+.job b{display:block;font-size:20px;font-weight:600;line-height:1.25;letter-spacing:-.01em}
+.job small{display:block;font-size:14.5px;color:var(--soft);margin-top:4px}
+.jk{font-size:13px;color:var(--bp);margin-bottom:6px}
+.job.is-part .jbd{border-top:0;padding-top:0}
+.jac{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 14px;margin-top:auto;padding-top:12px}
+.jl,.jx{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0;border:0;background:none;font:600 14px var(--ff);color:#fff;text-decoration:underline;text-decoration-color:rgba(255,255,255,.4);text-decoration-thickness:1.5px;text-underline-offset:5px;cursor:pointer;transition:text-decoration-color .2s}
+.jl:hover,.jx:hover{text-decoration-color:#fff}
+.jh{font-size:13px;color:var(--bp)}
 html[lang=ar] .job{line-height:1.6}
-html[lang=ar] .jst{font-size:13px}
+html[lang=ar] .jst{font-size:13.5px}
 .fly{position:absolute;left:0;top:0;z-index:3;border-radius:50%;background:var(--cu);pointer-events:none;visibility:hidden}
 .hl{font-size:clamp(36px,5vw,68px);line-height:1.02;letter-spacing:-.025em;margin-bottom:28px}
 .hl .l{display:block;overflow:hidden;padding-bottom:.06em}
 .hl .l>span{display:inline-block}
 .lead{font-size:clamp(17px,1.4vw,19px);color:var(--soft);max-width:34em;margin-bottom:32px}
-.acts{display:flex;flex-wrap:wrap;gap:12px}
 .ar{font-family:'IBM Plex Sans Arabic',sans-serif;font-weight:600;font-size:21px;color:var(--soft);margin-top:28px}
 .ar.lat{font-family:var(--ff);font-weight:500;font-size:19px}
 html[dir=ltr] .ar{text-align:left}
 html[dir=rtl] .ar{text-align:right}
 .who{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:var(--g)}
-.c3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--g)}
+.c3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+.who .c3>div{position:relative;padding-inline:clamp(18px,2.2vw,32px)}
+.who .c3>div:first-child{padding-inline-start:0}.who .c3>div:last-child{padding-inline-end:0}
+.who .c3>div+div::before{content:"";position:absolute;inset-inline-start:0;top:6%;bottom:0;width:1px;background:linear-gradient(var(--line),var(--line) 70%,transparent)}
+.who .c3>div+div::after{content:"";position:absolute;inset-inline-start:-3px;top:calc(6% - 3px);width:7px;height:7px;border-radius:50%;background:#fff;border:1.5px solid var(--navy)}
 .wim{display:block;width:100%;height:auto;aspect-ratio:4/3;margin-bottom:12px}
 .c3 p,.head p,.st p{color:var(--mut)}
 .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--g);align-items:end;margin-bottom:clamp(40px,5vw,64px)}
 .head h2{margin:0}
 .head p{font-size:18px;max-width:32em}
-.trk{position:relative;--p:1}
-.rail{position:absolute;top:10px;inset-inline-start:11px;width:calc((200% + 2 * var(--g)) / 3);height:2px;background:var(--line)}
-.fill{position:absolute;inset-block:0;inset-inline-start:0;width:calc(var(--p) * 100%);background:var(--navy)}
-.tok{position:absolute;top:50%;inset-inline-start:calc(var(--p) * 100%);width:22px;height:22px;margin-top:-11px;margin-inline-start:-11px;border-radius:50%;background:var(--cu);box-shadow:0 0 0 6px var(--mist)}
-.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--g);position:relative}
-.st{position:relative}
-.dot{display:block;position:relative;z-index:2;width:22px;height:22px;border-radius:50%}
-.s1 .dot{background:var(--mist);border:3px solid var(--navy)}
-.s2 .dot{background:var(--cu)}
-.s3 .dot{background:var(--navy)}
-.st h3{margin-top:22px}
 .svhd{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--g);align-items:end;margin-bottom:clamp(28px,4vw,44px)}
 .svhd p{color:var(--mut);font-size:18px;max-width:34em}
 .fi{position:relative}
 .fi svg{position:absolute;inset-inline-start:14px;top:50%;margin-top:-10px;color:var(--mut);pointer-events:none}
 .fi input{padding-inline-start:44px}
-.fbar{display:flex;align-items:center;gap:12px;min-height:44px;font-size:14px;color:var(--mut)}
-.tb{margin-inline-start:auto;min-height:44px;padding:0 4px;border:0;background:none;color:var(--navy);font:500 15px var(--ff);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
-.tb:hover{text-decoration-thickness:2px}
-.cat{border-top:2px solid var(--navy)}
-.svc{border-bottom:1px solid var(--rule)}
-.svc>summary{display:grid;grid-template-columns:120px minmax(0,4fr) minmax(0,7fr) 24px;gap:24px;align-items:center;padding:8px 12px;list-style:none;cursor:pointer;transition:background-color .2s}
-.svc>summary::-webkit-details-marker{display:none}
-.svc>summary:hover{background:var(--mist)}
-.svc h3{margin:0;font-size:21px}
-.sth{display:block;width:120px;height:90px}
-.svc .sd{color:var(--mut)}
-.chev{align-self:center;color:var(--navy);transition:transform .2s}
-.svc[open] .chev{transform:rotate(180deg)}
-.pan{display:grid;grid-template-columns:120px minmax(0,4fr) minmax(0,7fr) 24px;gap:24px;padding:2px 12px 36px;animation:pin .35s ease-out}
-.side{grid-row:1;grid-column:1/3;align-self:start;position:sticky;top:96px;display:flex;flex-direction:column;align-items:flex-start;gap:16px}
-.body{grid-column:3/5;grid-row:1}
-.lead2{font-weight:500;color:var(--navy);margin-bottom:6px}
-.its{list-style:none;margin:0;padding:0;columns:2 220px;column-gap:32px}
-.its li{break-inside:avoid;position:relative;padding:7px 0;padding-inline-start:18px;border-bottom:1px solid var(--rule)}
-.its li::before{content:"";position:absolute;inset-inline-start:0;top:16px;width:6px;height:6px;border-radius:50%;background:var(--steel)}
-html[lang=ar] .its li::before{top:18px}
-.its li.hit{color:var(--navy);font-weight:600}
-.its li.hit::before{background:var(--cu)}
-.gps{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:28px 32px}
-.gps .its{columns:auto}
-.gp h4{margin:0 0 4px;font-size:16px;font-weight:600;color:var(--navy)}
-.snote{font-size:14px;line-height:1.5;color:var(--ink);background:var(--mist);border-radius:10px;padding:12px 14px;max-width:24em}
+.fbar{min-height:28px;margin-top:8px;font-size:14px;color:var(--mut)}
+.sgrid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(216px,1fr));gap:16px}
+.sgrid>li{display:flex}
+.sc{position:relative;display:flex;flex-direction:column;width:100%;padding:0 0 18px;border:1px solid var(--rule);border-radius:16px;background:#fff;text-decoration:none;color:inherit;overflow:hidden;transition:border-color .3s ease,box-shadow .4s ease,transform .4s cubic-bezier(.2,.7,.2,1)}
+.sc:hover{border-color:var(--navy);box-shadow:0 18px 40px -26px rgba(16,38,74,.45);transform:translateY(-3px)}
+.sci{display:block;background:var(--mist);border-bottom:1px solid var(--rule);margin-bottom:16px}
+.sci img{display:block;width:100%;height:auto;aspect-ratio:4/3;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.sc:hover .sci img{transform:translateY(-4px) scale(1.02)}
+.sc h3,.sc p,.sc .hit,.sc .more{padding-inline:18px}
+.sc h3{font-size:18px;margin-bottom:6px}
+.sc p{font-size:14.5px;line-height:1.5;color:var(--mut);margin-bottom:14px}
+.sc .hit{font-size:13.5px;color:var(--navy);margin:-6px 0 12px}
+.sc .hit b{font-weight:600}
+.sc .more{margin-top:auto;display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;color:var(--navy)}
+.sc .more svg{transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.sc:hover .more svg{transform:translateX(4px)}
+html[dir=rtl] .sc .more svg{transform:scaleX(-1)}
+html[dir=rtl] .sc:hover .more svg{transform:scaleX(-1) translateX(4px)}
 .none{padding:28px 12px;color:var(--mut);font-size:17px;border-bottom:1px solid var(--rule)}
 .none a{color:var(--navy);font-weight:500}
 @keyframes pin{from{opacity:0}}
 .one{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,96px);align-items:center}
-.phone{position:relative;justify-self:center;width:min(100%,372px);border:11px solid #1b1f27;border-radius:56px;background:#fff;color:var(--ink);outline:1px solid #3b414c;outline-offset:-1px}
+.phone{position:relative;justify-self:center;display:flex;flex-direction:column;width:clamp(264px,22vw,300px);aspect-ratio:9/19.5;border:9px solid #1b1f27;border-radius:46px;overflow:clip;overflow-clip-margin:16px;background:#fff;color:var(--ink);outline:1px solid #3b414c;outline-offset:-1px}
 .phone::before,.phone::after{content:"";position:absolute;width:3px;border-radius:2px;background:#2a2f39}
-.phone::before{inset-inline-end:-14px;top:150px;height:76px}
-.phone::after{inset-inline-start:-14px;top:120px;height:120px;background:linear-gradient(#2a2f39 0 44px,transparent 44px 56px,#2a2f39 56px)}
-.sb{position:relative;display:flex;align-items:center;justify-content:space-between;height:46px;padding:4px 26px 0;font-size:15px;font-weight:600}
-.sb::after{content:"";position:absolute;top:10px;left:50%;width:96px;height:28px;margin-left:-48px;border-radius:14px;background:#0d0f13}
+.phone::before{inset-inline-end:-12px;top:120px;height:60px}
+.phone::after{inset-inline-start:-12px;top:96px;height:96px;background:linear-gradient(#2a2f39 0 34px,transparent 34px 46px,#2a2f39 46px)}
+.sb{flex:none;position:relative;display:flex;align-items:center;justify-content:space-between;height:40px;padding:3px 22px 0;font-size:13px;font-weight:600}.sb svg{width:58px;height:auto}
+.sb::after{content:"";position:absolute;top:9px;left:50%;width:80px;height:24px;margin-left:-40px;border-radius:12px;background:#0d0f13}
 .sb svg{display:block}
-.thr{margin:0}
-.thd{display:flex;align-items:center;gap:10px;padding:6px 14px 10px;border-bottom:1px solid var(--line)}
+.thr{flex:1;min-height:0;display:flex;flex-direction:column;margin:0}
+.thd{flex:none;display:flex;align-items:center;gap:8px;padding:4px 12px 8px;border-bottom:1px solid var(--line)}
 .thbk{flex:none;width:20px;height:20px;margin-inline-end:-2px;color:var(--navy)}
 html[dir=rtl] .thbk{transform:scaleX(-1)}
-.thr .msgs{background:var(--mist);padding:12px 12px 14px;gap:6px}
-.thr .msgs li{display:flow-root;font-size:14px;line-height:1.4;padding:7px 11px 6px}
-.thr .msgs li.pic{width:64%;padding:4px 11px 6px}
+.thr .msgs{flex:1;min-height:0;overflow:hidden;justify-content:flex-end;background:var(--mist);padding:10px 10px 12px;gap:5px}
+.thr .msgs li{flex:none}
+.thr .msgs li{display:flow-root;font-size:12.5px;line-height:1.38;padding:6px 10px 5px}
+.thr .msgs li.pic{width:60%;padding:4px 10px 5px}
 .thr .msgs li.pic img{width:calc(100% + 14px);margin:0 -7px 6px}
 .thr .msgs li.pic p,.thr .msgs li.pic time{padding-inline:0}
 .thr .msgs p{display:inline;margin:0}
-.thr .msgs time{float:inline-end;margin:5px 0 -3px 10px;margin-inline:10px 0;font-size:11px;line-height:1.2}
-html[lang=ar] .thr .msgs li{line-height:1.6}
-.cmp{position:relative;display:flex;align-items:center;gap:10px;padding:8px 14px 30px;border-top:1px solid var(--line);color:var(--navy)}
-.cmp span{flex:1;height:34px;border:1px solid var(--line);border-radius:17px;background:#fff}
+.thr .msgs time{float:inline-end;margin:4px 0 -3px 8px;margin-inline:8px 0;font-size:10px;line-height:1.2}
+html[lang=ar] .thr .msgs li{line-height:1.55}
+.cmp{flex:none;position:relative;display:flex;align-items:center;gap:8px;padding:6px 12px 24px;border-top:1px solid var(--line);color:var(--navy)}
+.cmp span{flex:1;height:28px;border:1px solid var(--line);border-radius:17px;background:#fff}
 .cmp svg{flex:none;display:block}
-.cmp::after{content:"";position:absolute;bottom:8px;left:50%;width:124px;height:5px;margin-left:-62px;border-radius:3px;background:#0d0f13}
-.thav{flex:none;width:36px;height:36px;padding:6px;border-radius:50%;background:var(--navy);color:#fff}
-.thd b{display:block;color:var(--navy);font-weight:600;line-height:1.3}
-.thd small{display:block;font-size:13px;line-height:1.4;color:var(--mut)}
+.cmp::after{content:"";position:absolute;bottom:7px;left:50%;width:100px;height:4px;margin-left:-50px;border-radius:3px;background:#0d0f13}
+.thav{flex:none;width:30px;height:30px;padding:5px;border-radius:50%;background:var(--navy);color:#fff}
+.thd b{display:block;color:var(--navy);font-weight:600;font-size:14px;line-height:1.3}
+.thd small{display:block;font-size:11.5px;line-height:1.4;color:var(--mut)}
 .msgs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
 .msgs li{align-self:flex-start;max-width:84%;padding:9px 12px 7px;border-radius:14px;border-end-start-radius:4px;background:#fff;font-size:15px;line-height:1.45}
 .msgs li.me{align-self:flex-end;background:var(--navy);color:#fff;border-end-start-radius:14px;border-end-end-radius:4px}
@@ -219,16 +297,42 @@ html[lang=ar] .thr .msgs li{line-height:1.6}
 .msgs .me time{color:var(--soft)}
 html[lang=ar] .msgs li{line-height:1.7}
 .onet>p{font-size:18px;color:var(--soft);max-width:32em}
-.pts{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:14px}
-.pts li{display:flex;gap:14px;align-items:baseline;font-size:17px}
-.pts .pt{transform:translateY(-1px)}
-.pt2{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--g);align-items:start}
-.pt2 h3{font-size:18px;margin-bottom:12px}
-.pt2 .its{columns:2 200px}
-.apply{background:var(--mist);border-radius:16px;padding:clamp(20px,3vw,32px)}
-.apply ol{list-style:none;margin:0 0 24px;padding:0;counter-reset:ap;display:grid;gap:12px}
-.apply li{display:flex;gap:12px;align-items:baseline}
-.apply li::before{counter-increment:ap;content:counter(ap);flex:none;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;font-size:13px;font-weight:600;transform:translateY(-1px)}
+.how2 .one{align-items:start}
+.how2 .onet{padding-top:clamp(0px,4vw,48px)}
+.sts{list-style:none;margin:36px 0 0;padding:0;display:grid;gap:0}
+.st2{position:relative;display:grid;grid-template-columns:32px minmax(0,1fr);gap:18px;padding-bottom:28px;transition:opacity .5s ease}
+.st2:last-child{padding-bottom:0}
+.st2:not(:last-child)::before{content:"";position:absolute;inset-inline-start:15px;top:36px;bottom:4px;width:2px;background:rgba(188,211,240,.2)}
+.st2:not(:last-child)::after{content:"";position:absolute;inset-inline-start:15px;top:36px;bottom:4px;width:2px;background:var(--bp);transform:scaleY(var(--f,1));transform-origin:top;transition:transform .9s cubic-bezier(.4,0,.2,1)}
+.st2 .nd{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;border:1.5px solid var(--bp);background:var(--bp);color:var(--navy);font-size:14px;font-weight:600;transition:background-color .4s,color .4s,border-color .4s,box-shadow .4s}
+.st2 h3{font-size:20px;margin:4px 0 6px}
+.st2 p{color:var(--soft);font-size:16px}
+.sts.pend .st2{opacity:.4;--f:0}
+.sts.pend .st2 .nd{background:transparent;color:var(--bp);border-color:rgba(188,211,240,.45)}
+.sts.pend .st2.on,.sts.pend .st2.dn{opacity:1}
+.sts.pend .st2.dn{--f:1}
+.sts.pend .st2.dn .nd{background:var(--bp);color:var(--navy);border-color:var(--bp)}
+.sts.pend .st2.on .nd{background:var(--cu);border-color:var(--cu);color:var(--navy);box-shadow:0 0 0 6px rgba(217,119,47,.18)}
+
+.pt3{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(32px,5vw,80px);align-items:start}
+.pth{font-size:15px;font-weight:600;color:var(--steel);margin:0 0 18px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.pg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 32px;margin-bottom:44px}
+.pg h4{margin:0 0 6px;font-size:18px;font-weight:600;color:var(--navy)}
+.pg p,.pw p{color:var(--mut);font-size:15.5px}
+.pw{display:grid;gap:16px}
+.pw b{color:var(--navy);font-weight:600}
+.apf{background:#fff;border:1px solid var(--rule);box-shadow:0 30px 60px -40px rgba(16,38,74,.35);position:sticky;top:96px}
+.apfh h3{font-size:22px;margin-bottom:6px}
+.apfh p{color:var(--mut);font-size:15px}
+.chips{border:0;margin:0;padding:0}
+.chips legend{display:block;font-size:15px;font-weight:500;color:var(--navy);margin-bottom:8px;padding:0}
+.chips>div{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative;margin:0}
+.chips input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}
+.chips span{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1.5px solid var(--line);border-radius:999px;background:#fff;color:var(--navy);font-size:14.5px;font-weight:500;cursor:pointer;transition:border-color .2s,background-color .2s,color .2s}
+.chips label:hover span{border-color:var(--navy)}
+.chips input:checked+span{background:var(--navy);border-color:var(--navy);color:#fff}
+.chips input:focus-visible+span{outline:3px solid var(--navy);outline-offset:2px}
 .areas{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--g);align-items:center}
 .areas.has-map{grid-template-columns:minmax(0,6fr) minmax(0,6fr)}
 .areas .pins{margin-top:28px}
@@ -247,12 +351,15 @@ html[lang=ar] .ml{font-family:'IBM Plex Sans Arabic',sans-serif}
 .areas p{color:var(--mut);max-width:30em}
 .pins{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
 .pins li{display:flex;align-items:center;gap:10px;padding:12px 18px;border-radius:999px;background:#fff;color:var(--navy);font-weight:500;font-size:17px;white-space:nowrap}
-.ct{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,96px);align-items:start}
-.cti>p{font-size:18px;color:var(--mut);max-width:28em}
-.dir{margin:32px 0 0;display:grid;gap:18px}
-.dir dt{font-size:14px;font-weight:500;color:var(--mut)}
-.dir dd{margin:2px 0 0;font-size:22px;font-weight:600;color:var(--navy);white-space:nowrap}
-[data-phone]{unicode-bidi:isolate;white-space:nowrap}
+.ct{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:clamp(32px,6vw,96px);align-items:start}
+.cti>p:not(.eyb):not(.lng){font-size:19px;color:var(--soft);max-width:30em;margin-bottom:32px}
+.nxt{list-style:none;margin:44px 0 0;padding:28px 0 0;border-top:1px solid rgba(188,211,240,.18);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;counter-reset:nx}
+.nxt li{display:flex;flex-direction:column;gap:4px;font-size:14.5px;color:var(--soft)}
+.nxt li::before{counter-increment:nx;content:counter(nx);display:grid;place-items:center;width:26px;height:26px;margin-bottom:8px;border-radius:50%;border:1.5px solid var(--bp);color:var(--bp);font-size:12px;font-weight:600}
+.nxt b{color:#fff;font-weight:600;font-size:15.5px}
+.lng{margin-top:28px;font-size:14px;color:var(--bp)}
+.ctb form{background:#fff;color:var(--ink);box-shadow:0 40px 80px -40px rgba(0,0,0,.6)}
+.ctb form h3{color:var(--navy)}
 form{background:var(--mist);border-radius:16px;padding:clamp(20px,3vw,32px);display:grid;gap:18px}
 .r2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 label{display:block;font-size:15px;font-weight:500;color:var(--navy);margin-bottom:6px}
@@ -266,54 +373,43 @@ input:focus,select:focus,textarea:focus{border-color:var(--navy)}
 .out{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px}
 .out pre{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.6 var(--ff);color:var(--ink);margin:10px 0 16px;padding:14px;background:var(--mist);border-radius:8px}
 .note{font-size:14px;color:var(--mut);margin-top:10px}
-.ft{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:clamp(32px,6vw,96px);align-items:start}
-.fl{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
-.fl svg{width:56px;height:56px}
-.fl .n{font-size:26px;font-weight:300;line-height:1.1}
-.fl .n b{font-weight:700}
-.fl .ar{margin:0;color:#fff;font-size:19px}
-.ft h3{font-size:15px;font-weight:500;color:var(--soft);margin-bottom:12px}
-.fn{list-style:none;margin:0;padding:0;display:grid;gap:4px}
-.fn a{display:inline-block;padding-block:6px;text-decoration:none;color:#fff}
-.fn a:hover{text-decoration:underline;text-underline-offset:5px}
-.fb{margin-top:56px;padding-top:24px;border-top:1px solid rgba(255,255,255,.16);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:14px;color:var(--soft)}
-html[lang=ar] body{line-height:1.75}
-html[lang=ar] h1,html[lang=ar] h2,html[lang=ar] h3{letter-spacing:0;line-height:1.35}
 html[lang=ar] .hl{line-height:1.3;font-size:clamp(36px,4.8vw,66px)}
 html[lang=ar] .hl .l{padding-bottom:.12em}
 html[lang=ar] .lead,html[lang=ar] .onet>p,html[lang=ar] .head p,html[lang=ar] .svhd p,html[lang=ar] .cti>p{line-height:1.8}
 .anim #hm,.anim .hl,.anim .hero .r,.anim .pst,.anim .gl,.anim #job,.anim .hp{visibility:hidden}
-@media (max-width:900px){.pt2,.who,.svhd,.one,.areas,.areas.has-map,.ct,.head{grid-template-columns:minmax(0,1fr)}.map{aspect-ratio:1/1;max-width:520px;margin-inline:auto}.onet{order:-1}.ft{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fl{grid-column:1/-1}.menu{display:inline-flex}#nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;padding:8px max(5vw,16px) 20px;background:#fff;border-bottom:1px solid var(--rule)}#nav.open{display:flex}#nav a:not(.btn){padding-block:14px;border-bottom:1px solid var(--rule)}#nav .btn{margin-top:14px}}
-@media (max-width:760px){.rail{display:none}.steps{grid-template-columns:minmax(0,1fr)}.st{padding-inline-start:42px}.dot{position:absolute;inset-inline-start:0;top:0}html[lang=ar] .dot{top:4px}.st h3{margin-top:0}.st:not(:last-child)::after{content:"";position:absolute;inset-inline-start:10px;top:26px;bottom:calc(-1 * var(--g));width:2px;background:var(--line)}.svc>summary{grid-template-columns:80px minmax(0,1fr) 24px;gap:4px 12px;padding-inline:4px}.sth{width:80px;height:60px;grid-row:1/3;align-self:start}.svc h3{grid-column:2}.svc .sd{grid-row:2;grid-column:2;font-size:15px}.chev{grid-column:3;grid-row:1/3}.pan{grid-template-columns:minmax(0,1fr);gap:20px;padding-inline:4px}.body{grid-column:1}.side{grid-row:2;grid-column:1;position:static}}
-@media (max-width:900px){.hero{padding-top:20px;padding-bottom:36px}.hgrid{display:flex;flex-direction:column;align-items:stretch;gap:0}.htext{display:contents}.hmk{order:0;width:32px;margin-bottom:12px}.hl{order:1;margin-bottom:14px}.scene{order:2;max-width:none;aspect-ratio:auto;display:flex;flex-direction:column;gap:8px;margin-bottom:16px}.stage{position:relative;inset:auto;aspect-ratio:3/2}.job{position:relative;width:auto;padding:10px 12px;height:120px;overflow:hidden;font-size:13px}.job.is-part .jk,.job.is-part small,.job.is-done small{display:none}.job.is-part b{min-height:40px}.job b{font-size:15px}.job small{font-size:13px}.jst{margin-bottom:6px}.jac{padding-top:4px}.lead{order:3;margin-bottom:18px}.acts{order:4}#tag{order:5;margin-top:22px}.tip{display:none}}
-@media (max-width:640px){.c3,.r2{grid-template-columns:minmax(0,1fr)}.c3>div{display:grid;grid-template-columns:104px minmax(0,1fr);gap:0 16px;align-items:start}.wim{grid-row:1/3;margin:4px 0 0}.c3 h3{margin-bottom:4px}.ft{grid-template-columns:minmax(0,1fr)}.logo{font-size:18px}}
+@media (max-width:900px){.how2 .one{display:flex;flex-direction:column;align-items:stretch;gap:0}.how2 .onet{display:contents}.how2 .eyb,.how2 h2,.how2 .onet>p{order:0}.how2 .phone{order:1;margin:32px auto 4px}.how2 .sts{order:2}.pt3,.who,.svhd,.one,.areas,.areas.has-map,.ct,.head{grid-template-columns:minmax(0,1fr)}.nxt{grid-template-columns:minmax(0,1fr);gap:16px}.nxt li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:2px 14px}.nxt li::before{grid-row:1/3;margin:0}.apf{position:static}.map{aspect-ratio:1/1;max-width:520px;margin-inline:auto}}
+@media (max-width:640px){.sgrid{grid-template-columns:minmax(0,1fr);gap:10px}.sc{display:grid;grid-template-columns:96px minmax(0,1fr);grid-template-rows:auto auto 1fr;gap:0 14px;padding:12px 14px 12px 0}html[dir=rtl] .sc{padding:12px 0 12px 14px}.sci{grid-row:1/4;margin:0;border:0;background:none;align-self:center}.sc h3,.sc p,.sc .hit,.sc .more{padding-inline:0}.sc h3{font-size:17px;margin:2px 0 4px}.sc p{font-size:14px;margin-bottom:8px}.sc .hit{margin:0 0 8px}.sc .more{font-size:14px}}
+@media (max-width:900px){.hero{padding-top:20px;padding-bottom:36px}.hgrid{display:flex;flex-direction:column;align-items:stretch;gap:0}.htext{display:contents}.hmk{order:0;width:32px;margin-bottom:12px}.hl{order:1;margin-bottom:14px}.scene{order:2;max-width:none;aspect-ratio:auto;display:flex;flex-direction:column;gap:8px;margin-bottom:16px}.stage{position:relative;inset:auto;aspect-ratio:3/2}.job{position:relative;width:auto;padding:12px 14px;height:172px;overflow:hidden;font-size:13px}.jtop{margin-bottom:10px}.job.is-part .jk,.job.is-part small,.job.is-done small{display:none}.job b{font-size:16px}.job small{font-size:13px}.jst{margin-bottom:10px;font-size:12px}.jst li{gap:6px}.jst li .nd{width:22px;height:22px;font-size:11px}.jst::before,.jst::after{top:10px}.jbd{padding-top:10px}.jac{padding-top:6px}.lead{order:3;margin-bottom:18px}.acts{order:4}#tag{order:5;margin-top:22px}.tip{display:none}}
+@media (max-width:640px){.who .c3>div{padding:20px 0}.who .c3>div:first-child{padding-top:0}.who .c3>div+div::before{inset-inline:0;top:0;bottom:auto;width:auto;height:1px;background:var(--line)}.who .c3>div+div::after{top:-3px;inset-inline-start:0}.c3,.r2,.pg{grid-template-columns:minmax(0,1fr)}.c3>div{display:grid;grid-template-columns:104px minmax(0,1fr);gap:0 16px;align-items:start}.wim{grid-row:1/3;margin:4px 0 0}.c3 h3{margin-bottom:4px}}
 @media (pointer:coarse){.is3d .hp{pointer-events:none}}
-html.still,html.still body,html.still .hero{background:transparent!important}html.still .top,html.still .htext,html.still .job,html.still .hs,html.still .pst,html.still main>section:not(.hero),html.still footer{visibility:hidden}html.still .stage{position:fixed;left:0;top:0;width:680px;height:510px;aspect-ratio:auto}html.still-m .stage{width:360px;height:240px}
+html.still .hero::before{display:none}html.still,html.still body,html.still .hero{background:transparent!important}html.still .top,html.still .htext,html.still .job,html.still .hs,html.still .pst,html.still main>section:not(.hero),html.still footer{visibility:hidden}html.still .stage{position:fixed;left:0;top:0;width:680px;height:510px;aspect-ratio:auto}html.still-m .stage{width:360px;height:240px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="pm" viewBox="0 0 120 120"><rect x="26" y="14" width="18" height="92" rx="3" fill="currentColor"/><circle cx="74" cy="48" r="25" fill="none" stroke="currentColor" stroke-width="18"/><circle cx="74" cy="48" r="9" fill="#D9772F"/></symbol><symbol id="arw" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
 
-<header class="top">
+<header class="top on-dk" id="hdr">
 <div class="wrap bar">
 <a class="logo" href="#top" data-ta="aria-label|logoAl" aria-label="Prime Facilities, back to top"><svg aria-hidden="true"><use href="#pm"/></svg><span data-t="wm"><b>Prime</b> Facilities</span></a>
 <nav id="nav" data-ta="aria-label|navAl" aria-label="Main">
-<a href="#services" data-t="nSv">Services</a>
-<a href="#how" data-t="nHow">How it works</a>
-<a href="#areas" data-t="nAr">Areas</a>
-<a href="#partners" data-t="nPt">Work with us</a>
-<a class="btn nv sm" href="#contact" data-t="nReq">Request a visit</a>
+<a class="nl" href="#services" style="--i:0" data-t="nSv">Services</a>
+<a class="nl" href="#how" style="--i:1" data-t="nHow">How it works</a>
+<a class="nl" href="#partners" style="--i:2" data-t="nPt">Work with us</a>
+<a class="nl" href="#areas" style="--i:3" data-t="nAr">Areas</a>
+<span class="ind" aria-hidden="true"></span>
+<a class="btn nv sm nreq" href="#contact" data-t="nReq">Request a visit</a>
+<p class="nx"><span data-t="nxCall">Or call</span> <a href="#contact" data-tel><span data-phone dir="ltr">+961 XX XXX XXX</span></a></p>
 </nav>
 <div class="tools">
 <button class="pill" type="button" id="lang" lang="ar">العربية</button>
-<button class="pill menu" type="button" aria-expanded="false" aria-controls="nav" data-t="menu">Menu</button>
+<button class="pill menu" type="button" aria-expanded="false" aria-controls="nav"><span class="hb" aria-hidden="true"><i></i><i></i></span><span class="sr" data-t="menu">Menu</span></button>
 </div>
 </div>
 </header>
 
 <main>
-<section class="hero dk" id="top" aria-labelledby="hero-h">
+<section class="hero dk" id="top" aria-labelledby="hero-h" data-dk-hero="shrink">
 <div class="wrap hgrid">
 <div class="htext">
 <svg id="hm" class="hmk" viewBox="0 0 120 120" role="img" data-ta="aria-label|markAl" aria-label="Prime Facilities mark: a letter P drawn around a copper point">
@@ -349,42 +445,26 @@ html.still,html.still body,html.still .hero{background:transparent!important}htm
 </div>
 </section>
 
-<section class="band mist" id="how" aria-labelledby="how-h">
-<div class="wrap">
-<div class="head">
-<h2 id="how-h" data-t="howH">You always know where your job is</h2>
-<p data-t="howP">Every update comes on WhatsApp from the person responsible for your job, and every job is in one of three states.</p>
-</div>
-<div class="trk" id="trk">
-<div class="rail" aria-hidden="true"><span class="fill"></span><span class="tok"></span></div>
-<ol class="steps">
-<li class="st s1"><span class="dot" aria-hidden="true"></span><h3 data-t="s1h">Request received</h3><p data-t="s1p">Send a message, photos or a voice note. Your contact confirms what's needed, books a visit and, after the inspection, sends a written quotation with their name on it.</p></li>
-<li class="st s2"><span class="dot" aria-hidden="true"></span><h3 data-t="s2h">Team on the way</h3><p data-t="s2p">You get the team's names and an arrival window. A copper point means someone is working on your job right now.</p></li>
-<li class="st s3"><span class="dot" aria-hidden="true"></span><h3 data-t="s3h">Completed and signed off</h3><p data-t="s3p">We walk you through the finished work. The job closes only when you sign off, and if something isn't right afterwards, we come back.</p></li>
-</ol>
-</div>
-</div>
-</section>
-
 <section class="band" id="services" aria-labelledby="sv-h">
 <div class="wrap">
 <div class="svhd">
 <div>
+<p class="eyb" data-t="svK">Services</p>
 <h2 id="sv-h" data-t="svH">Ten services. One contact.</h2>
 <p data-t="svP">Most property problems need more than one trade. A leak turns into a plaster job, then a paint job. We book the trades, check the work and answer for all of it.</p>
 </div>
 <div class="find">
 <label for="f-find" data-t="findL">Find a service</label>
 <div class="fi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="f-find" type="search" autocomplete="off" data-ta="placeholder|findPh" placeholder="Try generator, pool or asphalt"></div>
-<div class="fbar"><span id="cnt" aria-live="polite"></span><button class="tb" type="button" id="all">Open all</button></div>
+<p class="fbar" id="cnt" aria-live="polite"></p>
 </div>
 </div>
-<div class="cat" id="cat"></div>
+<ul class="sgrid" id="cat"></ul>
 <p class="none" id="none" hidden></p>
 </div>
 </section>
 
-<section class="band dk" aria-labelledby="one-h">
+<section class="band dk how2" id="how" aria-labelledby="how-h">
 <div class="wrap one">
 <div class="phone">
 <div class="sb" aria-hidden="true"><span dir="ltr">17:05</span><span><svg width="70" height="13" viewBox="0 0 70 13" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="6" width="3" height="6" rx="1"/><rect x="10" y="3.5" width="3" height="8.5" rx="1"/><rect x="15" y="1" width="3" height="11" rx="1"/><path d="M31.5 11.6 29.4 9.4a3 3 0 0 1 4.2 0zM26.6 6.7a7 7 0 0 1 9.8 0l-1.4 1.4a5 5 0 0 0-7 0zM23.8 3.9a11 11 0 0 1 15.4 0l-1.4 1.4a9 9 0 0 0-12.6 0z"/><rect x="44.5" y="1" width="22" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".4"/><rect x="46.5" y="3" width="15" height="7" rx="1.6"/><rect x="67.5" y="4.5" width="1.6" height="4" rx=".8" opacity=".4"/></svg></span></div>
@@ -401,13 +481,14 @@ html.still,html.still body,html.still .hero{background:transparent!important}htm
 <div class="cmp" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span></span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></div>
 </div>
 <div class="onet">
-<h2 id="one-h" data-t="oneH">One name on every job</h2>
-<p data-t="oneP">You never chase three contractors. Your quotation names the person responsible, and that person stays with the job until you sign off.</p>
-<ul class="pts">
-<li><span class="pt" aria-hidden="true"></span><span data-t="o1">Their name and number are printed on your quotation.</span></li>
-<li><span class="pt" aria-hidden="true"></span><span data-t="o2">Every update comes from them, on WhatsApp, in Arabic or English.</span></li>
-<li><span class="pt" aria-hidden="true"></span><span data-t="o3">If something isn't right after sign-off, they come back to fix it.</span></li>
-</ul>
+<p class="eyb" data-t="howK">How it works</p>
+<h2 id="how-h" data-t="howH">You always know where your job is</h2>
+<p data-t="howP">One person is responsible for your job from the first message to sign-off. Their name is on your quotation, and every update comes from them on WhatsApp, in Arabic or English.</p>
+<ol class="sts" id="sts">
+<li class="st2"><span class="nd" aria-hidden="true">1</span><div><h3 data-t="s1h">Request received</h3><p data-t="s1p">Send a message, photos or a voice note. Your contact confirms what's needed, books a visit and, after the inspection, sends a written quotation with their name on it.</p></div></li>
+<li class="st2"><span class="nd" aria-hidden="true">2</span><div><h3 data-t="s2h">Team on the way</h3><p data-t="s2p">You get the team's names and an arrival window, and a message when they set off.</p></div></li>
+<li class="st2"><span class="nd" aria-hidden="true">3</span><div><h3 data-t="s3h">Completed and signed off</h3><p data-t="s3p">We walk you through the finished work. The job closes only when you sign off, and if something isn't right afterwards, we come back.</p></div></li>
+</ol>
 </div>
 </div>
 </section>
@@ -415,15 +496,43 @@ html.still,html.still body,html.still .hero{background:transparent!important}htm
 <section class="band" id="partners" aria-labelledby="pt-h">
 <div class="wrap">
 <div class="head">
-<h2 id="pt-h" data-t="ptH">Work with us</h2>
-<p data-t="ptP">We work with qualified trades, engineers and suppliers across Lebanon. To be considered for projects, send us your trade, the areas you cover and examples of recent work.</p>
+<div><p class="eyb" data-t="ptK">For contractors and suppliers</p>
+<h2 id="pt-h" data-t="ptH">Work with us</h2></div>
+<p data-t="ptP">We're building a network of vetted contractors, engineers and suppliers across Lebanon. Every job we run has one lead, who books the partners it needs. If you do careful work, quote honestly and turn up when you say you will, we want you in that network.</p>
 </div>
-<div class="pt2">
-<div><h3 data-t="ptTh">Trades we work with</h3>
-<ul class="its"><li data-t="pt1">Electrical</li><li data-t="pt2">Plumbing and HVAC</li><li data-t="pt3">Plastering, painting and tiling</li><li data-t="pt4">Waterproofing and roofing</li><li data-t="pt5">Solar installation</li><li data-t="pt6">Landscaping and irrigation</li><li data-t="pt7">Earthworks and heavy equipment</li><li data-t="pt8">Building materials supply</li></ul></div>
-<div class="apply"><h3 data-t="ptAh">How to apply</h3>
-<ol><li data-t="ptA1">Send your trade and the areas you cover.</li><li data-t="ptA2">Add photos or references from recent jobs.</li><li data-t="ptA3">We contact you when a project matches your trade and area.</li></ol>
-<a class="btn nv" id="ptwa" href="#contact" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/></svg><span data-t="ptBtn">Apply on WhatsApp</span></a></div>
+<div class="pt3">
+<div class="ptl">
+<h3 class="pth" data-t="ptWh">Who we work with</h3>
+<div class="pg">
+<div><h4 data-t="pg1h">Trades and technicians</h4><p data-t="pg1p">Electricians, plumbers, HVAC and generator technicians, plasterers, painters, tilers, waterproofing and roofing crews, solar installers and gardeners.</p></div>
+<div><h4 data-t="pg2h">Engineers and consultants</h4><p data-t="pg2p">Architects and structural, civil, mechanical and electrical engineers who can design, inspect and sign off within their licence.</p></div>
+<div><h4 data-t="pg3h">Suppliers</h4><p data-t="pg3p">Steel, cement, blocks, ready-mix, aggregates, insulation and finishing materials, delivered to site on the day agreed.</p></div>
+<div><h4 data-t="pg4h">Equipment and transport</h4><p data-t="pg4p">Excavators, loaders, rock breakers, flatbeds and trucks, with operators who know how to work on a tight site.</p></div>
+</div>
+<h3 class="pth" data-t="ptHh">How we work together</h3>
+<div class="pw">
+<p data-t="pw1"><b>A clear scope before you start.</b> You get the job in writing: what's included, where, and when. If the scope changes on site, it changes in writing too.</p>
+<p data-t="pw2"><b>One person to answer to.</b> The job's lead is your contact for access, materials and questions, so you aren't passed between the owner, the tenant and the building committee.</p>
+<p data-t="pw3"><b>Photos, then sign-off.</b> We ask for photos as the work goes, and we check the finished job with you before the client signs off.</p>
+</div>
+</div>
+<form class="apf" id="ap" novalidate>
+<div class="apfh"><h3 data-t="apH">Apply in two minutes</h3><p data-t="apP">We'll prepare a WhatsApp message with your details. Send photos of recent work once the chat is open.</p></div>
+<div class="r2">
+<div><label for="a-name" data-t="aName">Your name</label><input id="a-name" name="name" autocomplete="name"><p class="err" id="a-name-e" data-t="eName" hidden>Tell us who to ask for.</p></div>
+<div><label for="a-co" data-t="aCo">Company <span>(optional)</span></label><input id="a-co" name="company" autocomplete="organization"></div>
+</div>
+<div><label for="a-tr" data-t="aTr">Your trade or what you supply</label><select id="a-tr" name="trade"></select><p class="err" id="a-tr-e" data-t="eTr" hidden>Choose the closest match.</p></div>
+<fieldset class="chips" id="a-sv-f"><legend data-t="aSv">Jobs you can take on</legend><div id="a-sv"></div><p class="err" id="a-sv-e" data-t="eSv" hidden>Pick at least one.</p></fieldset>
+<fieldset class="chips" id="a-ar-f"><legend data-t="aAr">Areas you cover</legend><div id="a-ar"></div><p class="err" id="a-ar-e" data-t="eAr" hidden>Pick at least one area.</p></fieldset>
+<div><label for="a-det" data-t="aDet">About your work</label><textarea id="a-det" name="details" data-ta="placeholder|aDetPh" placeholder="For example: team of four electricians, mostly residential buildings in Beirut and Metn, generator changeover panels a speciality."></textarea></div>
+<div><button class="btn cu" type="submit"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/></svg><span data-t="ptBtn">Prepare WhatsApp application</span></button></div>
+<div class="out" id="aout" hidden>
+<p data-t="aReady"><b>Your application is ready.</b> Open WhatsApp to send it, then add photos of recent work.</p>
+<pre id="amsg"></pre>
+<div class="acts"><a class="btn nv" id="ptwa" href="#" target="_blank" rel="noopener" data-t="openWa">Open WhatsApp</a></div>
+</div>
+</form>
 </div>
 </div>
 </section>
@@ -439,17 +548,22 @@ html.still,html.still body,html.still .hero{background:transparent!important}htm
 </div>
 </section>
 
-<section class="band" id="contact" aria-labelledby="ct-h">
+<section class="band dk ctb" id="contact" aria-labelledby="ct-h">
 <div class="wrap ct">
 <div class="cti">
-<h2 id="ct-h" data-t="ctH">One call. Every trade. Fully accountable.</h2>
-<p data-t="ctP">Describe the job and we'll prepare a WhatsApp message for you to send. Photos help: add them once the chat is open.</p>
-<dl class="dir">
-<div><dt data-t="dWa">WhatsApp and calls</dt><dd><span data-phone dir="ltr">+961 XX XXX XXX</span></dd></div>
-<div><dt data-t="dLang">Languages</dt><dd data-t="dLangV">Arabic and English</dd></div>
-</dl>
+<p class="eyb" data-t="ctK">Request a visit</p>
+<h2 id="ct-h" class="cth"><span class="l" data-t="ct1">One call.</span> <span class="l" data-t="ct2">Every trade.</span> <span class="l cu-l" data-t="ct3">Fully accountable.</span></h2>
+<p data-t="ctP">Tell us what's wrong and where. One person picks it up, books the visit and stays with the job until you sign off.</p>
+<div class="acts cta2"><a class="btn cu lg" href="#contact" data-wa><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/></svg><span data-t="ctaWa">Message us on WhatsApp</span></a><a class="btn gh lg" href="#contact" data-tel><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span data-phone dir="ltr">+961 XX XXX XXX</span></a></div>
+<ol class="nxt">
+<li><b data-t="nx1h">You send the job</b><span data-t="nx1p">A message, photos or a voice note.</span></li>
+<li><b data-t="nx2h">We book a visit</b><span data-t="nx2p">Your lead confirms the time and who's coming.</span></li>
+<li><b data-t="nx3h">You get a written quote</b><span data-t="nx3p">With the name of the person responsible.</span></li>
+</ol>
+<p class="lng" data-t="dLangL">We answer in Arabic and English.</p>
 </div>
 <form id="rq" novalidate>
+<div class="apfh"><h3 data-t="rqH">Or describe the job here</h3><p data-t="rqP">We'll turn it into a WhatsApp message for you to send. Photos help: add them once the chat is open.</p></div>
 <div class="r2">
 <div><label for="f-name" data-t="lName">Your name</label><input id="f-name" name="name" autocomplete="name"><p class="err" id="f-name-e" data-t="eName" hidden>Tell us who to ask for.</p></div>
 <div><label for="f-ph" data-t="lPh">Phone <span>(optional)</span></label><input id="f-ph" name="phone" type="tel" autocomplete="tel" inputmode="tel" dir="ltr"></div>
@@ -471,26 +585,25 @@ html.still,html.still body,html.still .hero{background:transparent!important}htm
 </section>
 </main>
 
-<footer class="band dk">
+<footer class="ftr">
 <div class="wrap">
 <div class="ft">
-<div class="fl">
-<svg aria-hidden="true" style="color:#fff"><use href="#pm"/></svg>
-<div class="n" lang="en" dir="ltr"><b>Prime</b> Facilities</div>
-<p class="ar" lang="ar" dir="rtl">برايم لإدارة المرافق</p>
-</div>
-<div><h3 data-t="fSv">Services</h3><ul class="fn"><li><a href="#svc-construction" data-open="construction" data-t="fS1">Construction and renovation</a></li><li><a href="#svc-engineering" data-open="engineering" data-t="fS2">Engineering</a></li><li><a href="#svc-maintenance" data-open="maintenance" data-t="fS3">Building maintenance</a></li><li><a href="#svc-fm" data-open="fm" data-t="fS4">Facilities management</a></li><li><a href="#svc-solar" data-open="solar" data-t="fS5">Solar energy</a></li></ul></div>
-<div><h3 data-t="fCo">Company</h3><ul class="fn"><li><a href="#how" data-t="nHow2">How it works</a></li><li><a href="#areas" data-t="nAr2">Areas</a></li><li><a href="#partners" data-t="nPt2">Work with us</a></li><li><a href="#contact" data-t="nReq2">Request a visit</a></li><li><a href="#contact" data-tel><span data-phone dir="ltr">+961 XX XXX XXX</span></a></li></ul></div>
+<a class="fl" href="#top" data-ta="aria-label|logoAl" aria-label="Prime Facilities, back to top"><svg aria-hidden="true"><use href="#pm"/></svg><span class="fnm"><span class="n" lang="en" dir="ltr"><b>Prime</b> Facilities</span><span class="fa" lang="ar" dir="rtl">برايم لإدارة المرافق</span></span></a>
+<nav class="fnav" data-ta="aria-label|fNavAl" aria-label="Footer">
+<a href="#services" data-t="nSv2">Services</a><a href="#how" data-t="nHow2">How it works</a><a href="#partners" data-t="nPt2">Work with us</a><a href="#areas" data-t="nAr2">Areas</a><a href="#contact" data-t="nReq2">Request a visit</a><a href="/privacy/" data-t="nPriv">Privacy policy</a>
+</nav>
 </div>
 <div class="fb"><span data-t="copy1">© 2026 Prime Facilities. Lebanon.</span><span data-t="copy2">The phone number is a placeholder until the business line is confirmed.</span></div>
 </div>
 </footer>
 
+<script src="/assets/config.js"></script>
+<script src="/assets/nav.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script>
 {
-const CFG = { phone: '', wa: '' }; // phone: '+961 …' as shown; wa: digits only, e.g. '9613…'
+const CFG = window.PF_CFG || { phone: '', wa: '' }; // set in /assets/config.js
 const H = document.documentElement;
 const $ = s => document.querySelector(s);
 const $$ = s => document.querySelectorAll(s);
@@ -498,7 +611,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 
 const AR = {
   logoAl: 'برايم لإدارة المرافق، العودة إلى الأعلى', navAl: 'القائمة الرئيسية', markAl: 'شعار برايم لإدارة المرافق: حرف P مرسوم حول نقطة نحاسية',
-  wm: '<b>برايم</b> لإدارة المرافق', nSv: 'الخدمات', nHow: 'كيف نعمل', nAr: 'المناطق', nPt: 'اعمل معنا', nReq: 'اطلب زيارة', menu: 'القائمة',
+  wm: '<b>برايم</b> لإدارة المرافق', nSv: 'الخدمات', nHow: 'كيف نعمل', nAr: 'المناطق', nPt: 'اعمل معنا', nReq: 'اطلب زيارة', menu: 'القائمة', nxCall: 'أو اتصل على',
   h1a: 'عقارك.', h1b: 'مسؤوليتنا.',
   lead: 'اتصال واحد، كل الاختصاصات، ومسؤولية كاملة. صيانة وإدارة مرافق وأعمال بناء للمنازل والمباني والمؤسسات في كل لبنان، مع مسؤول واحد باسمه من أول رسالة حتى استلامك العمل.',
   ctaWa: 'راسلنا على واتساب', call: 'اتصل',
@@ -507,11 +620,11 @@ const AR = {
   w1h: 'المنازل', w1p: 'شقق وفلل وشاليهات في الجبل. تصليحات وتحسينات، وفريق على الأرض حين تكون مقيماً في الخارج، مع صور للأعمال نرسلها إليك على واتساب.',
   w2h: 'المباني', w2p: 'لجان المباني والمالكون. المولّدات وخزانات المياه والمضخات والأقسام المشتركة، بصيانة مجدولة بدل انتظار الأعطال.',
   w3h: 'المؤسسات', w3p: 'محال ومكاتب وعيادات ومدارس ومطاعم. أعمال مخطّطة حول ساعات عملك، وشخص واحد تتصل به بشأنها كلها.',
-  howH: 'تعرف دائماً أين وصل طلبك', howP: 'كل تحديث يصلك على واتساب من الشخص المسؤول عن طلبك، وكل طلب يمرّ بواحدة من ثلاث مراحل.',
+  howK: 'كيف نعمل', howH: 'تعرف دائماً أين وصل طلبك', howP: 'شخص واحد مسؤول عن طلبك من أول رسالة حتى التوقيع. اسمه مكتوب على عرض السعر، وكل تحديث يصلك منه على واتساب، بالعربية أو الإنكليزية.',
   s1h: 'تم استلام الطلب', s1p: 'أرسل رسالة أو صوراً أو رسالة صوتية. يؤكد لك المسؤول ما المطلوب ويحدد موعد الزيارة، وبعد المعاينة يرسل لك عرض سعر مكتوباً يحمل اسمه.',
-  s2h: 'الفريق في الطريق', s2p: 'تصلك أسماء أفراد الفريق والوقت المتوقع لوصولهم. النقطة النحاسية تعني أن هناك من يعمل على طلبك الآن.',
+  s2h: 'الفريق في الطريق', s2p: 'تصلك أسماء أفراد الفريق والوقت المتوقع لوصولهم، ورسالة حين ينطلقون إليك.',
   s3h: 'أُنجز العمل وتم التوقيع', s3p: 'نرافقك في جولة على العمل المنجز. لا يُغلق الطلب إلا بعد توقيعك، وإن ظهرت مشكلة لاحقاً نعود لإصلاحها.',
-  svH: 'عشر خدمات. مسؤول واحد.', svP: 'معظم مشاكل العقارات تحتاج أكثر من اختصاص. تسرّب المياه يتحوّل إلى أعمال تلييس، ثم إلى دهان. نحن ننسّق مع أصحاب الاختصاص، ونتحقق من العمل، ونتحمّل مسؤوليته كاملة.',
+  svK: 'الخدمات', svH: 'عشر خدمات. مسؤول واحد.', svP: 'معظم مشاكل العقارات تحتاج أكثر من اختصاص. تسرّب المياه يتحوّل إلى أعمال تلييس، ثم إلى دهان. نحن ننسّق مع أصحاب الاختصاص، ونتحقق من العمل، ونتحمّل مسؤوليته كاملة.',
   findL: 'ابحث عن خدمة', findPh: 'مثلاً: مولّد، مسبح، تزفيت',
   thN: 'كريم، مسؤول طلبك', thS: 'مثال على طلب في الأشرفية',
   m1: 'في تسرّب مياه من سقف الحمّام، الطابق الثالث.',
@@ -520,27 +633,36 @@ const AR = {
   m4: 'انتهينا. أصلحنا الأنبوب، وأعدنا تلييس السقف ودهانه. يرجى المعاينة والتوقيع.',
   m5: 'عاينت العمل. تم التوقيع، شكراً.',
   j1Al: 'مجسّم لسيارة الفريق تتوقف أمام المبنى', j2Al: 'مجسّم للحمّام بعد الإصلاح: وصلة أنبوب جديدة في السقف، والسقف مُرمَّم ومدهون',
-  oneH: 'اسم واحد على كل طلب', oneP: 'لن تلاحق ثلاثة متعهدين بعد اليوم. عرض السعر يحمل اسم الشخص المسؤول، وهذا الشخص يبقى مع الطلب حتى توقيعك.',
-  o1: 'اسمه ورقمه مطبوعان على عرض السعر.', o2: 'كل تحديث يصلك منه على واتساب، بالعربية أو الإنكليزية.', o3: 'إن ظهر خلل بعد التوقيع، يعود لإصلاحه.',
-  ptH: 'اعمل معنا', ptP: 'نعمل مع أصحاب اختصاص ومهندسين ومورّدين مؤهّلين في كل لبنان. لنأخذك في الاعتبار في مشاريعنا، أرسل لنا اختصاصك والمناطق التي تغطيها وأمثلة على أعمال حديثة.',
-  ptTh: 'الاختصاصات التي نعمل معها',
-  pt1: 'الكهرباء', pt2: 'السباكة والتكييف', pt3: 'التلييس والدهان والتبليط', pt4: 'العزل المائي والأسطح', pt5: 'تركيب أنظمة الطاقة الشمسية', pt6: 'تنسيق الحدائق والريّ', pt7: 'الحفريات والمعدات الثقيلة', pt8: 'توريد مواد البناء',
-  ptAh: 'كيف تتقدّم', ptA1: 'أرسل اختصاصك والمناطق التي تغطيها.', ptA2: 'أضف صوراً أو مراجع من أعمال حديثة.', ptA3: 'نتواصل معك حين يتوفّر مشروع يناسب اختصاصك ومنطقتك.', ptBtn: 'تقدّم عبر واتساب',
+  ptK: 'للمتعهدين والمورّدين', ptH: 'اعمل معنا', ptP: 'نبني شبكة من المتعهدين والمهندسين والمورّدين الموثوقين في كل لبنان. لكل عمل نديره مسؤول واحد يكلّف الشركاء الذين يحتاجهم. إن كنت تعمل بإتقان، وتسعّر بصدق، وتصل في الموعد الذي تحدده، نريدك في هذه الشبكة.',
+  ptWh: 'مع مَن نعمل',
+  pg1h: 'أصحاب الحِرف والفنيون', pg1p: 'كهربائيون وسبّاكون وفنيو تكييف ومولّدات، وفنيو تلييس ودهان وتبليط، وفرق عزل وأسطح، ومركّبو أنظمة شمسية، ومنسّقو حدائق.',
+  pg2h: 'المهندسون والاستشاريون', pg2p: 'معماريون ومهندسون إنشائيون ومدنيون وميكانيكيون وكهربائيون، يصمّمون ويكشفون ويوقّعون ضمن حدود ترخيصهم.',
+  pg3h: 'المورّدون', pg3p: 'حديد وإسمنت وبلوك وباطون جاهز وبحص ومواد عزل وتشطيب، تُسلَّم إلى الموقع في اليوم المتّفق عليه.',
+  pg4h: 'المعدات والنقل', pg4p: 'حفّارات وجرّافات وكسّارات صخور وشاحنات مسطّحة وشاحنات نقل، مع سائقين يعرفون العمل في المواقع الضيّقة.',
+  ptHh: 'كيف نعمل معاً',
+  pw1: '<b>نطاق واضح قبل أن تبدأ.</b> يصلك العمل مكتوباً: ما الذي يشمله، وأين، ومتى. وإن تغيّر النطاق في الموقع، يتغيّر كتابةً أيضاً.',
+  pw2: '<b>شخص واحد تتعامل معه.</b> مسؤول العمل هو مرجعك في الدخول إلى الموقع والمواد والأسئلة. فلا تتنقّل بين المالك والمستأجر ولجنة المبنى.',
+  pw3: '<b>صور، ثم تسليم.</b> نطلب صوراً أثناء العمل، ونعاين العمل المنجز معك قبل أن يوقّع الزبون على التسليم.',
+  apH: 'قدّم طلبك في دقيقتين', apP: 'سنجهّز رسالة واتساب بتفاصيلك. أرسل صوراً من أعمال حديثة بعد فتح المحادثة.',
+  aName: 'اسمك', aCo: 'الشركة <span>(اختياري)</span>', aTr: 'اختصاصك أو ما تورّده', eTr: 'اختر الأقرب إلى عملك.', aSv: 'الأعمال التي يمكنك تولّيها', eSv: 'اختر واحداً على الأقل.', aAr: 'المناطق التي تغطيها', eAr: 'اختر منطقة واحدة على الأقل.', aDet: 'عن عملك',
+  aDetPh: 'مثلاً: فريق من أربعة كهربائيين، نعمل غالباً في المباني السكنية في بيروت والمتن، ومتخصّصون في لوحات تحويل المولّدات.',
+  ptBtn: 'جهّز طلب واتساب', aReady: '<b>طلبك جاهز.</b> افتح واتساب لإرساله، ثم أضف صوراً من أعمال حديثة.',
   arH: 'أين نعمل', arP: 'أخبرنا أين يقع العقار. نؤكد لك الفريق والتوقيت قبل تقديم عرض السعر، فتعرف متى يمكننا الوصول فعلاً.',
-  ctH: 'اتصال واحد. كل الاختصاصات. مسؤولية كاملة.', ctP: 'صِف العمل المطلوب وسنجهّز لك رسالة واتساب لترسلها. الصور تساعدنا: أضفها بعد فتح المحادثة.',
-  dWa: 'واتساب واتصالات', dLang: 'اللغات', dLangV: 'العربية والإنكليزية',
+  ctK: 'اطلب زيارة', ct1: 'اتصال واحد.', ct2: 'كل الاختصاصات.', ct3: 'مسؤولية كاملة.', ctP: 'أخبرنا ما المشكلة وأين. شخص واحد يتسلّم طلبك، ويحدّد موعد الزيارة، ويبقى معه حتى توقيعك على التسليم.',
+  nx1h: 'ترسل لنا الطلب', nx1p: 'رسالة أو صور أو رسالة صوتية.', nx2h: 'نحدّد موعد الزيارة', nx2p: 'يؤكد لك المسؤول الموعد ومَن سيحضر.', nx3h: 'يصلك عرض سعر مكتوب', nx3p: 'يحمل اسم الشخص المسؤول.', dLangL: 'نجيبك بالعربية والإنكليزية.',
+  rqH: 'أو صِف العمل هنا', rqP: 'سنحوّله إلى رسالة واتساب لترسلها. الصور تساعدنا: أضفها بعد فتح المحادثة.',
   lName: 'اسمك', eName: 'أخبرنا باسمك لنعرف مَن نسأل عنه.', lPh: 'الهاتف <span>(اختياري)</span>', lSvc: 'الخدمة', lArea: 'أين يقع العقار؟',
   lDet: 'ما العمل المطلوب؟', detPh: 'مثلاً: تسرّب مياه من سقف الحمّام في شقة في الطابق الثالث في الأشرفية منذ الأسبوع الماضي.', eDet: 'جملة أو جملتان تكفيان.',
   submit: 'جهّز رسالة واتساب', ready: '<b>رسالتك جاهزة.</b> افتح واتساب لإرسالها، أو انسخها.', openWa: 'افتح واتساب', copy: 'انسخ الرسالة',
-  fSv: 'الخدمات', fS1: 'البناء والترميم', fS2: 'الحلول الهندسية', fS3: 'صيانة المباني', fS4: 'إدارة المرافق', fS5: 'الطاقة الشمسية',
-  fCo: 'الشركة', nHow2: 'كيف نعمل', nAr2: 'المناطق', nPt2: 'اعمل معنا', nReq2: 'اطلب زيارة',
+  fNavAl: 'روابط أسفل الصفحة', nSv2: 'الخدمات', nPriv: 'سياسة الخصوصية', nHow2: 'كيف نعمل', nAr2: 'المناطق', nPt2: 'اعمل معنا', nReq2: 'اطلب زيارة',
   copy1: '© 2026 برايم لإدارة المرافق. لبنان.', copy2: 'رقم الهاتف مؤقت إلى حين تأكيد خط الشركة.'
 };
 const UI = {
-  en: { title: 'Prime Facilities', svc0: 'Choose a service', area0: 'Choose an area', other: 'Something else', hello: 'Hello Prime Facilities,', name: n => `My name is ${n}.`, svc: 'Service', area: 'Area', det: 'Details', ph: 'My phone', copied: 'Copied. Paste it into WhatsApp.', blocked: 'Copying was blocked here. Select the message above and copy it.', tag: 'عقارك. مسؤوليتنا.', toggle: 'العربية', toggleLang: 'ar', openAll: 'Open all', closeAll: 'Close all', req: 'Request this service', count: n => `${n} of ${CAT.length} services match`, none: q => `Nothing matches “${q}”.`, noneTip: 'Describe the job in the form below and we’ll tell you whether we can help.', partner: 'Hello Prime Facilities,\nI would like to work with you as a contractor or supplier.\nTrade:\nAreas I cover:\nRecent work:' },
-  ar: { title: 'برايم لإدارة المرافق', svc0: 'اختر خدمة', area0: 'اختر منطقة', other: 'خدمة أخرى', hello: 'مرحباً برايم لإدارة المرافق،', name: n => `اسمي ${n}.`, svc: 'الخدمة', area: 'المنطقة', det: 'التفاصيل', ph: 'رقم هاتفي', copied: 'تم النسخ. الصقها في واتساب.', blocked: 'تعذّر النسخ هنا. حدّد الرسالة أعلاه وانسخها.', tag: 'Your Property. Our Responsibility.', toggle: 'English', toggleLang: 'en', openAll: 'افتح الكل', closeAll: 'أغلق الكل', req: 'اطلب هذه الخدمة', count: n => `الخدمات المطابقة: ${n} من أصل ${CAT.length}`, none: q => `لا نتائج لـ«${q}».`, noneTip: 'صِف العمل في النموذج أدناه وسنخبرك إن كان بإمكاننا المساعدة.', partner: 'مرحباً برايم لإدارة المرافق،\nأودّ العمل معكم كمتعهد أو مورّد.\nالاختصاص:\nالمناطق التي أغطيها:\nأعمال حديثة:' }
+  en: { title: 'Prime Facilities', svc0: 'Choose a service', area0: 'Choose an area', other: 'Something else', hello: 'Hello Prime Facilities,', name: n => `My name is ${n}.`, svc: 'Service', area: 'Area', det: 'Details', ph: 'My phone', copied: 'Copied. Paste it into WhatsApp.', blocked: 'Copying was blocked here. Select the message above and copy it.', tag: 'عقارك. مسؤوليتنا.', toggle: 'العربية', toggleLang: 'ar', inc: 'Includes', more: 'Read more', req: 'Request this service', count: n => `${n} of ${CAT.length} services match`, none: q => `Nothing matches “${q}”.`, noneTip: 'Describe the job in the form below and we’ll tell you whether we can help.', partner: 'I would like to work with you as a contractor or supplier.', tr0: 'Choose one', co: 'Company', trade: 'Trade', jobs: 'Jobs I can take on', areas: 'Areas', about: 'About my work' },
+  ar: { title: 'برايم لإدارة المرافق', svc0: 'اختر خدمة', area0: 'اختر منطقة', other: 'خدمة أخرى', hello: 'مرحباً برايم لإدارة المرافق،', name: n => `اسمي ${n}.`, svc: 'الخدمة', area: 'المنطقة', det: 'التفاصيل', ph: 'رقم هاتفي', copied: 'تم النسخ. الصقها في واتساب.', blocked: 'تعذّر النسخ هنا. حدّد الرسالة أعلاه وانسخها.', tag: 'Your Property. Our Responsibility.', toggle: 'English', toggleLang: 'en', inc: 'تشمل', more: 'التفاصيل', req: 'اطلب هذه الخدمة', count: n => `الخدمات المطابقة: ${n} من أصل ${CAT.length}`, none: q => `لا نتائج لـ«${q}».`, noneTip: 'صِف العمل في النموذج أدناه وسنخبرك إن كان بإمكاننا المساعدة.', partner: 'أودّ العمل معكم كمتعهد أو مورّد.', tr0: 'اختر واحداً', co: 'الشركة', trade: 'الاختصاص', jobs: 'الأعمال التي أتولّاها', areas: 'المناطق', about: 'عن عملي' }
 };
 const CAT = [{"id":"construction","n":{"en":"Construction & Renovation","ar":"البناء والترميم"},"s":{"en":"New builds, full renovations, extensions and finishing, for homes and commercial buildings.","ar":"بناء جديد وترميم كامل وتوسعات وتشطيبات، للمنازل والمباني التجارية."},"note":null,"lead":null,"g":[{"h":null,"it":[{"en":"Residential and commercial construction","ar":"بناء سكني وتجاري"},{"en":"Complete building renovations","ar":"ترميم كامل للمباني"},{"en":"Extensions and additional floors","ar":"توسعات وإضافة طوابق"},{"en":"Interior and exterior finishing","ar":"تشطيبات داخلية وخارجية"},{"en":"Painting, plastering and tiling","ar":"دهان وتلييس وتبليط"},{"en":"Roofing and waterproofing","ar":"أعمال الأسطح والعزل المائي"},{"en":"Swimming pools","ar":"المسابح"},{"en":"Masonry and concrete works","ar":"أعمال الحجر والباطون"}]}]},{"id":"engineering","n":{"en":"Engineering Solutions","ar":"الحلول الهندسية"},"s":{"en":"Architectural, structural, civil, mechanical and electrical engineering, with project management through to permits.","ar":"هندسة معمارية وإنشائية ومدنية وميكانيكية وكهربائية، مع إدارة المشاريع وصولاً إلى التراخيص."},"note":{"en":"Engineering services and official technical sign-offs will be provided by appropriately qualified and licensed professionals.","ar":"تُقدَّم الخدمات الهندسية والتواقيع الفنية الرسمية من قِبل مهنيين مؤهّلين ومرخّصين أصولاً."},"lead":null,"g":[{"h":{"en":"Architectural engineering","ar":"الهندسة المعمارية"},"it":[{"en":"Architectural design and drawings","ar":"التصميم المعماري والمخططات"},{"en":"Residential and commercial layouts","ar":"توزيع المساحات السكنية والتجارية"},{"en":"Interior and exterior design","ar":"التصميم الداخلي والخارجي"},{"en":"3D architectural visualisation","ar":"تصوير معماري ثلاثي الأبعاد"}]},{"h":{"en":"Structural engineering","ar":"الهندسة الإنشائية"},"it":[{"en":"Structural calculations and designs","ar":"الحسابات والتصاميم الإنشائية"},{"en":"Foundations and concrete structures","ar":"الأساسات ومنشآت الباطون"},{"en":"Steel structures","ar":"المنشآت الحديدية"},{"en":"Structural inspections and assessments","ar":"الكشف والتقييم الإنشائي"}]},{"h":{"en":"Civil engineering","ar":"الهندسة المدنية"},"it":[{"en":"Infrastructure and road design","ar":"تصميم البنى التحتية والطرقات"},{"en":"Retaining wall and drainage design","ar":"تصميم جدران الدعم وتصريف المياه"}]},{"h":{"en":"Mechanical engineering","ar":"الهندسة الميكانيكية"},"it":[{"en":"HVAC systems: heating, cooling and ventilation","ar":"أنظمة التدفئة والتبريد والتهوئة"},{"en":"Pumps and water systems","ar":"المضخات وأنظمة المياه"}]},{"h":{"en":"Electrical engineering","ar":"الهندسة الكهربائية"},"it":[{"en":"Electrical installations","ar":"التمديدات الكهربائية"},{"en":"Lighting and distribution systems","ar":"أنظمة الإنارة والتوزيع"},{"en":"Generators and backup systems","ar":"المولّدات وأنظمة الطاقة الاحتياطية"},{"en":"Solar electrical engineering","ar":"الهندسة الكهربائية للطاقة الشمسية"}]},{"h":{"en":"Technical and project management","ar":"الإدارة الفنية وإدارة المشاريع"},"it":[{"en":"Technical studies","ar":"الدراسات الفنية"},{"en":"Quantity surveying","ar":"حساب الكميات"},{"en":"Cost estimation","ar":"تقدير الكلفة"},{"en":"Site supervision","ar":"الإشراف على المواقع"},{"en":"Quality control","ar":"مراقبة الجودة"},{"en":"Project management","ar":"إدارة المشاريع"},{"en":"Permit and approval coordination","ar":"متابعة التراخيص والموافقات"}]}]},{"id":"prefab","n":{"en":"Prefabricated Houses, Chalets & Modular Buildings","ar":"البيوت الجاهزة والشاليهات والمباني المسبقة الصنع"},"s":{"en":"Prefab houses, chalets, offices and modular buildings, turnkey from foundations to handover.","ar":"بيوت جاهزة وشاليهات ومكاتب ومبانٍ مسبقة الصنع، تسليم مفتاح من الأساسات حتى الاستلام."},"note":{"en":"Prime Facilities coordinates the manufacturers, engineering, transportation, installation and final handover.","ar":"تتولّى برايم لإدارة المرافق التنسيق مع المصنّعين وأعمال الهندسة والنقل والتركيب حتى التسليم النهائي."},"lead":null,"g":[{"h":null,"it":[{"en":"Prefabricated houses","ar":"بيوت جاهزة"},{"en":"Mountain and countryside chalets","ar":"شاليهات في الجبل والريف"},{"en":"Modular homes and villas","ar":"منازل وفلل بنظام الوحدات"},{"en":"Expandable buildings","ar":"مبانٍ قابلة للتوسعة"},{"en":"Prefabricated offices","ar":"مكاتب جاهزة"},{"en":"Commercial and industrial structures","ar":"منشآت تجارية وصناعية"},{"en":"Custom-designed modular buildings","ar":"مبانٍ بنظام الوحدات بتصميم خاص"},{"en":"Turnkey delivery: foundations, transport, installation and finishing","ar":"تسليم مفتاح: الأساسات والنقل والتركيب والتشطيبات"}]}]},{"id":"maintenance","n":{"en":"Building Maintenance","ar":"صيانة المباني"},"s":{"en":"Planned and emergency maintenance for electrics, plumbing, HVAC, generators and roofs.","ar":"صيانة دورية وطارئة للكهرباء والسباكة والتكييف والمولّدات والأسطح."},"note":null,"lead":null,"g":[{"h":null,"it":[{"en":"Electrical maintenance","ar":"صيانة كهربائية"},{"en":"Plumbing and water systems","ar":"السباكة وأنظمة المياه"},{"en":"Heating, cooling and HVAC maintenance","ar":"صيانة التدفئة والتبريد وأنظمة التكييف والتهوئة"},{"en":"Generator maintenance","ar":"صيانة المولّدات"},{"en":"Waterproofing","ar":"العزل المائي"},{"en":"Roof repairs","ar":"تصليح الأسطح"},{"en":"Painting and general repairs","ar":"دهان وتصليحات عامة"},{"en":"Preventive maintenance","ar":"صيانة وقائية"},{"en":"Emergency maintenance coordination","ar":"تنسيق الصيانة الطارئة"}]}]},{"id":"fm","n":{"en":"Facilities Management","ar":"إدارة المرافق"},"s":{"en":"Day-to-day running of residential and commercial properties, including annual agreements.","ar":"إدارة يومية للعقارات السكنية والتجارية، بما في ذلك اتفاقيات سنوية."},"note":null,"lead":null,"g":[{"h":null,"it":[{"en":"Residential building management","ar":"إدارة المباني السكنية"},{"en":"Commercial property management","ar":"إدارة العقارات التجارية"},{"en":"Office and business facilities","ar":"مرافق المكاتب والشركات"},{"en":"Common-area maintenance","ar":"صيانة الأقسام المشتركة"},{"en":"Annual and technical maintenance contracts","ar":"عقود صيانة سنوية وفنية"},{"en":"Cleaning coordination","ar":"تنسيق أعمال التنظيف"},{"en":"Security service coordination","ar":"تنسيق خدمات الحراسة"},{"en":"Landscaping maintenance","ar":"صيانة المساحات الخضراء"},{"en":"Property inspection and reporting","ar":"الكشف على العقارات وإعداد التقارير"}]}]},{"id":"gardens","n":{"en":"Gardens & Landscaping","ar":"الحدائق وتنسيقها"},"s":{"en":"Garden design, irrigation, planting and outdoor structures, then regular upkeep.","ar":"تصميم الحدائق والريّ والزراعة والمنشآت الخارجية، ثم صيانتها بانتظام."},"note":null,"lead":null,"g":[{"h":null,"it":[{"en":"Garden design","ar":"تصميم الحدائق"},{"en":"Garden renovation","ar":"تجديد الحدائق"},{"en":"Landscaping","ar":"تنسيق المساحات الخارجية"},{"en":"Irrigation systems","ar":"أنظمة الريّ"},{"en":"Tree planting","ar":"زراعة الأشجار"},{"en":"Tree trimming and pruning","ar":"تقليم الأشجار وتشذيبها"},{"en":"Lawn installation and maintenance","ar":"تركيب العشب وصيانته"},{"en":"Outdoor lighting","ar":"الإنارة الخارجية"},{"en":"Pergolas and outdoor structures","ar":"العرائش والمنشآت الخارجية"},{"en":"Swimming pool surroundings","ar":"محيط المسابح"},{"en":"Regular garden maintenance","ar":"صيانة دورية للحدائق"}]}]},{"id":"solar","n":{"en":"Solar Energy Solutions","ar":"حلول الطاقة الشمسية"},"s":{"en":"Solar power and water heating for homes and businesses, designed, sized and maintained.","ar":"طاقة شمسية وتسخين مياه للمنازل والمؤسسات، بالتصميم وتحديد القدرة والصيانة."},"note":{"en":"We work with approved solar suppliers and installers.","ar":"نعمل مع مورّدين ومركّبين معتمدين للطاقة الشمسية."},"lead":null,"g":[{"h":null,"it":[{"en":"Residential solar systems","ar":"أنظمة شمسية سكنية"},{"en":"Commercial solar systems","ar":"أنظمة شمسية تجارية"},{"en":"Solar panels","ar":"ألواح شمسية"},{"en":"Batteries and storage","ar":"بطاريات وتخزين الطاقة"},{"en":"Inverters","ar":"محوّلات (إنفرتر)"},{"en":"Solar water heating","ar":"تسخين المياه بالطاقة الشمسية"},{"en":"System design and sizing","ar":"تصميم الأنظمة وتحديد قدرتها"},{"en":"Installation coordination","ar":"تنسيق التركيب"},{"en":"Maintenance and technical support","ar":"الصيانة والدعم الفني"}]}]},{"id":"civil","n":{"en":"Roads, Civil Works & Earthworks","ar":"الطرقات والأعمال المدنية والحفريات"},"s":{"en":"Roads, drainage, retaining walls and infrastructure, plus excavation, levelling and site preparation, for public and private projects.","ar":"طرقات وتصريف وجدران دعم وبنى تحتية، إلى جانب الحفر والتسوية وتجهيز المواقع، لمشاريع عامة وخاصة."},"note":null,"lead":null,"g":[{"h":{"en":"Roads and civil works","ar":"الطرقات والأعمال المدنية"},"it":[{"en":"Road construction","ar":"إنشاء الطرقات"},{"en":"Road rehabilitation","ar":"إعادة تأهيل الطرقات"},{"en":"Asphalt paving","ar":"التزفيت"},{"en":"Concrete roads","ar":"طرقات من الباطون"},{"en":"Retaining walls","ar":"جدران الدعم"},{"en":"Drainage systems","ar":"أنظمة تصريف المياه"},{"en":"Infrastructure works","ar":"أعمال البنى التحتية"},{"en":"Public and private road projects","ar":"مشاريع طرقات عامة وخاصة"},{"en":"Land development","ar":"تطوير الأراضي"}]},{"h":{"en":"Excavation and earthworks","ar":"الحفريات وأعمال الأتربة"},"it":[{"en":"Land excavation","ar":"حفر الأراضي"},{"en":"Building foundations","ar":"أساسات المباني"},{"en":"Earthmoving","ar":"نقل الأتربة"},{"en":"Demolition coordination","ar":"تنسيق أعمال الهدم"},{"en":"Rock breaking","ar":"تكسير الصخور"},{"en":"Land levelling","ar":"تسوية الأراضي"},{"en":"Backfilling","ar":"الردم"},{"en":"Soil removal","ar":"إزالة التربة"},{"en":"Site preparation","ar":"تجهيز المواقع"}]}]},{"id":"materials","n":{"en":"Building Materials & Supply","ar":"مواد البناء والتوريد"},"s":{"en":"Steel, cement, blocks, ready-mix concrete, aggregates and finishing supplies, delivered to site.","ar":"حديد وإسمنت وبلوك وباطون جاهز ورمل وبحص ولوازم تشطيب، تُسلَّم إلى الموقع."},"note":null,"lead":{"en":"Supply and delivery of:","ar":"توريد وتسليم:"},"g":[{"h":null,"it":[{"en":"Steel and reinforcement bars","ar":"الحديد وقضبان التسليح"},{"en":"Cement","ar":"الإسمنت"},{"en":"Concrete blocks","ar":"حجارة البلوك"},{"en":"Ready-mix concrete","ar":"الباطون الجاهز"},{"en":"Sand and aggregates","ar":"الرمل والبحص"},{"en":"Insulation materials","ar":"مواد العزل"},{"en":"Building and finishing supplies","ar":"لوازم البناء والتشطيب"}]}]},{"id":"transport","n":{"en":"Transportation & Equipment","ar":"النقل والمعدات"},"s":{"en":"Trucks, site logistics, heavy-equipment transport and machinery hire.","ar":"شاحنات وخدمات لوجستية للمواقع ونقل معدات ثقيلة واستئجار آليات."},"note":null,"lead":null,"g":[{"h":null,"it":[{"en":"Pickup truck supply","ar":"تأمين شاحنات بيك أب"},{"en":"Truck transportation","ar":"النقل بالشاحنات"},{"en":"Heavy equipment transportation","ar":"نقل المعدات الثقيلة"},{"en":"Excavator and machinery rental coordination","ar":"تنسيق استئجار الحفّارات والآليات"},{"en":"Site delivery and logistics","ar":"التوصيل إلى المواقع والخدمات اللوجستية"}]}]}];
+const TRADES = [['elec', 'Electrical', 'الكهرباء'], ['plumb', 'Plumbing and HVAC', 'السباكة والتكييف'], ['gen', 'Generators', 'المولّدات'], ['finish', 'Plastering, painting and tiling', 'التلييس والدهان والتبليط'], ['wp', 'Waterproofing and roofing', 'العزل المائي والأسطح'], ['solar', 'Solar installation', 'تركيب الأنظمة الشمسية'], ['garden', 'Landscaping and irrigation', 'تنسيق الحدائق والريّ'], ['eng', 'Engineering or design', 'الهندسة أو التصميم'], ['earth', 'Earthworks and heavy equipment', 'الحفريات والمعدات الثقيلة'], ['trans', 'Trucks and transport', 'الشاحنات والنقل'], ['supply', 'Building materials supply', 'توريد مواد البناء'], ['other', 'Something else', 'اختصاص آخر']];
 const AREAS = [['beirut', 'Beirut', 'بيروت'], ['ml', 'Mount Lebanon', 'جبل لبنان'], ['north', 'North', 'الشمال'], ['akkar', 'Akkar', 'عكار'], ['bekaa', 'Bekaa', 'البقاع'], ['bh', 'Baalbek-Hermel', 'بعلبك الهرمل'], ['south', 'South', 'الجنوب'], ['nab', 'Nabatieh', 'النبطية']];
 // map positions: lat, lon, label side (w/e). Governorates are pinned at their main town.
 const AREA_LL = { beirut: [33.893, 35.502, 'w'], ml: [33.93, 35.68, 'e'], north: [34.43, 35.84, 'w'], akkar: [34.545, 36.08, 'e'], bekaa: [33.85, 35.9, 'e'], bh: [34.006, 36.21, 'e'], south: [33.56, 35.37, 'w'], nab: [33.378, 35.484, 'e'] };
@@ -554,7 +676,7 @@ UI.en.hero = {
   group: 'Parts of the street. Choose one to see which service covers it.',
   steps: ['Reported', 'Booked', 'Signed off'],
   story: [['Bathroom leak, 2nd floor', 'Reported on WhatsApp at 09:12'], ['Plumber and plasterer booked', 'Your project lead coordinates both'], ['Fixed, replastered, signed off', 'Photos sent to the owner on WhatsApp']],
-  hint: 'Tap any part of the street', hintF: 'Select any part of the street', replay: 'Replay the job', see: 'See what’s included',
+  hint: 'Tap any part of the street', hintF: 'Select any part of the street', replay: 'Replay the job', see: 'See the service', live: 'In progress', closed: 'Closed',
   parts: { construction: 'Building under construction', engineering: 'Site survey', prefab: 'Prefab chalet', maintenance: 'Leak, tanks and generator', fm: 'Entrance and common areas', gardens: 'Garden and pool', solar: 'Solar panels', civil: 'Road and excavation', materials: 'Blocks and steel', transport: 'Flatbed truck' },
   lines: { construction: 'New builds, extensions and additional floors, through to finishing.', engineering: 'Structural design, inspections, site supervision and permits.', prefab: 'Chalets and modular buildings, turnkey from foundations to finishing.', maintenance: 'Plumbing, electrics, waterproofing and generators, planned or urgent.', fm: 'Common areas, cleaning and security coordination, on an annual contract.', gardens: 'Garden design, irrigation, trees, pools and outdoor lighting.', solar: 'Panels, inverters and batteries, sized for the building and maintained.', civil: 'Excavation, roads, drainage and retaining walls.', materials: 'Steel, cement, blocks and ready-mix, delivered to site.', transport: 'Trucks and heavy-equipment transport, plus machinery hire.' }
 };
@@ -562,62 +684,38 @@ UI.ar.hero = {
   group: 'أجزاء الشارع. اختر جزءاً لتعرف الخدمة المسؤولة عنه.',
   steps: ['البلاغ', 'التكليف', 'التسليم'],
   story: [['تسرّب في الحمّام، الطابق الثاني', 'وصل البلاغ على واتساب الساعة 09:12'], ['تكليف سبّاك وفنّي تلييس', 'مسؤول مشروعك ينسّق بينهما'], ['تم الإصلاح والتلييس والتسليم', 'أُرسلت الصور إلى المالك على واتساب']],
-  hint: 'اضغط على أي جزء من الشارع', hintF: 'اختر أي جزء من الشارع', replay: 'أعد عرض العمل', see: 'ما تشمله الخدمة',
+  hint: 'اضغط على أي جزء من الشارع', hintF: 'اختر أي جزء من الشارع', replay: 'أعد عرض العمل', see: 'تفاصيل الخدمة', live: 'قيد التنفيذ', closed: 'مُغلق',
   parts: { construction: 'مبنى قيد الإنشاء', engineering: 'مسح الموقع', prefab: 'شاليه جاهز', maintenance: 'التسرّب والخزانات والمولّد', fm: 'المدخل والمساحات المشتركة', gardens: 'الحديقة والمسبح', solar: 'الألواح الشمسية', civil: 'الطريق والحفريات', materials: 'بلوك وحديد', transport: 'شاحنة نقل' },
   lines: { construction: 'أبنية جديدة وتوسعات وطوابق إضافية حتى التشطيب.', engineering: 'تصميم إنشائي وكشوفات وإشراف على الموقع ورخص.', prefab: 'شاليهات ومبانٍ مسبقة الصنع، تسليم مفتاح من الأساسات حتى التشطيب.', maintenance: 'سباكة وكهرباء وعزل ومولّدات، صيانة دورية أو طارئة.', fm: 'المساحات المشتركة وتنسيق التنظيف والحراسة، بعقد سنوي.', gardens: 'تصميم حدائق وري وأشجار ومسابح وإنارة خارجية.', solar: 'ألواح وعاكسات وبطاريات بقدرة تناسب المبنى، مع الصيانة.', civil: 'حفريات وطرقات وتصريف مياه وجدران دعم.', materials: 'حديد وإسمنت وبلوك وباطون جاهز، تُسلَّم إلى الموقع.', transport: 'شاحنات ونقل معدات ثقيلة واستئجار آليات.' }
 };
 let lang = H.lang === 'ar' ? 'ar' : 'en';
 
 const norm = t => t.toLowerCase().normalize('NFKD').replace(/[̀-ًͯ-ٰٟـ]/g, '').replace(/[إأآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').trim();
-const openSet = new Set(['construction']);
-const chev = '<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
 let q = '', qRaw = '';
 function matchSvc(s) {
   if (q.length < 2) return null;
   const head = norm(`${s.n.en} ${s.n.ar} ${s.s.en} ${s.s.ar}`).includes(q);
-  const hits = new Set(); let k = 0;
-  s.g.forEach(g => { const gh = g.h && norm(`${g.h.en} ${g.h.ar}`).includes(q); g.it.forEach(it => { if (gh || norm(`${it.en} ${it.ar}`).includes(q)) hits.add(k); k++; }); });
-  return head || hits.size ? hits : false;
+  const hits = [];
+  s.g.forEach(g => { const gh = g.h && norm(`${g.h.en} ${g.h.ar}`).includes(q); g.it.forEach(it => { if (gh || norm(`${it.en} ${it.ar}`).includes(q)) hits.push(it); }); });
+  return head || hits.length ? hits : false;
 }
+const ARW = '<svg width="18" height="18" aria-hidden="true"><use href="#arw"/></svg>';
 function renderCat() {
   const u = UI[lang]; let n = 0;
   $('#cat').innerHTML = CAT.map(s => {
     const m = matchSvc(s);
     if (m === false) return '';
     n++;
-    let k = 0;
-    const groups = s.g.map(g => `<div class="gp">${g.h ? `<h4>${esc(g.h[lang])}</h4>` : ''}<ul class="its">${g.it.map(it => `<li${m && m.has(k++) ? ' class="hit"' : ''}>${esc(it[lang])}</li>`).join('')}</ul></div>`).join('');
-    return `<details class="svc" id="svc-${s.id}" data-id="${s.id}"${m || openSet.has(s.id) ? ' open' : ''}><summary><img class="sth" src="/assets/p/${s.id}.webp" width="400" height="300" loading="lazy" decoding="async" alt=""><h3>${esc(s.n[lang])}</h3><span class="sd">${esc(s.s[lang])}</span>${chev}</summary><div class="pan"><div class="body">${s.lead ? `<p class="lead2">${esc(s.lead[lang])}</p>` : ''}<div${s.g.length > 1 ? ' class="gps"' : ''}>${groups}</div></div><div class="side"><a class="btn ln sm" href="#contact" data-svc="${s.id}">${esc(u.req)}</a>${s.note ? `<p class="snote">${esc(s.note[lang])}</p>` : ''}</div></div></details>`;
+    const hit = m && m.length ? `<span class="hit">${esc(u.inc)} <b>${m.slice(0, 2).map(it => esc(it[lang])).join(lang === 'ar' ? '، ' : ', ')}</b></span>` : '';
+    return `<li><a class="sc" href="/services/${s.id}/"><span class="sci"><img src="/assets/p/${s.id}.webp" width="400" height="300" loading="lazy" decoding="async" alt=""></span><h3>${esc(s.n[lang])}</h3><p>${esc(s.s[lang])}</p>${hit}<span class="more">${esc(u.more)}${ARW}</span></a></li>`;
   }).join('');
   const searching = q.length >= 2;
   $('#cnt').textContent = searching && n ? u.count(n) : '';
   $('#none').hidden = !(searching && !n);
   if (searching && !n) $('#none').innerHTML = `${esc(u.none(qRaw))} <a href="#contact">${esc(u.noneTip)}</a>`;
-  $('#all').hidden = searching;
-  setAllLabel();
 }
-function setAllLabel() {
-  const d = [...$$('#cat details')];
-  $('#all').textContent = d.length && d.every(x => x.open) ? UI[lang].closeAll : UI[lang].openAll;
-}
-$('#cat').addEventListener('toggle', e => {
-  const d = e.target.closest('details'); if (!d || q.length >= 2) return;
-  if (d.open) openSet.add(d.dataset.id); else openSet.delete(d.dataset.id);
-  setAllLabel();
-}, true);
-$('#all').addEventListener('click', () => {
-  const d = [...$$('#cat details')], open = !d.every(x => x.open);
-  d.forEach(x => { x.open = open; if (open) openSet.add(x.dataset.id); else openSet.delete(x.dataset.id); });
-  setAllLabel();
-});
 let ft;
 $('#f-find').addEventListener('input', e => { clearTimeout(ft); ft = setTimeout(() => { qRaw = e.target.value.trim(); q = norm(qRaw); renderCat(); }, 120); });
-document.addEventListener('click', e => {
-  const a = e.target.closest('[data-open]'); if (!a) return;
-  openSet.add(a.dataset.open);
-  if (q) { q = qRaw = ''; $('#f-find').value = ''; renderCat(); }
-  const d = document.getElementById('svc-' + a.dataset.open); if (d) d.open = true;
-});
 
 function renderLists() {
   const L = lang === 'ar' ? 2 : 1, u = UI[lang];
@@ -630,6 +728,12 @@ function renderLists() {
   svcSel.innerHTML = `<option value="">${esc(u.svc0)}</option>` + CAT.map(s => `<option value="${s.id}">${esc(s.n[lang])}</option>`).join('') + `<option value="other">${esc(u.other)}</option>`;
   areaSel.innerHTML = `<option value="">${esc(u.area0)}</option>` + AREAS.map(a => `<option value="${a[0]}">${esc(a[L])}</option>`).join('');
   svcSel.value = sv; areaSel.value = av;
+  const trSel = $('#a-tr'), tv = trSel.value, on = new Set([...$$('#a-ar input:checked')].map(x => x.value));
+  trSel.innerHTML = `<option value="">${esc(u.tr0)}</option>` + TRADES.map(t => `<option value="${t[0]}">${esc(t[L])}</option>`).join('');
+  trSel.value = tv;
+  const sOn = new Set([...$$('#a-sv input:checked')].map(x => x.value));
+  $('#a-sv').innerHTML = CAT.map(c => `<label><input type="checkbox" name="jobs" value="${c.id}"${sOn.has(c.id) ? ' checked' : ''}><span>${esc(c.n[lang])}</span></label>`).join('');
+  $('#a-ar').innerHTML = AREAS.map(a => `<label><input type="checkbox" name="areas" value="${a[0]}"${on.has(a[0]) ? ' checked' : ''}><span>${esc(a[L])}</span></label>`).join('');
 }
 
 function setLang(l) {
@@ -640,18 +744,18 @@ function setLang(l) {
   $$('[data-ta]').forEach(el => { const [a, k] = el.dataset.ta.split('|'); if (D[k] != null) el.setAttribute(a, D[k]); });
   langBtn.textContent = u.toggle; langBtn.lang = u.toggleLang;
   document.title = u.title;
-  out.hidden = true;
+  out.hidden = true; $('#aout').hidden = true;
   renderLists();
   setPhones();
   try { localStorage.setItem('pf-lang', l); } catch (e) {}
   if (window.ScrollTrigger) ScrollTrigger.refresh();
+  if (window.__pfNav) window.__pfNav.refresh();
 }
 
 function setPhones() {
   $$('[data-phone]').forEach(e => { e.textContent = CFG.phone || '+961 XX XXX XXX'; });
   $$('[data-tel]').forEach(a => { if (CFG.phone) a.href = 'tel:' + CFG.phone.replace(/\s/g, ''); });
   $$('[data-wa]').forEach(a => { if (CFG.wa) { a.href = 'https://wa.me/' + CFG.wa; a.target = '_blank'; a.rel = 'noopener'; } });
-  document.getElementById('ptwa').href = 'https://wa.me/' + (CFG.wa || '') + '?text=' + encodeURIComponent(UI[lang].partner);
 }
 
 // ---- hero: the street model, its hotspots and the job story
@@ -697,12 +801,12 @@ function renderJob() {
   if (HERO.part) {
     const id = HERO.part, c = CAT.find(x => x.id === id);
     job.className = 'job is-part';
-    job.innerHTML = `<p class="jk">${esc(u.parts[id])}</p><b>${esc(c.n[lang])}</b><small>${esc(u.lines[id])}</small><div class="jac"><a class="jl" href="#svc-${id}" data-open="${id}">${esc(u.see)}</a><button type="button" class="jx" data-act="replay">${esc(u.replay)}</button></div>`;
+    job.innerHTML = `<div class="jbd"><p class="jk">${esc(u.parts[id])}</p><b>${esc(c.n[lang])}</b><small>${esc(u.lines[id])}</small></div><div class="jac"><a class="jl" href="/services/${id}/">${esc(u.see)}<svg width="16" height="16" aria-hidden="true" class="fl-rtl"><use href="#arw"/></svg></a><button type="button" class="jx" data-act="replay">${esc(u.replay)}</button></div>`;
     return;
   }
   const st = Math.max(0, HERO.stage);
   job.className = HERO.done ? 'job is-done' : 'job';
-  job.innerHTML = `<ol class="jst">${u.steps.map((t, i) => `<li class="${i < st ? 'dn' : i === st ? 'on' : ''}"${i === st ? ' aria-current="step"' : ''}>${esc(t)}</li>`).join('')}</ol><b>${esc(u.story[st][0])}</b><small>${esc(u.story[st][1])}</small>` +
+  job.innerHTML = `<div class="jtop"><span class="lv"><i aria-hidden="true"></i>${esc(HERO.done ? u.closed : u.live)}</span></div><ol class="jst" style="--f:${st / 2}">${u.steps.map((t, i) => `<li class="${i < st || (HERO.done && i === st) ? 'dn' : i === st ? 'on' : ''}"${i === st ? ' aria-current="step"' : ''}><span class="nd" aria-hidden="true">${i < st || (HERO.done && i === st) ? '&#10003;' : i + 1}</span>${esc(t)}</li>`).join('')}</ol><div class="jbd"><b>${esc(u.story[st][0])}</b><small>${esc(u.story[st][1])}</small></div>` +
     (HERO.done ? `<div class="jac"><span class="jh">${esc(fineP ? u.hintF : u.hint)}</span><button type="button" class="jx" data-act="replay">${esc(u.replay)}</button></div>` : '');
 }
 function placePins(a) {
@@ -811,26 +915,47 @@ if (want3d && !STILL_MODE) {
 
 langBtn.addEventListener('click', () => setLang(lang === 'ar' ? 'en' : 'ar'));
 if (lang === 'ar') setLang('ar'); else { renderLists(); setPhones(); }
+{ const pre = new URLSearchParams(location.search).get('svc'); if (pre && CAT.some(c => c.id === pre)) svcSel.value = pre; }
 
-const mb = $('.menu'), nav = $('#nav');
-const setMenu = o => { mb.setAttribute('aria-expanded', String(o)); nav.classList.toggle('open', o); };
-mb.addEventListener('click', () => setMenu(mb.getAttribute('aria-expanded') !== 'true'));
-nav.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); mb.focus(); } });
 document.addEventListener('click', e => { const a = e.target.closest('[data-svc]'); if (a) svcSel.value = a.dataset.svc; });
 
 const val = id => document.getElementById(id).value.trim();
-const label = sel => sel.value ? sel.selectedOptions[0].textContent : '';
-$('#rq').addEventListener('submit', e => {
-  e.preventDefault();
+function check(ids) {
   let first = null;
-  for (const id of ['f-name', 'f-det']) {
+  for (const id of ids) {
     const bad = !val(id);
     document.getElementById(id).setAttribute('aria-invalid', String(bad));
     document.getElementById(id + '-e').hidden = !bad;
     if (bad && !first) first = document.getElementById(id);
   }
-  if (first) { first.focus(); return; }
+  if (first) first.focus();
+  return !first;
+}
+$('#ap').addEventListener('submit', e => {
+  e.preventDefault();
+  let ok = check(['a-name', 'a-tr']);
+  for (const k of ['sv', 'ar']) {
+    const none = !$$(`#a-${k} input:checked`).length;
+    $(`#a-${k}-e`).hidden = !none;
+    if (none && ok) { $(`#a-${k} input`).focus(); ok = false; }
+  }
+  if (!ok) return;
+  // the last line keeps the stable ids (trade, services, areas) so applications can be imported into a contractor directory later
+  const u = UI[lang], tr = $('#a-tr'), sep = lang === 'ar' ? '، ' : ', ';
+  const pick = k => [...$$(`#a-${k} input:checked`)];
+  const sv = pick('sv'), ar = pick('ar');
+  const t = [u.hello, u.partner, u.name(val('a-name')), val('a-co') && `${u.co}: ${val('a-co')}`, `${u.trade}: ${tr.selectedOptions[0].textContent}`,
+    `${u.jobs}: ${sv.map(x => x.nextElementSibling.textContent).join(sep)}`, `${u.areas}: ${ar.map(x => x.nextElementSibling.textContent).join(sep)}`,
+    val('a-det') && `${u.about}: ${val('a-det')}`].filter(Boolean).join('\n') +
+    `\n\nref: trade=${tr.value}; jobs=${sv.map(x => x.value).join(',')}; areas=${ar.map(x => x.value).join(',')}`;
+  const m = $('#amsg'); m.textContent = t; m.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  $('#ptwa').href = 'https://wa.me/' + (CFG.wa || '') + '?text=' + encodeURIComponent(t);
+  $('#aout').hidden = false; $('#aout').scrollIntoView({ block: 'nearest' });
+});
+const label = sel => sel.value ? sel.selectedOptions[0].textContent : '';
+$('#rq').addEventListener('submit', e => {
+  e.preventDefault();
+  if (!check(['f-name', 'f-det'])) return;
   const u = UI[lang];
   const t = [u.hello, u.name(val('f-name')),
     label(svcSel) && `${u.svc}: ${label(svcSel)}`, label(areaSel) && `${u.area}: ${label(areaSel)}`,
@@ -847,6 +972,13 @@ $('#cp').addEventListener('click', async () => {
   catch (e) { cps.textContent = UI[lang].blocked; }
 });
 
+// hero panel: progress 0 at the top, 1 once 55% of the hero has scrolled past
+if (!reduce) {
+  const heroEl = $('.hero'); let hr = 0;
+  const hpaint = () => { hr = 0; const p = Math.min(1, Math.max(0, scrollY / (heroEl.offsetHeight * .55))); heroEl.style.setProperty('--hp', (p * p * (3 - 2 * p)).toFixed(3)); };
+  addEventListener('scroll', () => { if (!hr) hr = requestAnimationFrame(hpaint); }, { passive: true });
+  hpaint();
+}
 const wait = ms => new Promise(r => setTimeout(r, ms));
 const STILL = (location.search.match(/[?&]still=(d|m)/) || [])[1];
 const fontsP = Promise.race([document.fonts ? document.fonts.ready : null, wait(700)]);
@@ -912,10 +1044,18 @@ if (STILL) {
     fontsP.then(() => Promise.race([sceneP.catch(() => null), wait(500).then(() => null)])).then(run, () => run(null));
     if (window.ScrollTrigger) {
       gsap.registerPlugin(ScrollTrigger);
-      gsap.matchMedia().add('(min-width: 761px)', () => {
-        gsap.fromTo('#trk', { '--p': 0 }, { '--p': 1, ease: 'none', scrollTrigger: { trigger: '#trk', start: 'top 80%', end: 'bottom 45%', scrub: 1.2 } });
+      const sts = $('#sts'), stl = [...sts.children], msgs = [...$$('#thr .msgs li')], STEP = [0, 0, 1, 2, 2];
+      sts.classList.add('pend');
+      gsap.set(msgs, { display: 'none', autoAlpha: 0, y: 6 });
+      const mark = k => stl.forEach((li, i) => { li.classList.toggle('dn', i < k); li.classList.toggle('on', i === k); });
+      const ht = gsap.timeline({ paused: true });
+      msgs.forEach((m, i) => {
+        ht.add(() => { if (i === 0 || STEP[i] !== STEP[i - 1]) mark(STEP[i]); }, i * 1.1)
+          .set(m, { display: '' }, i * 1.1 + .1)
+          .to(m, { autoAlpha: 1, y: 0, duration: .6, ease: 'power1.out' }, i * 1.1 + .15);
       });
-      gsap.from('#thr .msgs li', { autoAlpha: 0, y: 4, duration: .6, stagger: .3, ease: 'power1.out', scrollTrigger: { trigger: '#thr', start: 'top 70%', once: true } });
+      ht.add(() => { stl.forEach(li => { li.classList.remove('on'); li.classList.add('dn'); }); }, '+=.8');
+      ScrollTrigger.create({ trigger: '#thr', start: 'top 70%', once: true, onEnter: () => ht.play() });
     }
   } catch (err) { H.classList.remove('anim'); playStory(); }
 } else {
