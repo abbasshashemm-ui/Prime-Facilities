@@ -110,7 +110,7 @@ function cta() {
   return `<section class="band dk ctb ctb-s" aria-labelledby="cta-h">
 <div class="wrap ctw">
 <div>
-<h2 id="cta-h" class="cth">${bi('<span class="l">One call.</span> <span class="l">Every trade.</span> <span class="l cu-l">Fully accountable.</span>', '<span class="l">اتصال واحد.</span> <span class="l">كل الاختصاصات.</span> <span class="l cu-l">مسؤولية كاملة.</span>')}</h2>
+<h2 id="cta-h" class="cth">${bi('One call. Every trade. Fully accountable.', 'اتصال واحد. كل الاختصاصات. مسؤولية كاملة.')}</h2>
 </div>
 <div>
 ${bi('Tell us what you need and where. One person picks it up and stays with it until you sign off.', 'أخبرنا ما الذي تحتاجه وأين. شخص واحد يتسلّم طلبك ويبقى معه حتى توقيعك على التسليم.', 'p', ' class="ctp"')}
