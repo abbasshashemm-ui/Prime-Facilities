@@ -160,57 +160,13 @@ html[lang=ar] h1,html[lang=ar] h2,html[lang=ar] h3{letter-spacing:0;line-height:
 .hgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:var(--g);align-items:center}
 .htext{padding-bottom:clamp(24px,3vw,48px)}
 .hmk{display:block;width:clamp(64px,6vw,84px);height:auto;margin-bottom:28px;overflow:visible}
-.scene{position:relative;width:100%;max-width:680px;justify-self:end;display:flex;flex-direction:column;gap:12px}
+.scene{position:relative;width:100%;max-width:680px;justify-self:end}
 .stage{position:relative;aspect-ratio:4/3}
 .stage>.gl,.pst,.pst img{position:absolute;inset:0;width:100%;height:100%;display:block}
 .stage>.gl{touch-action:pan-y;-webkit-tap-highlight-color:transparent;outline:none}
 .pst img{object-fit:contain}
 .stage>.gl,.pst{-webkit-mask-image:linear-gradient(to right,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(to right,transparent,#000 6%,#000 94%,transparent)}
 .is3d .pst{opacity:0;pointer-events:none}
-.hs{position:absolute;inset:0;pointer-events:none}
-.hp{position:absolute;left:0;top:0;width:36px;height:40px;margin:-40px 0 0 -18px;padding:0;border:0;background:none;cursor:pointer;pointer-events:auto;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s;-webkit-tap-highlight-color:transparent}
-.hp::before{content:"";position:absolute;left:50%;bottom:4.5px;width:22px;height:22px;margin-left:-11px;border-radius:50% 50% 50% 0;background:var(--navy);border:2px solid #fff;box-sizing:border-box;transform:rotate(-45deg);filter:drop-shadow(0 2px 2px rgba(0,0,0,.35));transition:transform .35s cubic-bezier(.2,.7,.2,1),background-color .35s}
-.hp::after{content:"";position:absolute;left:50%;bottom:12.5px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:#fff;pointer-events:none;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
-.hp i{position:absolute;left:50%;bottom:-3px;width:10px;height:4px;margin-left:-5px;border-radius:50%;background:rgba(0,0,0,.28);pointer-events:none}
-.hs.on .hp,.hp.cur{opacity:1;visibility:visible}
-.hs.on .hp.occ:not(.sel){opacity:0;visibility:hidden}
-.hp.cur::before,.hp.sel::before{background:var(--cu)}
-.hp:hover::before,.hp.hov::before,.hp:focus-visible::before{transform:rotate(-45deg) scale(1.12)}
-.hp:focus-visible{outline:none}
-.hp:focus-visible::before{border-color:#fff;outline:3px solid rgba(255,255,255,.45);outline-offset:1px}
-.tip{position:absolute;bottom:calc(100% - 4px);left:50%;transform:translateX(-50%);padding:6px 10px;border-radius:8px;background:#fff;color:var(--navy);font:600 13px/1.2 var(--ff);white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s}
-.hp:hover .tip,.hp.hov .tip,.hp:focus-visible .tip{opacity:1}
-.job{position:relative;z-index:2;display:flex;flex-direction:column;padding:18px 20px 16px;border-radius:14px;color:#fff;font-size:14px;line-height:1.4;background:linear-gradient(180deg,rgba(23,52,98,.82),rgba(11,29,58,.82)),repeating-linear-gradient(0deg,transparent 0 23px,rgba(188,211,240,.05) 23px 24px),repeating-linear-gradient(90deg,transparent 0 23px,rgba(188,211,240,.05) 23px 24px);border:1px solid rgba(188,211,240,.3);box-shadow:0 1px 0 rgba(255,255,255,.06) inset,0 24px 48px -24px rgba(0,0,0,.6);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-.job::before,.job::after{content:"";position:absolute;width:12px;height:12px;border:1.5px solid var(--bp);pointer-events:none;opacity:.7}
-.job::before{top:-5px;inset-inline-start:-5px;border-width:1.5px 0 0 1.5px}
-.job::after{bottom:-5px;inset-inline-end:-5px;border-width:0 1.5px 1.5px 0}
-html[dir=rtl] .job::before{border-width:1.5px 1.5px 0 0}html[dir=rtl] .job::after{border-width:0 0 1.5px 1.5px}
-.jtop{display:flex;align-items:center;justify-content:flex-end;gap:12px;margin-bottom:14px;font-size:13px;color:var(--bp)}
-.jtop .lv{display:inline-flex;align-items:center;gap:8px;color:#fff;font-weight:500}
-.jtop .lv i{width:8px;height:8px;border-radius:50%;background:var(--cu);box-shadow:0 0 0 0 rgba(217,119,47,.6);animation:lv 2s cubic-bezier(.2,.7,.2,1) 3}
-.is-done .jtop .lv i{background:#7FD1A8;animation:none}
-@keyframes lv{0%{box-shadow:0 0 0 0 rgba(217,119,47,.55)}70%,100%{box-shadow:0 0 0 9px rgba(217,119,47,0)}}
-.jst{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));list-style:none;margin:0 0 16px;padding:0;font-size:13px;font-weight:500;color:rgba(188,211,240,.75)}
-.jst::before{content:"";position:absolute;top:12px;inset-inline:12px calc(33.33% - 12px);height:2px;background:rgba(188,211,240,.22)}
-.jst::after{content:"";position:absolute;top:12px;inset-inline-start:12px;height:2px;width:calc((100% - 33.33% ) * var(--f,0));background:var(--bp);transition:width 1s cubic-bezier(.2,.7,.2,1)}
-.jst li{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:8px;transition:color .35s}
-.jst li .nd{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;border:1.5px solid rgba(188,211,240,.45);background:#0e2246;color:var(--bp);font-size:12px;font-weight:600;transition:background-color .35s,border-color .35s,color .35s}
-.jst li.dn{color:var(--bp)}
-.jst li.dn .nd{background:var(--bp);border-color:var(--bp);color:var(--navy)}
-.jst li.on{color:#fff}
-.jst li.on .nd{background:var(--cu);border-color:var(--cu);color:var(--navy)}
-.jbd{padding-top:14px;border-top:1px solid rgba(188,211,240,.18)}
-.job b{display:block;font-size:20px;font-weight:600;line-height:1.25;letter-spacing:-.01em}
-.job small{display:block;font-size:14.5px;color:var(--soft);margin-top:4px}
-.jk{font-size:13px;color:var(--bp);margin-bottom:6px}
-.job.is-part .jbd{border-top:0;padding-top:0}
-.jac{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 14px;margin-top:auto;padding-top:12px}
-.jl,.jx{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0;border:0;background:none;font:600 14px var(--ff);color:#fff;text-decoration:underline;text-decoration-color:rgba(255,255,255,.4);text-decoration-thickness:1.5px;text-underline-offset:5px;cursor:pointer;transition:text-decoration-color .2s}
-.jl:hover,.jx:hover{text-decoration-color:#fff}
-.jh{font-size:13px;color:var(--bp)}
-html[lang=ar] .job{line-height:1.6}
-html[lang=ar] .jst{font-size:13.5px}
-.fly{position:absolute;left:0;top:0;z-index:3;border-radius:50%;background:var(--cu);pointer-events:none;visibility:hidden}
 .hl{font-size:clamp(36px,5vw,68px);line-height:1.02;letter-spacing:-.025em;margin-bottom:28px}
 .hl .l{display:block;overflow:hidden;padding-bottom:.06em}
 .hl .l>span{display:inline-block}
@@ -368,13 +324,12 @@ input:focus,select:focus,textarea:focus{border-color:var(--navy)}
 html[lang=ar] .hl{line-height:1.3;font-size:clamp(36px,4.8vw,66px)}
 html[lang=ar] .hl .l{padding-bottom:.12em}
 html[lang=ar] .lead,html[lang=ar] .onet>p,html[lang=ar] .head p,html[lang=ar] .svhd p,html[lang=ar] .cti>p{line-height:1.8}
-.anim #hm,.anim .hl,.anim .hero .r,.anim .pst,.anim .gl,.anim #job,.anim .hp{visibility:hidden}
+.anim #hm,.anim .hl,.anim .hero .r,.anim .pst,.anim .gl{visibility:hidden}
 @media (max-width:900px){.how2 .one{display:flex;flex-direction:column;align-items:stretch;gap:0}.how2 .onet{display:contents}.how2 .eyb,.how2 h2,.how2 .onet>p{order:0}.how2 .phone{order:1;margin:32px auto 4px}.how2 .sts{order:2}.pt3,.who,.svhd,.one,.areas,.areas.has-map,.ct,.head{grid-template-columns:minmax(0,1fr)}.ptl{position:static}.map{aspect-ratio:1/1;max-width:520px;margin-inline:auto}}
 @media (max-width:640px){.sgrid{grid-template-columns:minmax(0,1fr);gap:10px}.sc{display:grid;grid-template-columns:96px minmax(0,1fr);grid-template-rows:auto auto 1fr;gap:0 14px;padding:12px 14px 12px 0}html[dir=rtl] .sc{padding:12px 0 12px 14px}.sci{grid-row:1/4;margin:0;border:0;background:none;align-self:center}.sc h3,.sc p,.sc .hit,.sc .more{padding-inline:0}.sc h3{font-size:17px;margin:2px 0 4px}.sc p{font-size:14px;margin-bottom:8px}.sc .hit{margin:0 0 8px}.sc .more{font-size:14px}}
-@media (max-width:900px){.hero{padding-top:20px;padding-bottom:36px}.hgrid{display:flex;flex-direction:column;align-items:stretch;gap:0}.htext{display:contents}.hmk{order:0;width:32px;margin-bottom:12px}.hl{order:1;margin-bottom:14px}.scene{order:2;max-width:none;aspect-ratio:auto;display:flex;flex-direction:column;gap:8px;margin-bottom:16px}.stage{position:relative;inset:auto;aspect-ratio:3/2}.job{position:relative;width:auto;padding:12px 14px;height:172px;overflow:hidden;font-size:13px}.jtop{margin-bottom:10px}.job.is-part .jk,.job.is-part small,.job.is-done small{display:none}.job b{font-size:16px}.job small{font-size:13px}.jst{margin-bottom:10px;font-size:12px}.jst li{gap:6px}.jst li .nd{width:22px;height:22px;font-size:11px}.jst::before,.jst::after{top:10px}.jbd{padding-top:10px}.jac{padding-top:6px}.lead{order:3;margin-bottom:18px}.acts{order:4}#tag{order:5;margin-top:22px}.tip{display:none}}
+@media (max-width:900px){.hero{padding-top:20px;padding-bottom:36px}.hgrid{display:flex;flex-direction:column;align-items:stretch;gap:0}.htext{display:contents}.hmk{order:0;width:32px;margin-bottom:12px}.hl{order:1;margin-bottom:14px}.scene{order:2;max-width:none;aspect-ratio:auto;display:flex;flex-direction:column;gap:8px;margin-bottom:16px}.stage{position:relative;inset:auto;aspect-ratio:3/2}.lead{order:3;margin-bottom:18px}.acts{order:4}#tag{order:5;margin-top:22px}}
 @media (max-width:640px){.who .c3>div{padding:20px 0}.who .c3>div:first-child{padding-top:0}.who .c3>div+div::before{inset-inline:0;top:0;bottom:auto;width:auto;height:1px}.who .c3>div+div::after{top:-3px;inset-inline-start:0}.c3{gap:0}.c3,.r2,.pg{grid-template-columns:minmax(0,1fr)}.c3>div{display:grid;grid-template-columns:104px minmax(0,1fr);gap:0 16px;align-items:start}.wim{grid-row:1/3;margin:4px 0 0}.c3 h3{margin-bottom:4px}}
-@media (pointer:coarse){.is3d .hp{pointer-events:none}}
-html.still .hero::before{display:none}html.still,html.still body,html.still .hero{background:transparent!important}html.still .top,html.still .htext,html.still .job,html.still .hs,html.still .pst,html.still main>section:not(.hero),html.still footer{visibility:hidden}html.still .stage{position:fixed;left:0;top:0;width:680px;height:510px;aspect-ratio:auto}html.still-m .stage{width:360px;height:240px}
+html.still .hero::before{display:none}html.still,html.still body,html.still .hero{background:transparent!important}html.still .top,html.still .htext,html.still .pst,html.still main>section:not(.hero),html.still footer{visibility:hidden}html.still .stage{position:fixed;left:0;top:0;width:680px;height:510px;aspect-ratio:auto}html.still-m .stage{width:360px;height:240px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -417,10 +372,8 @@ html.still .hero::before{display:none}html.still,html.still body,html.still .her
 </div>
 </div>
 <div class="scene" id="scene" dir="ltr">
-<div class="job" id="job"></div>
 <div class="stage" id="stage">
 <picture class="pst"><source media="(max-width:900px)" srcset="/assets/hero-m.webp" width="1080" height="720"><img src="/assets/hero-d.webp" width="1360" height="1020" fetchpriority="high" decoding="async" data-ta="alt|sceneAl" alt="A scale model of one street: an apartment building with solar panels and water tanks, a building site with scaffolding and an excavator, a prefab chalet, a garden with a pool, and a truck and a van on the road."></picture>
-<div class="hs" id="hs" role="group"></div>
 </div>
 </div>
 </div>
@@ -658,22 +611,6 @@ $$('[data-t]').forEach(el => { EN[el.dataset.t] = el.innerHTML; });
 $$('[data-ta]').forEach(el => { const [a, k] = el.dataset.ta.split('|'); EN[k] = el.getAttribute(a); });
 
 const svcSel = $('#f-svc'), areaSel = $('#f-area'), out = $('#out'), msg = $('#msg'), cps = $('#cps'), langBtn = $('#lang');
-UI.en.hero = {
-  group: 'Parts of the street. Choose one to see which service covers it.',
-  steps: ['Reported', 'Booked', 'Signed off'],
-  story: [['Bathroom leak, 2nd floor', 'Reported on WhatsApp at 09:12'], ['Plumber and plasterer booked', 'Your project lead coordinates both'], ['Fixed, replastered, signed off', 'Photos sent to the owner on WhatsApp']],
-  hint: 'Tap any part of the street', hintF: 'Select any part of the street', replay: 'Replay the job', see: 'See the service', live: 'In progress', closed: 'Closed',
-  parts: { construction: 'Building under construction', engineering: 'Site survey', prefab: 'Prefab chalet', maintenance: 'Leak, tanks and generator', fm: 'Entrance and common areas', gardens: 'Garden and pool', solar: 'Solar panels', civil: 'Road and excavation', materials: 'Blocks and steel', transport: 'Flatbed truck' },
-  lines: { construction: 'New builds, extensions and additional floors, through to finishing.', engineering: 'Structural design, inspections, site supervision and permits.', prefab: 'Chalets and modular buildings, turnkey from foundations to finishing.', maintenance: 'Plumbing, electrics, waterproofing and generators, planned or urgent.', fm: 'Common areas, cleaning and security coordination, on an annual contract.', gardens: 'Garden design, irrigation, trees, pools and outdoor lighting.', solar: 'Panels, inverters and batteries, sized for the building and maintained.', civil: 'Excavation, roads, drainage and retaining walls.', materials: 'Steel, cement, blocks and ready-mix, delivered to site.', transport: 'Trucks and heavy-equipment transport, plus machinery hire.' }
-};
-UI.ar.hero = {
-  group: 'أجزاء الشارع. اختر جزءاً لتعرف الخدمة المسؤولة عنه.',
-  steps: ['البلاغ', 'التكليف', 'التسليم'],
-  story: [['تسرّب في الحمّام، الطابق الثاني', 'وصل البلاغ على واتساب الساعة 09:12'], ['تكليف سبّاك وفنّي تلييس', 'مسؤول مشروعك ينسّق بينهما'], ['تم الإصلاح والتلييس والتسليم', 'أُرسلت الصور إلى المالك على واتساب']],
-  hint: 'اضغط على أي جزء من الشارع', hintF: 'اختر أي جزء من الشارع', replay: 'أعد عرض العمل', see: 'تفاصيل الخدمة', live: 'قيد التنفيذ', closed: 'مُغلق',
-  parts: { construction: 'مبنى قيد الإنشاء', engineering: 'مسح الموقع', prefab: 'شاليه جاهز', maintenance: 'التسرّب والخزانات والمولّد', fm: 'المدخل والمساحات المشتركة', gardens: 'الحديقة والمسبح', solar: 'الألواح الشمسية', civil: 'الطريق والحفريات', materials: 'بلوك وحديد', transport: 'شاحنة نقل' },
-  lines: { construction: 'أبنية جديدة وتوسعات وطوابق إضافية حتى التشطيب.', engineering: 'تصميم إنشائي وكشوفات وإشراف على الموقع ورخص.', prefab: 'شاليهات ومبانٍ مسبقة الصنع، تسليم مفتاح من الأساسات حتى التشطيب.', maintenance: 'سباكة وكهرباء وعزل ومولّدات، صيانة دورية أو طارئة.', fm: 'المساحات المشتركة وتنسيق التنظيف والحراسة، بعقد سنوي.', gardens: 'تصميم حدائق وري وأشجار ومسابح وإنارة خارجية.', solar: 'ألواح وعاكسات وبطاريات بقدرة تناسب المبنى، مع الصيانة.', civil: 'حفريات وطرقات وتصريف مياه وجدران دعم.', materials: 'حديد وإسمنت وبلوك وباطون جاهز، تُسلَّم إلى الموقع.', transport: 'شاحنات ونقل معدات ثقيلة واستئجار آليات.' }
-};
 let lang = H.lang === 'ar' ? 'ar' : 'en';
 
 const norm = t => t.toLowerCase().normalize('NFKD').replace(/[̀-ًͯ-ٰٟـ]/g, '').replace(/[إأآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').trim();
@@ -706,7 +643,6 @@ $('#f-find').addEventListener('input', e => { clearTimeout(ft); ft = setTimeout(
 function renderLists() {
   const L = lang === 'ar' ? 2 : 1, u = UI[lang];
   renderCat();
-  heroText();
   $('#pins').innerHTML = AREAS.map(a => `<li data-area="${a[0]}"><span class="pt" aria-hidden="true"></span>${esc(a[L])}</li>`).join('');
   $('#mlabs').innerHTML = AREAS.filter(a => AREA_LL[a[0]]).map(a => `<span class="ml ${AREA_LL[a[0]][2]}" data-area="${a[0]}" dir="${lang === 'ar' ? 'rtl' : 'ltr'}">${esc(a[L])}</span>`).join('');
   if (window.__pfMap) window.__pfMap.invalidate();
@@ -744,114 +680,17 @@ function setPhones() {
   $$('[data-wa]').forEach(a => { if (CFG.wa) { a.href = 'https://wa.me/' + CFG.wa; a.target = '_blank'; a.rel = 'noopener'; } });
 }
 
-// ---- hero: the street model, its hotspots and the job story
+// ---- hero: the street model (no panel, no hotspots: it is there to be looked at)
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const fineP = matchMedia('(pointer: fine)').matches;
 const phoneMQ = matchMedia('(max-width: 900px)');
 // phones: touch screen with a short side under 600px. They get the 3D without shadows.
 const PHONE = matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) < 600 || /[?&]still=m/.test(location.search);
-// hotspot positions on the still image, as fractions of its box (written by tools/scene/poster.js)
-const POSE = {"d":{"solar":[0.5701,0.1929],"maintenance":[0.5476,0.4322],"fm":[0.4764,0.4732],"construction":[0.3376,0.218],"engineering":[0.2,0.3303],"civil":[0.2916,0.3524],"materials":[0.3398,0.4555],"transport":[0.1517,0.4433],"prefab":[0.7828,0.4184],"gardens":[0.8,0.5851]},"m":{"solar":[0.5715,0.1337],"maintenance":[0.5483,0.4122],"fm":[0.4747,0.4604],"construction":[0.3348,0.1715],"engineering":[0.1953,0.2992],"civil":[0.2867,0.3228],"materials":[0.335,0.4405],"transport":[0.1408,0.426],"prefab":[0.7912,0.3965],"gardens":[0.8136,0.5907]}};
-const HERO = { api: null, stage: -1, part: null, done: false, an: null, t: [] };
-const hs = $('#hs'), job = $('#job'), stage = $('#stage');
-hs.innerHTML = CAT.map(c => `<button type="button" class="hp" data-part="${c.id}" aria-pressed="false"><i aria-hidden="true"></i><span class="tip"></span></button>`).join('');
-function heroText() {
-  const u = UI[lang].hero;
-  hs.setAttribute('aria-label', u.group);
-  hs.querySelectorAll('.hp').forEach(b => {
-    const id = b.dataset.part, c = CAT.find(x => x.id === id);
-    b.setAttribute('aria-label', `${u.parts[id]}: ${c.n[lang]}`);
-    b.querySelector('.tip').textContent = u.parts[id];
-    b.querySelector('.tip').dir = lang === 'ar' ? 'rtl' : 'ltr';
-  });
-  job.dir = lang === 'ar' ? 'rtl' : 'ltr';
-  renderJob();
-  sizeCard();
-}
-function sizeCard() {
-  job.style.minHeight = '';
-  if (phoneMQ.matches) return;
-  const keep = [HERO.part, HERO.done, HERO.stage];
-  let h = 0;
-  HERO.done = true; HERO.stage = 2;
-  for (const id of [null, ...CAT.map(c => c.id)]) { HERO.part = id; renderJob(); h = Math.max(h, job.offsetHeight); }
-  [HERO.part, HERO.done, HERO.stage] = keep;
-  renderJob();
-  job.style.minHeight = h + 'px';
-}
-let sizeT;
-addEventListener('resize', () => { cancelAnimationFrame(sizeT); sizeT = requestAnimationFrame(sizeCard); });
-if (document.fonts) document.fonts.ready.then(sizeCard);
-function renderJob() {
-  const u = UI[lang].hero;
-  if (HERO.part) {
-    const id = HERO.part, c = CAT.find(x => x.id === id);
-    job.className = 'job is-part';
-    job.innerHTML = `<div class="jbd"><p class="jk">${esc(u.parts[id])}</p><b>${esc(c.n[lang])}</b><small>${esc(u.lines[id])}</small></div><div class="jac"><a class="jl" href="/services/${id}/">${esc(u.see)}<svg width="16" height="16" aria-hidden="true" class="fl-rtl"><use href="#arw"/></svg></a><button type="button" class="jx" data-act="replay">${esc(u.replay)}</button></div>`;
-    return;
-  }
-  const st = Math.max(0, HERO.stage);
-  job.className = HERO.done ? 'job is-done' : 'job';
-  job.innerHTML = `<div class="jtop"><span class="lv"><i aria-hidden="true"></i>${esc(HERO.done ? u.closed : u.live)}</span></div><ol class="jst" style="--f:${st / 2}">${u.steps.map((t, i) => `<li class="${i < st || (HERO.done && i === st) ? 'dn' : i === st ? 'on' : ''}"${i === st ? ' aria-current="step"' : ''}><span class="nd" aria-hidden="true">${i < st || (HERO.done && i === st) ? '&#10003;' : i + 1}</span>${esc(t)}</li>`).join('')}</ol><div class="jbd"><b>${esc(u.story[st][0])}</b><small>${esc(u.story[st][1])}</small></div>` +
-    (HERO.done ? `<div class="jac"><span class="jh">${esc(fineP ? u.hintF : u.hint)}</span><button type="button" class="jx" data-act="replay">${esc(u.replay)}</button></div>` : '');
-}
-function placePins(a) {
-  HERO.an = a;
-  for (const b of hs.children) {
-    const p = a[b.dataset.part]; if (!p) continue;
-    b.style.transform = `translate(${p.x.toFixed(1)}px,${p.y.toFixed(1)}px)`;
-    b.classList.toggle('occ', !!p.hid);
-  }
-}
-function placeStill() {
-  const P = POSE[phoneMQ.matches ? 'm' : 'd'], w = stage.clientWidth, h = stage.clientHeight, a = {};
-  for (const k in P) a[k] = { x: P[k][0] * w, y: P[k][1] * h, hid: false };
-  placePins(a);
-}
-function setStage(n) {
-  HERO.stage = n;
-  if (HERO.api) HERO.api.story(n, reduce);
-  hs.querySelector('[data-part=maintenance]').classList.toggle('cur', !HERO.done);
-  renderJob();
-}
-function stopStory() { HERO.t.forEach(clearTimeout); HERO.t = []; }
-function finishStory() {
-  HERO.done = true; job.setAttribute('aria-live', 'polite');
-  hs.querySelector('[data-part=maintenance]').classList.remove('cur');
-  hs.classList.add('on'); renderJob();
-}
-function playStory() {
-  stopStory(); selectPart(null, true);
-  HERO.done = false; job.removeAttribute('aria-live'); hs.classList.remove('on');
-  if (reduce) { setStage(2); finishStory(); return; }
-  setStage(0);
-  HERO.t = [setTimeout(() => setStage(1), 2600), setTimeout(() => setStage(2), 5600), setTimeout(finishStory, 6600)];
-}
-function selectPart(id, quiet) {
-  if (id && !HERO.done) { stopStory(); setStage(2); finishStory(); }
-  HERO.part = id;
-  hs.querySelectorAll('.hp').forEach(b => { const on = b.dataset.part === id; b.classList.toggle('sel', on); b.setAttribute('aria-pressed', String(on)); });
-  if (HERO.api) { HERO.api.select(id); if (id) HERO.api.turnTo(id); }
-  if (!quiet) renderJob();
-}
-hs.addEventListener('click', e => { const b = e.target.closest('.hp'); if (b) selectPart(HERO.part === b.dataset.part ? null : b.dataset.part); });
-hs.addEventListener('pointerover', e => { const b = e.target.closest('.hp'); if (b && HERO.api) HERO.api.hover(b.dataset.part); });
-hs.addEventListener('pointerout', e => { if (e.target.closest('.hp') && HERO.api) HERO.api.hover(null); });
-job.addEventListener('click', e => { if (e.target.closest('[data-act=replay]')) playStory(); });
-function onPick(id, pt) {
-  if (!id && pt && HERO.an && !fineP) {
-    let best = null, bd = 30 * 30;
-    for (const k in HERO.an) { const p = HERO.an[k]; if (p.hid) continue; const d = (p.x - pt.x) ** 2 + (p.y - pt.y) ** 2; if (d < bd) { bd = d; best = k; } }
-    id = best;
-  }
-  selectPart(id);
-}
-function onHover(id) { hs.querySelectorAll('.hp').forEach(b => b.classList.toggle('hov', b.dataset.part === id)); }
-function mount3d(m, intro) {
-  const api = m.createScene(stage, { gsap: window.gsap, calm: reduce, frame: () => ({ margin: phoneMQ.matches ? .95 : .92, lift: 0 }), still: /[?&]still\b/.test(location.search), onFrame: placePins, onPick, onHover, onLost: () => { stage.classList.remove('is3d'); HERO.api = null; placeStill(); } });
+const HERO = { api: null };
+const stage = $('#stage');
+function mount3d(m) {
+  const api = m.createScene(stage, { gsap: window.gsap, calm: reduce, frame: () => ({ margin: phoneMQ.matches ? .95 : .92, lift: 0 }), still: /[?&]still\b/.test(location.search), onLost: () => { stage.classList.remove('is3d'); HERO.api = null; } });
   HERO.api = api;
-  api.story(Math.max(0, HERO.stage), true);
-  if (HERO.part) api.select(HERO.part);
+  api.story(2, true);
   stage.classList.add('is3d');
   return api;
 }
@@ -860,8 +699,6 @@ const STILL_MODE = /[?&]still=/.test(location.search);
 const want3d = !(navigator.connection && navigator.connection.saveData) && (navigator.deviceMemory || 4) >= 2 && 'ResizeObserver' in window;
 const sceneP = want3d ? import('/assets/scene.js') : Promise.reject(new Error('2d'));
 sceneP.catch(() => {});
-placeStill();
-addEventListener('resize', () => { if (!HERO.api) placeStill(); });
 
 // ---- coverage map, mounted when the Areas section comes near
 const mapEl = $('#map'), areasWrap = mapEl.parentElement;
@@ -971,27 +808,13 @@ const fontsP = Promise.race([document.fonts ? document.fonts.ready : null, wait(
 if (STILL) {
   // render the fallback image: tools/scene/poster.js
   H.classList.remove('anim', 'intro'); H.classList.add('still', 'still-' + STILL);
-  sceneP.then(m => { mount3d(m); HERO.api.story(2, true); setTimeout(() => { const a = HERO.api.anchors(), w = stage.clientWidth, h = stage.clientHeight, o = {}; for (const k in a) o[k] = [+(a[k].x / w).toFixed(4), +(a[k].y / h).toFixed(4)]; window.__pose = o; }, 300); });
+  sceneP.then(m => { mount3d(m); setTimeout(() => { const a = HERO.api.anchors(), w = stage.clientWidth, h = stage.clientHeight, o = {}; for (const k in a) o[k] = [+(a[k].x / w).toFixed(4), +(a[k].y / h).toFixed(4)]; window.__pose = o; }, 300); });
 } else if (window.gsap && !reduce) {
   try {
     const run = m => {
       let api = null;
       if (m) { try { api = mount3d(m); } catch (e) { api = null; } }
-      const hero = $('.hero'), fly = document.createElement('span');
-      fly.className = 'fly'; fly.setAttribute('aria-hidden', 'true'); hero.appendChild(fly);
-      const pin = hs.querySelector('[data-part=maintenance]');
-      if (api) placePins(api.anchors()); else placeStill();
-      const hr = hero.getBoundingClientRect(), mk = $('#hm').getBoundingClientRect(), sr = stage.getBoundingClientRect();
-      const a = $('#hm-dot').getBoundingClientRect(), pa = HERO.an && HERO.an.maintenance;
-      const dA = mk.width / 120 * 18, dB = 14;
-      const ax = a.left + a.width / 2 - hr.left, ay = a.top + a.height / 2 - hr.top;
-      const bx = sr.left + (pa ? pa.x : sr.width / 2) - hr.left, by = sr.top + (pa ? pa.y : sr.height / 2) - hr.top;
-      const land = gsap.timeline({ paused: true })
-        .add(() => { setStage(0); pin.classList.add('cur'); })
-        .fromTo(pin, { autoAlpha: 0 }, { autoAlpha: 1, duration: .5, ease: 'power1.out', immediateRender: false })
-        .fromTo('#job', { autoAlpha: 0, y: 6 }, { autoAlpha: 1, y: 0, duration: .7, ease: 'power2.out', immediateRender: false }, '-=.3')
-        .add(() => { gsap.set(pin, { clearProps: 'opacity,visibility' }); placePins(HERO.api ? HERO.api.anchors() : HERO.an); playStory(); });
-      gsap.set('#job', { autoAlpha: 0 });
+      const hr = $('.hero').getBoundingClientRect(), mk = $('#hm').getBoundingClientRect();
       // First load of a visit, opened at the top: the mark draws in the middle of the screen, then settles into place.
       // The header is hidden meanwhile (html.intro, set in <head>) and comes back as the mark leaves the middle.
       const big = H.classList.contains('intro') && scrollY < 40;
@@ -1009,18 +832,6 @@ if (STILL) {
       tl.from('.hl .l > span', { yPercent: 110, duration: .9, ease: 'power2.out', stagger: .1 }, big ? '-=.3' : '-=.35');
       if (api) api.intro(tl, '-=.55'); else tl.from('.pst', { autoAlpha: 0, y: 24, duration: .7 }, '-=.55');
       tl.from('.hero .r', { autoAlpha: 0, y: 6, duration: .7, ease: 'power1.out', stagger: .08 }, api ? '-=1.4' : '-=.5');
-      if (hr.top + by < innerHeight - 40 && pa) {
-        gsap.set(fly, { width: dA, height: dA, x: ax - dA / 2, y: ay - dA / 2 });
-        tl.set(fly, { visibility: 'visible' }, '-=.25')
-          .to(fly, { x: bx - dB / 2, width: dB, height: dB, duration: 1.2, ease: 'sine.inOut' })
-          .to(fly, { y: by - dB / 2, duration: 1.2, ease: 'sine.inOut' }, '<')
-          .set(fly, { visibility: 'hidden' })
-          .add(() => { land.play(); fly.remove(); });
-      } else {
-        fly.remove();
-        if (window.ScrollTrigger) ScrollTrigger.create({ trigger: '#scene', start: 'top 75%', once: true, onEnter: () => land.play() });
-        else land.play();
-      }
       H.classList.remove('anim');
       if (!api) sceneP.then(late => {
         if (HERO.api) return;
@@ -1043,11 +854,10 @@ if (STILL) {
       ht.add(() => { stl.forEach(li => { li.classList.remove('on'); li.classList.add('dn'); }); }, '+=.8');
       ScrollTrigger.create({ trigger: '#thr', start: 'top 70%', once: true, onEnter: () => ht.play() });
     }
-  } catch (err) { H.classList.remove('anim'); playStory(); }
+  } catch (err) { H.classList.remove('anim'); }
 } else {
   H.classList.remove('anim');
   sceneP.then(m => { try { mount3d(m); } catch (e) {} }, () => {});
-  playStory();
 }
 }
 </script>
