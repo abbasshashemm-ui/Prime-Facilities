@@ -131,21 +131,6 @@ CAT.forEach(c => {
   h += header('/#services');
   h += `<main>
 <section class="phero dk" data-dk-hero aria-labelledby="ph-h">
-<svg class="hdraw" viewBox="0 0 640 600" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
-<g class="a">
-<path d="M0 520H640"/>
-<path d="M200 520l-14 14M216 520l-14 14M232 520l-14 14M248 520l-14 14M264 520l-14 14M280 520l-14 14M296 520l-14 14M312 520l-14 14M328 520l-14 14M344 520l-14 14M360 520l-14 14M376 520l-14 14M392 520l-14 14M408 520l-14 14M424 520l-14 14M440 520l-14 14M456 520l-14 14M472 520l-14 14M488 520l-14 14M504 520l-14 14M520 520l-14 14M536 520l-14 14M552 520l-14 14M568 520l-14 14M584 520l-14 14M600 520l-14 14M616 520l-14 14M632 520l-14 14"/>
-<path d="M220 100V520M320 100V520M420 100V520M520 100V520M620 100V520" stroke-dasharray="2 6"/>
-<path d="M220 520V140h400V520M220 450H620M220 380H620M220 310H620M220 240H620M220 170H620"/>
-<path d="M220 456H620M220 386H620M220 316H620M220 246H620M220 176H620"/>
-<path d="M248 470h44v36h-44zM348 470h44v36h-44zM448 470h44v36h-44zM548 470h44v36h-44zM248 400h44v36h-44zM348 400h44v36h-44zM448 400h44v36h-44zM548 400h44v36h-44zM248 330h44v36h-44zM348 330h44v36h-44zM448 330h44v36h-44zM548 330h44v36h-44zM248 260h44v36h-44zM348 260h44v36h-44zM448 260h44v36h-44zM548 260h44v36h-44zM248 190h44v36h-44zM348 190h44v36h-44zM448 190h44v36h-44zM548 190h44v36h-44z"/>
-</g>
-<g class="b">
-<circle cx="220" cy="84" r="10"/><circle cx="320" cy="84" r="10"/><circle cx="420" cy="84" r="10"/><circle cx="520" cy="84" r="10"/><circle cx="620" cy="84" r="10"/>
-<path d="M180 140V520M174 146l12-12M174 176l12-12M174 246l12-12M174 316l12-12M174 386l12-12M174 456l12-12M174 526l12-12"/>
-<path d="M220 560H620M214 566l12-12M314 566l12-12M414 566l12-12M514 566l12-12M614 566l12-12"/>
-</g>
-</svg>
 <div class="wrap phg">
 <div class="pht">
 <nav class="crumb" aria-label="Breadcrumb"><a href="/#services">${bi('Services', 'الخدمات')}</a><span aria-hidden="true">/</span><span aria-current="page">${bi(esc(c.n.en), esc(c.n.ar))}</span></nav>
@@ -153,6 +138,7 @@ CAT.forEach(c => {
 ${bi(esc(en.lead), esc(ar.lead), 'p', ' class="plead"')}
 <div class="acts"><a class="btn cu" href="/?svc=${c.id}#contact" data-wa-svc="${c.id}">${WA}${bi('Request this service', 'اطلب هذه الخدمة')}</a><a class="btn gh" href="/#contact" data-tel>${PH}<span data-phone dir="ltr">+961 XX XXX XXX</span></a></div>
 </div>
+<figure class="pfig"><img src="/assets/p/${c.id}.webp" width="400" height="300" alt="" decoding="async" fetchpriority="high"></figure>
 </div>
 </section>
 <section class="band" aria-label="${esc(c.n.en)}">
@@ -169,7 +155,7 @@ ${c.note ? bi(esc(c.note.en), esc(c.note.ar), 'p', ' class="snote"') : ''}
 </div>
 <div class="prel">
 ${bi('Often part of the same job', 'غالباً ما تكون جزءاً من العمل نفسه', 'h2')}
-<ul>${rel.map(r => `<li><a href="/services/${r.id}/"><span class="num">${String(CAT.indexOf(r) + 1).padStart(2, '0')}</span><span>${bi(esc(r.n.en), esc(r.n.ar))}</span>${ARW}</a></li>`).join('')}</ul>
+<ul>${rel.map(r => `<li><a href="/services/${r.id}/"><img src="/assets/p/${r.id}.webp" width="400" height="300" alt="" loading="lazy" decoding="async"><span>${bi(esc(r.n.en), esc(r.n.ar))}</span>${ARW}</a></li>`).join('')}</ul>
 </div>
 </aside>
 </div>
