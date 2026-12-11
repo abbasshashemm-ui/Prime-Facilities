@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Prime Facilities">
-<meta property="og:title" content="Prime Facilities | برايم فاسيليتيز">
+<meta property="og:title" content="Prime Facilities | برايم لإدارة المرافق">
 <meta property="og:description" content="One call. Every trade. Fully accountable. Maintenance, facilities management and construction across Lebanon. عقارك. مسؤوليتنا.">
 <meta property="og:url" content="https://prime-facilities.vercel.app/">
 <meta property="og:image" content="https://prime-facilities.vercel.app/og.png">
@@ -27,7 +27,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
 <link rel="modulepreload" href="/assets/scene.js">
 <script>
-(function(){var d=document.documentElement;try{if(localStorage.getItem('pf-lang')==='ar'){d.lang='ar';d.dir='rtl'}}catch(e){}if(!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('anim');setTimeout(function(){if(!window.gsap)d.classList.remove('anim')},2500)}})();
+(function(){var d=document.documentElement;try{if(localStorage.getItem('pf-lang')==='ar'){d.lang='ar';d.dir='rtl'}}catch(e){}if(!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('anim');var i=!location.hash&&!/[?&]still=/.test(location.search);try{i=i&&!sessionStorage.getItem('pf-intro');sessionStorage.setItem('pf-intro','1')}catch(e){}if(i)d.classList.add('intro');setTimeout(function(){if(!window.gsap)d.classList.remove('anim','intro')},2500);setTimeout(function(){d.classList.remove('intro')},6000)}})();
 </script>
 <style>
 /* VOICE everyday service: calm, organised, accountable, in English and Arabic
@@ -66,6 +66,8 @@ a{color:inherit}
 .btn.sm{min-height:44px;padding:0 18px;font-size:15px}
 .pt{flex:none;display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--cu)}
 .top{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--rule);padding-inline:max(5vw,16px)}
+.top{transition:background-color .5s ease,border-color .5s ease}.top>*{transition:opacity .45s ease .15s}
+.intro .top{background:var(--navy);border-bottom-color:var(--navy)}.intro .top>*{opacity:0;visibility:hidden}
 .bar{display:flex;align-items:center;gap:24px;min-height:72px}
 .logo{display:flex;align-items:center;gap:10px;margin-inline-end:auto;text-decoration:none;color:var(--navy);font-size:20px;font-weight:300;white-space:nowrap}
 .logo b{font-weight:700}
@@ -79,9 +81,6 @@ a{color:inherit}
 .menu{display:none}
 .hero{position:relative;padding-top:clamp(40px,5vw,72px);padding-inline:max(5vw,16px)}
 .hero{isolation:isolate;background:linear-gradient(180deg,var(--navy) 35%,#0b1d3a 100%)}
-.hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px) 0 0/48px 48px;--m:radial-gradient(ellipse 52% 72% at 74% 62%,#000 25%,transparent 100%);-webkit-mask-image:var(--m);mask-image:var(--m)}
-html[dir=rtl] .hero::before{--m:radial-gradient(ellipse 52% 72% at 26% 62%,#000 25%,transparent 100%)}
-@media (max-width:900px){.hero::before,html[dir=rtl] .hero::before{--m:radial-gradient(ellipse 90% 40% at 50% 52%,#000 20%,transparent 100%)}}
 .hgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:var(--g);align-items:end}
 .htext{padding-bottom:clamp(56px,7vw,104px)}
 .hmk{display:block;width:clamp(64px,6vw,84px);height:auto;margin-bottom:28px;overflow:visible}
@@ -90,16 +89,19 @@ html[dir=rtl] .hero::before{--m:radial-gradient(ellipse 52% 72% at 26% 62%,#000 
 .stage>.gl,.pst,.pst img{position:absolute;inset:0;width:100%;height:100%;display:block}
 .stage>.gl{touch-action:pan-y;-webkit-tap-highlight-color:transparent;outline:none}
 .pst img{object-fit:contain}
+.stage>.gl,.pst{-webkit-mask-image:linear-gradient(to right,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(to right,transparent,#000 6%,#000 94%,transparent)}
 .is3d .pst{opacity:0;pointer-events:none}
 .hs{position:absolute;inset:0;pointer-events:none}
-.hp{position:absolute;left:0;top:0;width:36px;height:36px;margin:-18px 0 0 -18px;padding:0;border:0;border-radius:50%;background:none;cursor:pointer;pointer-events:auto;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s;-webkit-tap-highlight-color:transparent}
-.hp::before{content:"";position:absolute;inset:11px;border-radius:50%;background:var(--navy);box-shadow:0 0 0 3px #fff;transition:transform .2s,background-color .2s}
+.hp{position:absolute;left:0;top:0;width:36px;height:40px;margin:-40px 0 0 -18px;padding:0;border:0;background:none;cursor:pointer;pointer-events:auto;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s;-webkit-tap-highlight-color:transparent}
+.hp::before{content:"";position:absolute;left:50%;bottom:4.5px;width:22px;height:22px;margin-left:-11px;border-radius:50% 50% 50% 0;background:var(--navy);border:2px solid #fff;box-sizing:border-box;transform:rotate(-45deg);filter:drop-shadow(0 2px 2px rgba(0,0,0,.35));transition:transform .3s ease,background-color .3s}
+.hp::after{content:"";position:absolute;left:50%;bottom:12.5px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:#fff;pointer-events:none;transition:transform .3s ease}
+.hp i{position:absolute;left:50%;bottom:-3px;width:10px;height:4px;margin-left:-5px;border-radius:50%;background:rgba(0,0,0,.28);pointer-events:none}
 .hs.on .hp,.hp.cur{opacity:1;visibility:visible}
 .hs.on .hp.occ:not(.sel){opacity:0;visibility:hidden}
 .hp.cur::before,.hp.sel::before{background:var(--cu)}
-.hp:hover::before,.hp.hov::before,.hp:focus-visible::before{transform:scale(1.3)}
+.hp:hover::before,.hp.hov::before,.hp:focus-visible::before{transform:rotate(-45deg) scale(1.12)}
 .hp:focus-visible{outline:none}
-.hp:focus-visible::before{box-shadow:0 0 0 3px #fff,0 0 0 7px rgba(255,255,255,.35)}
+.hp:focus-visible::before{border-color:#fff;outline:3px solid rgba(255,255,255,.45);outline-offset:1px}
 .tip{position:absolute;bottom:calc(100% - 4px);left:50%;transform:translateX(-50%);padding:6px 10px;border-radius:8px;background:#fff;color:var(--navy);font:600 13px/1.2 var(--ff);white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s}
 .hp:hover .tip,.hp.hov .tip,.hp:focus-visible .tip{opacity:1}
 .job{position:relative;z-index:2;display:flex;flex-direction:column;padding:14px 16px;border-radius:14px;background:#fff;color:var(--navy);font-size:14px;line-height:1.4;box-shadow:0 2px 0 rgba(0,0,0,.18)}
@@ -163,7 +165,7 @@ html[dir=rtl] .ar{text-align:right}
 .svc .sd{color:var(--mut)}
 .chev{align-self:center;color:var(--navy);transition:transform .2s}
 .svc[open] .chev{transform:rotate(180deg)}
-.pan{display:grid;grid-template-columns:120px minmax(0,4fr) minmax(0,7fr) 24px;gap:24px;padding:2px 12px 36px;animation:pin .25s ease-out}
+.pan{display:grid;grid-template-columns:120px minmax(0,4fr) minmax(0,7fr) 24px;gap:24px;padding:2px 12px 36px;animation:pin .35s ease-out}
 .side{grid-row:1;grid-column:1/3;align-self:start;position:sticky;top:96px;display:flex;flex-direction:column;align-items:flex-start;gap:16px}
 .body{grid-column:3/5;grid-row:1}
 .lead2{font-weight:500;color:var(--navy);margin-bottom:6px}
@@ -179,7 +181,7 @@ html[lang=ar] .its li::before{top:18px}
 .snote{font-size:14px;line-height:1.5;color:var(--ink);background:var(--mist);border-radius:10px;padding:12px 14px;max-width:24em}
 .none{padding:28px 12px;color:var(--mut);font-size:17px;border-bottom:1px solid var(--rule)}
 .none a{color:var(--navy);font-weight:500}
-@keyframes pin{from{opacity:0;transform:translateY(-4px)}}
+@keyframes pin{from{opacity:0}}
 .one{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,96px);align-items:center}
 .phone{position:relative;justify-self:center;width:min(100%,372px);border:11px solid #1b1f27;border-radius:56px;background:#fff;color:var(--ink);outline:1px solid #3b414c;outline-offset:-1px}
 .phone::before,.phone::after{content:"";position:absolute;width:3px;border-radius:2px;background:#2a2f39}
@@ -220,6 +222,13 @@ html[lang=ar] .msgs li{line-height:1.7}
 .pts{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:14px}
 .pts li{display:flex;gap:14px;align-items:baseline;font-size:17px}
 .pts .pt{transform:translateY(-1px)}
+.pt2{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--g);align-items:start}
+.pt2 h3{font-size:18px;margin-bottom:12px}
+.pt2 .its{columns:2 200px}
+.apply{background:var(--mist);border-radius:16px;padding:clamp(20px,3vw,32px)}
+.apply ol{list-style:none;margin:0 0 24px;padding:0;counter-reset:ap;display:grid;gap:12px}
+.apply li{display:flex;gap:12px;align-items:baseline}
+.apply li::before{counter-increment:ap;content:counter(ap);flex:none;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;font-size:13px;font-weight:600;transform:translateY(-1px)}
 .areas{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--g);align-items:center}
 .areas.has-map{grid-template-columns:minmax(0,6fr) minmax(0,6fr)}
 .areas .pins{margin-top:28px}
@@ -274,12 +283,12 @@ html[lang=ar] .hl{line-height:1.3;font-size:clamp(36px,4.8vw,66px)}
 html[lang=ar] .hl .l{padding-bottom:.12em}
 html[lang=ar] .lead,html[lang=ar] .onet>p,html[lang=ar] .head p,html[lang=ar] .svhd p,html[lang=ar] .cti>p{line-height:1.8}
 .anim #hm,.anim .hl,.anim .hero .r,.anim .pst,.anim .gl,.anim #job,.anim .hp{visibility:hidden}
-@media (max-width:900px){.who,.svhd,.one,.areas,.areas.has-map,.ct,.head{grid-template-columns:minmax(0,1fr)}.map{aspect-ratio:1/1;max-width:520px;margin-inline:auto}.onet{order:-1}.ft{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fl{grid-column:1/-1}.menu{display:inline-flex}#nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;padding:8px max(5vw,16px) 20px;background:#fff;border-bottom:1px solid var(--rule)}#nav.open{display:flex}#nav a:not(.btn){padding-block:14px;border-bottom:1px solid var(--rule)}#nav .btn{margin-top:14px}}
+@media (max-width:900px){.pt2,.who,.svhd,.one,.areas,.areas.has-map,.ct,.head{grid-template-columns:minmax(0,1fr)}.map{aspect-ratio:1/1;max-width:520px;margin-inline:auto}.onet{order:-1}.ft{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fl{grid-column:1/-1}.menu{display:inline-flex}#nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;padding:8px max(5vw,16px) 20px;background:#fff;border-bottom:1px solid var(--rule)}#nav.open{display:flex}#nav a:not(.btn){padding-block:14px;border-bottom:1px solid var(--rule)}#nav .btn{margin-top:14px}}
 @media (max-width:760px){.rail{display:none}.steps{grid-template-columns:minmax(0,1fr)}.st{padding-inline-start:42px}.dot{position:absolute;inset-inline-start:0;top:0}html[lang=ar] .dot{top:4px}.st h3{margin-top:0}.st:not(:last-child)::after{content:"";position:absolute;inset-inline-start:10px;top:26px;bottom:calc(-1 * var(--g));width:2px;background:var(--line)}.svc>summary{grid-template-columns:80px minmax(0,1fr) 24px;gap:4px 12px;padding-inline:4px}.sth{width:80px;height:60px;grid-row:1/3;align-self:start}.svc h3{grid-column:2}.svc .sd{grid-row:2;grid-column:2;font-size:15px}.chev{grid-column:3;grid-row:1/3}.pan{grid-template-columns:minmax(0,1fr);gap:20px;padding-inline:4px}.body{grid-column:1}.side{grid-row:2;grid-column:1;position:static}}
-@media (max-width:900px){.hero{padding-top:20px;padding-bottom:36px}.hgrid{display:flex;flex-direction:column;align-items:stretch;gap:0}.htext{display:contents}.hmk{order:0;width:32px;margin-bottom:12px}.hl{order:1;margin-bottom:14px}.scene{order:2;max-width:none;aspect-ratio:auto;display:flex;flex-direction:column;gap:8px;margin-bottom:16px}.stage{position:relative;inset:auto;aspect-ratio:3/2}.job{position:relative;width:auto;padding:10px 12px;height:120px;overflow:hidden;font-size:13px}.job.is-part .jk,.job.is-part small,.job.is-done small{display:none}.job.is-part b{min-height:40px}.job b{font-size:15px}.job small{font-size:13px}.jst{margin-bottom:6px}.jac{padding-top:4px}.lead{order:3;margin-bottom:18px}.acts{order:4}#tag{order:5;margin-top:22px}.hp::before{inset:14px;box-shadow:0 0 0 2px #fff}.tip{display:none}}
+@media (max-width:900px){.hero{padding-top:20px;padding-bottom:36px}.hgrid{display:flex;flex-direction:column;align-items:stretch;gap:0}.htext{display:contents}.hmk{order:0;width:32px;margin-bottom:12px}.hl{order:1;margin-bottom:14px}.scene{order:2;max-width:none;aspect-ratio:auto;display:flex;flex-direction:column;gap:8px;margin-bottom:16px}.stage{position:relative;inset:auto;aspect-ratio:3/2}.job{position:relative;width:auto;padding:10px 12px;height:120px;overflow:hidden;font-size:13px}.job.is-part .jk,.job.is-part small,.job.is-done small{display:none}.job.is-part b{min-height:40px}.job b{font-size:15px}.job small{font-size:13px}.jst{margin-bottom:6px}.jac{padding-top:4px}.lead{order:3;margin-bottom:18px}.acts{order:4}#tag{order:5;margin-top:22px}.tip{display:none}}
 @media (max-width:640px){.c3,.r2{grid-template-columns:minmax(0,1fr)}.c3>div{display:grid;grid-template-columns:104px minmax(0,1fr);gap:0 16px;align-items:start}.wim{grid-row:1/3;margin:4px 0 0}.c3 h3{margin-bottom:4px}.ft{grid-template-columns:minmax(0,1fr)}.logo{font-size:18px}}
 @media (pointer:coarse){.is3d .hp{pointer-events:none}}
-html.still,html.still body,html.still .hero{background:transparent!important}html.still .hero::before{display:none}html.still .top,html.still .htext,html.still .job,html.still .hs,html.still .pst,html.still main>section:not(.hero),html.still footer{visibility:hidden}html.still .stage{position:fixed;left:0;top:0;width:680px;height:510px;aspect-ratio:auto}html.still-m .stage{width:360px;height:240px}
+html.still,html.still body,html.still .hero{background:transparent!important}html.still .top,html.still .htext,html.still .job,html.still .hs,html.still .pst,html.still main>section:not(.hero),html.still footer{visibility:hidden}html.still .stage{position:fixed;left:0;top:0;width:680px;height:510px;aspect-ratio:auto}html.still-m .stage{width:360px;height:240px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -293,6 +302,7 @@ html.still,html.still body,html.still .hero{background:transparent!important}htm
 <a href="#services" data-t="nSv">Services</a>
 <a href="#how" data-t="nHow">How it works</a>
 <a href="#areas" data-t="nAr">Areas</a>
+<a href="#partners" data-t="nPt">Work with us</a>
 <a class="btn nv sm" href="#contact" data-t="nReq">Request a visit</a>
 </nav>
 <div class="tools">
@@ -311,13 +321,12 @@ html.still,html.still body,html.still .hero{background:transparent!important}htm
 <rect id="hm-stem" x="26" y="14" width="18" height="92" rx="3" fill="#fff"/>
 <circle id="hm-dot" cx="74" cy="48" r="9" fill="#D9772F"/>
 </svg>
-<h1 class="hl" id="hero-h"><span class="l"><span data-t="h1a">One call.</span></span> <span class="l"><span data-t="h1b">Every trade.</span></span> <span class="l"><span data-t="h1c">Fully accountable.</span></span></h1>
-<p class="lead r" data-t="lead">Maintenance, facilities management and construction for homes, buildings and businesses across Lebanon. One named contact runs your job from first message to sign-off.</p>
+<h1 class="hl" id="hero-h"><span class="l"><span data-t="h1a">Your property.</span></span> <span class="l"><span data-t="h1b">Our responsibility.</span></span></h1>
+<p class="lead r" data-t="lead">One call, every trade, fully accountable. Maintenance, facilities management and construction for homes, buildings and businesses across Lebanon, with one named contact from first message to sign-off.</p>
 <div class="acts r">
 <a class="btn cu" href="#contact" data-wa><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/></svg><span data-t="ctaWa">Message us on WhatsApp</span></a>
 <a class="btn gh" href="#contact" data-tel><span data-t="call">Call</span> <span data-phone dir="ltr">+961 XX XXX XXX</span></a>
 </div>
-<p class="ar r" id="tag" lang="ar" dir="rtl">عقارك. مسؤوليتنا.</p>
 </div>
 <div class="scene" id="scene" dir="ltr">
 <div class="job" id="job"></div>
@@ -403,6 +412,22 @@ html.still,html.still body,html.still .hero{background:transparent!important}htm
 </div>
 </section>
 
+<section class="band" id="partners" aria-labelledby="pt-h">
+<div class="wrap">
+<div class="head">
+<h2 id="pt-h" data-t="ptH">Work with us</h2>
+<p data-t="ptP">We work with qualified trades, engineers and suppliers across Lebanon. To be considered for projects, send us your trade, the areas you cover and examples of recent work.</p>
+</div>
+<div class="pt2">
+<div><h3 data-t="ptTh">Trades we work with</h3>
+<ul class="its"><li data-t="pt1">Electrical</li><li data-t="pt2">Plumbing and HVAC</li><li data-t="pt3">Plastering, painting and tiling</li><li data-t="pt4">Waterproofing and roofing</li><li data-t="pt5">Solar installation</li><li data-t="pt6">Landscaping and irrigation</li><li data-t="pt7">Earthworks and heavy equipment</li><li data-t="pt8">Building materials supply</li></ul></div>
+<div class="apply"><h3 data-t="ptAh">How to apply</h3>
+<ol><li data-t="ptA1">Send your trade and the areas you cover.</li><li data-t="ptA2">Add photos or references from recent jobs.</li><li data-t="ptA3">We contact you when a project matches your trade and area.</li></ol>
+<a class="btn nv" id="ptwa" href="#contact" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/></svg><span data-t="ptBtn">Apply on WhatsApp</span></a></div>
+</div>
+</div>
+</section>
+
 <section class="band mist" id="areas" aria-labelledby="ar-h">
 <div class="wrap areas">
 <div>
@@ -417,7 +442,7 @@ html.still,html.still body,html.still .hero{background:transparent!important}htm
 <section class="band" id="contact" aria-labelledby="ct-h">
 <div class="wrap ct">
 <div class="cti">
-<h2 id="ct-h" data-t="ctH">Your property. Our responsibility.</h2>
+<h2 id="ct-h" data-t="ctH">One call. Every trade. Fully accountable.</h2>
 <p data-t="ctP">Describe the job and we'll prepare a WhatsApp message for you to send. Photos help: add them once the chat is open.</p>
 <dl class="dir">
 <div><dt data-t="dWa">WhatsApp and calls</dt><dd><span data-phone dir="ltr">+961 XX XXX XXX</span></dd></div>
@@ -452,10 +477,10 @@ html.still,html.still body,html.still .hero{background:transparent!important}htm
 <div class="fl">
 <svg aria-hidden="true" style="color:#fff"><use href="#pm"/></svg>
 <div class="n" lang="en" dir="ltr"><b>Prime</b> Facilities</div>
-<p class="ar" lang="ar" dir="rtl">برايم فاسيليتيز</p>
+<p class="ar" lang="ar" dir="rtl">برايم لإدارة المرافق</p>
 </div>
 <div><h3 data-t="fSv">Services</h3><ul class="fn"><li><a href="#svc-construction" data-open="construction" data-t="fS1">Construction and renovation</a></li><li><a href="#svc-engineering" data-open="engineering" data-t="fS2">Engineering</a></li><li><a href="#svc-maintenance" data-open="maintenance" data-t="fS3">Building maintenance</a></li><li><a href="#svc-fm" data-open="fm" data-t="fS4">Facilities management</a></li><li><a href="#svc-solar" data-open="solar" data-t="fS5">Solar energy</a></li></ul></div>
-<div><h3 data-t="fCo">Company</h3><ul class="fn"><li><a href="#how" data-t="nHow2">How it works</a></li><li><a href="#areas" data-t="nAr2">Areas</a></li><li><a href="#contact" data-t="nReq2">Request a visit</a></li><li><a href="#contact" data-tel><span data-phone dir="ltr">+961 XX XXX XXX</span></a></li></ul></div>
+<div><h3 data-t="fCo">Company</h3><ul class="fn"><li><a href="#how" data-t="nHow2">How it works</a></li><li><a href="#areas" data-t="nAr2">Areas</a></li><li><a href="#partners" data-t="nPt2">Work with us</a></li><li><a href="#contact" data-t="nReq2">Request a visit</a></li><li><a href="#contact" data-tel><span data-phone dir="ltr">+961 XX XXX XXX</span></a></li></ul></div>
 </div>
 <div class="fb"><span data-t="copy1">© 2026 Prime Facilities. Lebanon.</span><span data-t="copy2">The phone number is a placeholder until the business line is confirmed.</span></div>
 </div>
@@ -472,10 +497,10 @@ const $$ = s => document.querySelectorAll(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 const AR = {
-  logoAl: 'برايم فاسيليتيز، العودة إلى الأعلى', navAl: 'القائمة الرئيسية', markAl: 'شعار برايم فاسيليتيز: حرف P مرسوم حول نقطة نحاسية',
-  wm: '<b>برايم</b> فاسيليتيز', nSv: 'الخدمات', nHow: 'كيف نعمل', nAr: 'المناطق', nReq: 'اطلب زيارة', menu: 'القائمة',
-  h1a: 'اتصال واحد.', h1b: 'كل الاختصاصات.', h1c: 'مسؤولية كاملة.',
-  lead: 'صيانة وإدارة مرافق وأعمال بناء للمنازل والمباني والمؤسسات في كل لبنان. مسؤول واحد، باسمه، يتابع طلبك من أول رسالة حتى استلامك العمل.',
+  logoAl: 'برايم لإدارة المرافق، العودة إلى الأعلى', navAl: 'القائمة الرئيسية', markAl: 'شعار برايم لإدارة المرافق: حرف P مرسوم حول نقطة نحاسية',
+  wm: '<b>برايم</b> لإدارة المرافق', nSv: 'الخدمات', nHow: 'كيف نعمل', nAr: 'المناطق', nPt: 'اعمل معنا', nReq: 'اطلب زيارة', menu: 'القائمة',
+  h1a: 'عقارك.', h1b: 'مسؤوليتنا.',
+  lead: 'اتصال واحد، كل الاختصاصات، ومسؤولية كاملة. صيانة وإدارة مرافق وأعمال بناء للمنازل والمباني والمؤسسات في كل لبنان، مع مسؤول واحد باسمه من أول رسالة حتى استلامك العمل.',
   ctaWa: 'راسلنا على واتساب', call: 'اتصل',
   sceneAl: 'نموذج مصغّر لشارع: مبنى سكني مع ألواح شمسية وخزانات مياه، وورشة بناء مع سقالات وحفّارة، وشاليه جاهز، وحديقة مع مسبح، وشاحنة وفان على الطريق.',
   whoH: 'مَن يتصل بنا',
@@ -497,21 +522,25 @@ const AR = {
   j1Al: 'مجسّم لسيارة الفريق تتوقف أمام المبنى', j2Al: 'مجسّم للحمّام بعد الإصلاح: وصلة أنبوب جديدة في السقف، والسقف مُرمَّم ومدهون',
   oneH: 'اسم واحد على كل طلب', oneP: 'لن تلاحق ثلاثة متعهدين بعد اليوم. عرض السعر يحمل اسم الشخص المسؤول، وهذا الشخص يبقى مع الطلب حتى توقيعك.',
   o1: 'اسمه ورقمه مطبوعان على عرض السعر.', o2: 'كل تحديث يصلك منه على واتساب، بالعربية أو الإنكليزية.', o3: 'إن ظهر خلل بعد التوقيع، يعود لإصلاحه.',
+  ptH: 'اعمل معنا', ptP: 'نعمل مع أصحاب اختصاص ومهندسين ومورّدين مؤهّلين في كل لبنان. لنأخذك في الاعتبار في مشاريعنا، أرسل لنا اختصاصك والمناطق التي تغطيها وأمثلة على أعمال حديثة.',
+  ptTh: 'الاختصاصات التي نعمل معها',
+  pt1: 'الكهرباء', pt2: 'السباكة والتكييف', pt3: 'التلييس والدهان والتبليط', pt4: 'العزل المائي والأسطح', pt5: 'تركيب أنظمة الطاقة الشمسية', pt6: 'تنسيق الحدائق والريّ', pt7: 'الحفريات والمعدات الثقيلة', pt8: 'توريد مواد البناء',
+  ptAh: 'كيف تتقدّم', ptA1: 'أرسل اختصاصك والمناطق التي تغطيها.', ptA2: 'أضف صوراً أو مراجع من أعمال حديثة.', ptA3: 'نتواصل معك حين يتوفّر مشروع يناسب اختصاصك ومنطقتك.', ptBtn: 'تقدّم عبر واتساب',
   arH: 'أين نعمل', arP: 'أخبرنا أين يقع العقار. نؤكد لك الفريق والتوقيت قبل تقديم عرض السعر، فتعرف متى يمكننا الوصول فعلاً.',
-  ctH: 'عقارك. مسؤوليتنا.', ctP: 'صِف العمل المطلوب وسنجهّز لك رسالة واتساب لترسلها. الصور تساعدنا: أضفها بعد فتح المحادثة.',
+  ctH: 'اتصال واحد. كل الاختصاصات. مسؤولية كاملة.', ctP: 'صِف العمل المطلوب وسنجهّز لك رسالة واتساب لترسلها. الصور تساعدنا: أضفها بعد فتح المحادثة.',
   dWa: 'واتساب واتصالات', dLang: 'اللغات', dLangV: 'العربية والإنكليزية',
   lName: 'اسمك', eName: 'أخبرنا باسمك لنعرف مَن نسأل عنه.', lPh: 'الهاتف <span>(اختياري)</span>', lSvc: 'الخدمة', lArea: 'أين يقع العقار؟',
   lDet: 'ما العمل المطلوب؟', detPh: 'مثلاً: تسرّب مياه من سقف الحمّام في شقة في الطابق الثالث في الأشرفية منذ الأسبوع الماضي.', eDet: 'جملة أو جملتان تكفيان.',
   submit: 'جهّز رسالة واتساب', ready: '<b>رسالتك جاهزة.</b> افتح واتساب لإرسالها، أو انسخها.', openWa: 'افتح واتساب', copy: 'انسخ الرسالة',
   fSv: 'الخدمات', fS1: 'البناء والترميم', fS2: 'الحلول الهندسية', fS3: 'صيانة المباني', fS4: 'إدارة المرافق', fS5: 'الطاقة الشمسية',
-  fCo: 'الشركة', nHow2: 'كيف نعمل', nAr2: 'المناطق', nReq2: 'اطلب زيارة',
-  copy1: '© 2026 برايم فاسيليتيز. لبنان.', copy2: 'رقم الهاتف مؤقت إلى حين تأكيد خط الشركة.'
+  fCo: 'الشركة', nHow2: 'كيف نعمل', nAr2: 'المناطق', nPt2: 'اعمل معنا', nReq2: 'اطلب زيارة',
+  copy1: '© 2026 برايم لإدارة المرافق. لبنان.', copy2: 'رقم الهاتف مؤقت إلى حين تأكيد خط الشركة.'
 };
 const UI = {
-  en: { title: 'Prime Facilities', svc0: 'Choose a service', area0: 'Choose an area', other: 'Something else', hello: 'Hello Prime Facilities,', name: n => `My name is ${n}.`, svc: 'Service', area: 'Area', det: 'Details', ph: 'My phone', copied: 'Copied. Paste it into WhatsApp.', blocked: 'Copying was blocked here. Select the message above and copy it.', tag: 'عقارك. مسؤوليتنا.', toggle: 'العربية', toggleLang: 'ar', openAll: 'Open all', closeAll: 'Close all', req: 'Request this service', count: n => `${n} of ${CAT.length} services match`, none: q => `Nothing matches “${q}”.`, noneTip: 'Describe the job in the form below and we’ll tell you whether we can help.' },
-  ar: { title: 'برايم فاسيليتيز', svc0: 'اختر خدمة', area0: 'اختر منطقة', other: 'خدمة أخرى', hello: 'مرحباً برايم فاسيليتيز،', name: n => `اسمي ${n}.`, svc: 'الخدمة', area: 'المنطقة', det: 'التفاصيل', ph: 'رقم هاتفي', copied: 'تم النسخ. الصقها في واتساب.', blocked: 'تعذّر النسخ هنا. حدّد الرسالة أعلاه وانسخها.', tag: 'Your Property. Our Responsibility.', toggle: 'English', toggleLang: 'en', openAll: 'افتح الكل', closeAll: 'أغلق الكل', req: 'اطلب هذه الخدمة', count: n => `الخدمات المطابقة: ${n} من أصل ${CAT.length}`, none: q => `لا نتائج لـ«${q}».`, noneTip: 'صِف العمل في النموذج أدناه وسنخبرك إن كان بإمكاننا المساعدة.' }
+  en: { title: 'Prime Facilities', svc0: 'Choose a service', area0: 'Choose an area', other: 'Something else', hello: 'Hello Prime Facilities,', name: n => `My name is ${n}.`, svc: 'Service', area: 'Area', det: 'Details', ph: 'My phone', copied: 'Copied. Paste it into WhatsApp.', blocked: 'Copying was blocked here. Select the message above and copy it.', tag: 'عقارك. مسؤوليتنا.', toggle: 'العربية', toggleLang: 'ar', openAll: 'Open all', closeAll: 'Close all', req: 'Request this service', count: n => `${n} of ${CAT.length} services match`, none: q => `Nothing matches “${q}”.`, noneTip: 'Describe the job in the form below and we’ll tell you whether we can help.', partner: 'Hello Prime Facilities,\nI would like to work with you as a contractor or supplier.\nTrade:\nAreas I cover:\nRecent work:' },
+  ar: { title: 'برايم لإدارة المرافق', svc0: 'اختر خدمة', area0: 'اختر منطقة', other: 'خدمة أخرى', hello: 'مرحباً برايم لإدارة المرافق،', name: n => `اسمي ${n}.`, svc: 'الخدمة', area: 'المنطقة', det: 'التفاصيل', ph: 'رقم هاتفي', copied: 'تم النسخ. الصقها في واتساب.', blocked: 'تعذّر النسخ هنا. حدّد الرسالة أعلاه وانسخها.', tag: 'Your Property. Our Responsibility.', toggle: 'English', toggleLang: 'en', openAll: 'افتح الكل', closeAll: 'أغلق الكل', req: 'اطلب هذه الخدمة', count: n => `الخدمات المطابقة: ${n} من أصل ${CAT.length}`, none: q => `لا نتائج لـ«${q}».`, noneTip: 'صِف العمل في النموذج أدناه وسنخبرك إن كان بإمكاننا المساعدة.', partner: 'مرحباً برايم لإدارة المرافق،\nأودّ العمل معكم كمتعهد أو مورّد.\nالاختصاص:\nالمناطق التي أغطيها:\nأعمال حديثة:' }
 };
-const CAT = [{"id":"construction","n":{"en":"Construction & Renovation","ar":"البناء والترميم"},"s":{"en":"New builds, full renovations, extensions and finishing, for homes and commercial buildings.","ar":"بناء جديد وترميم كامل وتوسعات وتشطيبات، للمنازل والمباني التجارية."},"note":null,"lead":null,"g":[{"h":null,"it":[{"en":"Residential and commercial construction","ar":"بناء سكني وتجاري"},{"en":"Complete building renovations","ar":"ترميم كامل للمباني"},{"en":"Extensions and additional floors","ar":"توسعات وإضافة طوابق"},{"en":"Interior and exterior finishing","ar":"تشطيبات داخلية وخارجية"},{"en":"Painting, plastering and tiling","ar":"دهان وتلييس وتبليط"},{"en":"Roofing and waterproofing","ar":"أعمال الأسطح والعزل المائي"},{"en":"Swimming pools","ar":"المسابح"},{"en":"Masonry and concrete works","ar":"أعمال الحجر والباطون"}]}]},{"id":"engineering","n":{"en":"Engineering Solutions","ar":"الحلول الهندسية"},"s":{"en":"Architectural, structural, civil, mechanical and electrical engineering, with project management through to permits.","ar":"هندسة معمارية وإنشائية ومدنية وميكانيكية وكهربائية، مع إدارة المشاريع وصولاً إلى التراخيص."},"note":{"en":"Engineering services and official technical sign-offs will be provided by appropriately qualified and licensed professionals.","ar":"تُقدَّم الخدمات الهندسية والتواقيع الفنية الرسمية من قِبل مهنيين مؤهّلين ومرخّصين أصولاً."},"lead":null,"g":[{"h":{"en":"Architectural engineering","ar":"الهندسة المعمارية"},"it":[{"en":"Architectural design and drawings","ar":"التصميم المعماري والمخططات"},{"en":"Residential and commercial layouts","ar":"توزيع المساحات السكنية والتجارية"},{"en":"Interior and exterior design","ar":"التصميم الداخلي والخارجي"},{"en":"3D architectural visualisation","ar":"تصوير معماري ثلاثي الأبعاد"}]},{"h":{"en":"Structural engineering","ar":"الهندسة الإنشائية"},"it":[{"en":"Structural calculations and designs","ar":"الحسابات والتصاميم الإنشائية"},{"en":"Foundations and concrete structures","ar":"الأساسات ومنشآت الباطون"},{"en":"Steel structures","ar":"المنشآت الحديدية"},{"en":"Structural inspections and assessments","ar":"الكشف والتقييم الإنشائي"}]},{"h":{"en":"Civil engineering","ar":"الهندسة المدنية"},"it":[{"en":"Infrastructure and road design","ar":"تصميم البنى التحتية والطرقات"},{"en":"Retaining wall and drainage design","ar":"تصميم جدران الدعم وتصريف المياه"}]},{"h":{"en":"Mechanical engineering","ar":"الهندسة الميكانيكية"},"it":[{"en":"HVAC systems: heating, cooling and ventilation","ar":"أنظمة التدفئة والتبريد والتهوئة"},{"en":"Pumps and water systems","ar":"المضخات وأنظمة المياه"}]},{"h":{"en":"Electrical engineering","ar":"الهندسة الكهربائية"},"it":[{"en":"Electrical installations","ar":"التمديدات الكهربائية"},{"en":"Lighting and distribution systems","ar":"أنظمة الإنارة والتوزيع"},{"en":"Generators and backup systems","ar":"المولّدات وأنظمة الطاقة الاحتياطية"},{"en":"Solar electrical engineering","ar":"الهندسة الكهربائية للطاقة الشمسية"}]},{"h":{"en":"Technical and project management","ar":"الإدارة الفنية وإدارة المشاريع"},"it":[{"en":"Technical studies","ar":"الدراسات الفنية"},{"en":"Quantity surveying","ar":"حساب الكميات"},{"en":"Cost estimation","ar":"تقدير الكلفة"},{"en":"Site supervision","ar":"الإشراف على المواقع"},{"en":"Quality control","ar":"مراقبة الجودة"},{"en":"Project management","ar":"إدارة المشاريع"},{"en":"Permit and approval coordination","ar":"متابعة التراخيص والموافقات"}]}]},{"id":"prefab","n":{"en":"Prefabricated Houses, Chalets & Modular Buildings","ar":"البيوت الجاهزة والشاليهات والمباني المسبقة الصنع"},"s":{"en":"Prefab houses, chalets, offices and modular buildings, turnkey from foundations to handover.","ar":"بيوت جاهزة وشاليهات ومكاتب ومبانٍ مسبقة الصنع، تسليم مفتاح من الأساسات حتى الاستلام."},"note":{"en":"Prime Facilities coordinates the manufacturers, engineering, transportation, installation and final handover.","ar":"تتولّى برايم فاسيليتيز التنسيق مع المصنّعين وأعمال الهندسة والنقل والتركيب حتى التسليم النهائي."},"lead":null,"g":[{"h":null,"it":[{"en":"Prefabricated houses","ar":"بيوت جاهزة"},{"en":"Mountain and countryside chalets","ar":"شاليهات في الجبل والريف"},{"en":"Modular homes and villas","ar":"منازل وفلل بنظام الوحدات"},{"en":"Expandable buildings","ar":"مبانٍ قابلة للتوسعة"},{"en":"Prefabricated offices","ar":"مكاتب جاهزة"},{"en":"Commercial and industrial structures","ar":"منشآت تجارية وصناعية"},{"en":"Custom-designed modular buildings","ar":"مبانٍ بنظام الوحدات بتصميم خاص"},{"en":"Turnkey delivery: foundations, transport, installation and finishing","ar":"تسليم مفتاح: الأساسات والنقل والتركيب والتشطيبات"}]}]},{"id":"maintenance","n":{"en":"Building Maintenance","ar":"صيانة المباني"},"s":{"en":"Planned and emergency maintenance for electrics, plumbing, HVAC, generators and roofs.","ar":"صيانة دورية وطارئة للكهرباء والسباكة والتكييف والمولّدات والأسطح."},"note":null,"lead":null,"g":[{"h":null,"it":[{"en":"Electrical maintenance","ar":"صيانة كهربائية"},{"en":"Plumbing and water systems","ar":"السباكة وأنظمة المياه"},{"en":"Heating, cooling and HVAC maintenance","ar":"صيانة التدفئة والتبريد وأنظمة التكييف والتهوئة"},{"en":"Generator maintenance","ar":"صيانة المولّدات"},{"en":"Waterproofing","ar":"العزل المائي"},{"en":"Roof repairs","ar":"تصليح الأسطح"},{"en":"Painting and general repairs","ar":"دهان وتصليحات عامة"},{"en":"Preventive maintenance","ar":"صيانة وقائية"},{"en":"Emergency maintenance coordination","ar":"تنسيق الصيانة الطارئة"}]}]},{"id":"fm","n":{"en":"Facilities Management","ar":"إدارة المرافق"},"s":{"en":"Day-to-day running of residential and commercial properties, including annual agreements.","ar":"إدارة يومية للعقارات السكنية والتجارية، بما في ذلك اتفاقيات سنوية."},"note":null,"lead":null,"g":[{"h":null,"it":[{"en":"Residential building management","ar":"إدارة المباني السكنية"},{"en":"Commercial property management","ar":"إدارة العقارات التجارية"},{"en":"Office and business facilities","ar":"مرافق المكاتب والشركات"},{"en":"Common-area maintenance","ar":"صيانة الأقسام المشتركة"},{"en":"Annual and technical maintenance contracts","ar":"عقود صيانة سنوية وفنية"},{"en":"Cleaning coordination","ar":"تنسيق أعمال التنظيف"},{"en":"Security service coordination","ar":"تنسيق خدمات الحراسة"},{"en":"Landscaping maintenance","ar":"صيانة المساحات الخضراء"},{"en":"Property inspection and reporting","ar":"الكشف على العقارات وإعداد التقارير"}]}]},{"id":"gardens","n":{"en":"Gardens & Landscaping","ar":"الحدائق وتنسيقها"},"s":{"en":"Garden design, irrigation, planting and outdoor structures, then regular upkeep.","ar":"تصميم الحدائق والريّ والزراعة والمنشآت الخارجية، ثم صيانتها بانتظام."},"note":null,"lead":null,"g":[{"h":null,"it":[{"en":"Garden design","ar":"تصميم الحدائق"},{"en":"Garden renovation","ar":"تجديد الحدائق"},{"en":"Landscaping","ar":"تنسيق المساحات الخارجية"},{"en":"Irrigation systems","ar":"أنظمة الريّ"},{"en":"Tree planting","ar":"زراعة الأشجار"},{"en":"Tree trimming and pruning","ar":"تقليم الأشجار وتشذيبها"},{"en":"Lawn installation and maintenance","ar":"تركيب العشب وصيانته"},{"en":"Outdoor lighting","ar":"الإنارة الخارجية"},{"en":"Pergolas and outdoor structures","ar":"العرائش والمنشآت الخارجية"},{"en":"Swimming pool surroundings","ar":"محيط المسابح"},{"en":"Regular garden maintenance","ar":"صيانة دورية للحدائق"}]}]},{"id":"solar","n":{"en":"Solar Energy Solutions","ar":"حلول الطاقة الشمسية"},"s":{"en":"Solar power and water heating for homes and businesses, designed, sized and maintained.","ar":"طاقة شمسية وتسخين مياه للمنازل والمؤسسات، بالتصميم وتحديد القدرة والصيانة."},"note":{"en":"We work with approved solar suppliers and installers.","ar":"نعمل مع مورّدين ومركّبين معتمدين للطاقة الشمسية."},"lead":null,"g":[{"h":null,"it":[{"en":"Residential solar systems","ar":"أنظمة شمسية سكنية"},{"en":"Commercial solar systems","ar":"أنظمة شمسية تجارية"},{"en":"Solar panels","ar":"ألواح شمسية"},{"en":"Batteries and storage","ar":"بطاريات وتخزين الطاقة"},{"en":"Inverters","ar":"محوّلات (إنفرتر)"},{"en":"Solar water heating","ar":"تسخين المياه بالطاقة الشمسية"},{"en":"System design and sizing","ar":"تصميم الأنظمة وتحديد قدرتها"},{"en":"Installation coordination","ar":"تنسيق التركيب"},{"en":"Maintenance and technical support","ar":"الصيانة والدعم الفني"}]}]},{"id":"civil","n":{"en":"Roads, Civil Works & Earthworks","ar":"الطرقات والأعمال المدنية والحفريات"},"s":{"en":"Roads, drainage, retaining walls and infrastructure, plus excavation, levelling and site preparation, for public and private projects.","ar":"طرقات وتصريف وجدران دعم وبنى تحتية، إلى جانب الحفر والتسوية وتجهيز المواقع، لمشاريع عامة وخاصة."},"note":null,"lead":null,"g":[{"h":{"en":"Roads and civil works","ar":"الطرقات والأعمال المدنية"},"it":[{"en":"Road construction","ar":"إنشاء الطرقات"},{"en":"Road rehabilitation","ar":"إعادة تأهيل الطرقات"},{"en":"Asphalt paving","ar":"التزفيت"},{"en":"Concrete roads","ar":"طرقات من الباطون"},{"en":"Retaining walls","ar":"جدران الدعم"},{"en":"Drainage systems","ar":"أنظمة تصريف المياه"},{"en":"Infrastructure works","ar":"أعمال البنى التحتية"},{"en":"Public and private road projects","ar":"مشاريع طرقات عامة وخاصة"},{"en":"Land development","ar":"تطوير الأراضي"}]},{"h":{"en":"Excavation and earthworks","ar":"الحفريات وأعمال الأتربة"},"it":[{"en":"Land excavation","ar":"حفر الأراضي"},{"en":"Building foundations","ar":"أساسات المباني"},{"en":"Earthmoving","ar":"نقل الأتربة"},{"en":"Demolition coordination","ar":"تنسيق أعمال الهدم"},{"en":"Rock breaking","ar":"تكسير الصخور"},{"en":"Land levelling","ar":"تسوية الأراضي"},{"en":"Backfilling","ar":"الردم"},{"en":"Soil removal","ar":"إزالة التربة"},{"en":"Site preparation","ar":"تجهيز المواقع"}]}]},{"id":"materials","n":{"en":"Building Materials & Supply","ar":"مواد البناء والتوريد"},"s":{"en":"Steel, cement, blocks, ready-mix concrete, aggregates and finishing supplies, delivered to site.","ar":"حديد وإسمنت وبلوك وباطون جاهز ورمل وبحص ولوازم تشطيب، تُسلَّم إلى الموقع."},"note":null,"lead":{"en":"Supply and delivery of:","ar":"توريد وتسليم:"},"g":[{"h":null,"it":[{"en":"Steel and reinforcement bars","ar":"الحديد وقضبان التسليح"},{"en":"Cement","ar":"الإسمنت"},{"en":"Concrete blocks","ar":"حجارة البلوك"},{"en":"Ready-mix concrete","ar":"الباطون الجاهز"},{"en":"Sand and aggregates","ar":"الرمل والبحص"},{"en":"Insulation materials","ar":"مواد العزل"},{"en":"Building and finishing supplies","ar":"لوازم البناء والتشطيب"}]}]},{"id":"transport","n":{"en":"Transportation & Equipment","ar":"النقل والمعدات"},"s":{"en":"Trucks, site logistics, heavy-equipment transport and machinery hire.","ar":"شاحنات وخدمات لوجستية للمواقع ونقل معدات ثقيلة واستئجار آليات."},"note":null,"lead":null,"g":[{"h":null,"it":[{"en":"Pickup truck supply","ar":"تأمين شاحنات بيك أب"},{"en":"Truck transportation","ar":"النقل بالشاحنات"},{"en":"Heavy equipment transportation","ar":"نقل المعدات الثقيلة"},{"en":"Excavator and machinery rental coordination","ar":"تنسيق استئجار الحفّارات والآليات"},{"en":"Site delivery and logistics","ar":"التوصيل إلى المواقع والخدمات اللوجستية"}]}]}];
+const CAT = [{"id":"construction","n":{"en":"Construction & Renovation","ar":"البناء والترميم"},"s":{"en":"New builds, full renovations, extensions and finishing, for homes and commercial buildings.","ar":"بناء جديد وترميم كامل وتوسعات وتشطيبات، للمنازل والمباني التجارية."},"note":null,"lead":null,"g":[{"h":null,"it":[{"en":"Residential and commercial construction","ar":"بناء سكني وتجاري"},{"en":"Complete building renovations","ar":"ترميم كامل للمباني"},{"en":"Extensions and additional floors","ar":"توسعات وإضافة طوابق"},{"en":"Interior and exterior finishing","ar":"تشطيبات داخلية وخارجية"},{"en":"Painting, plastering and tiling","ar":"دهان وتلييس وتبليط"},{"en":"Roofing and waterproofing","ar":"أعمال الأسطح والعزل المائي"},{"en":"Swimming pools","ar":"المسابح"},{"en":"Masonry and concrete works","ar":"أعمال الحجر والباطون"}]}]},{"id":"engineering","n":{"en":"Engineering Solutions","ar":"الحلول الهندسية"},"s":{"en":"Architectural, structural, civil, mechanical and electrical engineering, with project management through to permits.","ar":"هندسة معمارية وإنشائية ومدنية وميكانيكية وكهربائية، مع إدارة المشاريع وصولاً إلى التراخيص."},"note":{"en":"Engineering services and official technical sign-offs will be provided by appropriately qualified and licensed professionals.","ar":"تُقدَّم الخدمات الهندسية والتواقيع الفنية الرسمية من قِبل مهنيين مؤهّلين ومرخّصين أصولاً."},"lead":null,"g":[{"h":{"en":"Architectural engineering","ar":"الهندسة المعمارية"},"it":[{"en":"Architectural design and drawings","ar":"التصميم المعماري والمخططات"},{"en":"Residential and commercial layouts","ar":"توزيع المساحات السكنية والتجارية"},{"en":"Interior and exterior design","ar":"التصميم الداخلي والخارجي"},{"en":"3D architectural visualisation","ar":"تصوير معماري ثلاثي الأبعاد"}]},{"h":{"en":"Structural engineering","ar":"الهندسة الإنشائية"},"it":[{"en":"Structural calculations and designs","ar":"الحسابات والتصاميم الإنشائية"},{"en":"Foundations and concrete structures","ar":"الأساسات ومنشآت الباطون"},{"en":"Steel structures","ar":"المنشآت الحديدية"},{"en":"Structural inspections and assessments","ar":"الكشف والتقييم الإنشائي"}]},{"h":{"en":"Civil engineering","ar":"الهندسة المدنية"},"it":[{"en":"Infrastructure and road design","ar":"تصميم البنى التحتية والطرقات"},{"en":"Retaining wall and drainage design","ar":"تصميم جدران الدعم وتصريف المياه"}]},{"h":{"en":"Mechanical engineering","ar":"الهندسة الميكانيكية"},"it":[{"en":"HVAC systems: heating, cooling and ventilation","ar":"أنظمة التدفئة والتبريد والتهوئة"},{"en":"Pumps and water systems","ar":"المضخات وأنظمة المياه"}]},{"h":{"en":"Electrical engineering","ar":"الهندسة الكهربائية"},"it":[{"en":"Electrical installations","ar":"التمديدات الكهربائية"},{"en":"Lighting and distribution systems","ar":"أنظمة الإنارة والتوزيع"},{"en":"Generators and backup systems","ar":"المولّدات وأنظمة الطاقة الاحتياطية"},{"en":"Solar electrical engineering","ar":"الهندسة الكهربائية للطاقة الشمسية"}]},{"h":{"en":"Technical and project management","ar":"الإدارة الفنية وإدارة المشاريع"},"it":[{"en":"Technical studies","ar":"الدراسات الفنية"},{"en":"Quantity surveying","ar":"حساب الكميات"},{"en":"Cost estimation","ar":"تقدير الكلفة"},{"en":"Site supervision","ar":"الإشراف على المواقع"},{"en":"Quality control","ar":"مراقبة الجودة"},{"en":"Project management","ar":"إدارة المشاريع"},{"en":"Permit and approval coordination","ar":"متابعة التراخيص والموافقات"}]}]},{"id":"prefab","n":{"en":"Prefabricated Houses, Chalets & Modular Buildings","ar":"البيوت الجاهزة والشاليهات والمباني المسبقة الصنع"},"s":{"en":"Prefab houses, chalets, offices and modular buildings, turnkey from foundations to handover.","ar":"بيوت جاهزة وشاليهات ومكاتب ومبانٍ مسبقة الصنع، تسليم مفتاح من الأساسات حتى الاستلام."},"note":{"en":"Prime Facilities coordinates the manufacturers, engineering, transportation, installation and final handover.","ar":"تتولّى برايم لإدارة المرافق التنسيق مع المصنّعين وأعمال الهندسة والنقل والتركيب حتى التسليم النهائي."},"lead":null,"g":[{"h":null,"it":[{"en":"Prefabricated houses","ar":"بيوت جاهزة"},{"en":"Mountain and countryside chalets","ar":"شاليهات في الجبل والريف"},{"en":"Modular homes and villas","ar":"منازل وفلل بنظام الوحدات"},{"en":"Expandable buildings","ar":"مبانٍ قابلة للتوسعة"},{"en":"Prefabricated offices","ar":"مكاتب جاهزة"},{"en":"Commercial and industrial structures","ar":"منشآت تجارية وصناعية"},{"en":"Custom-designed modular buildings","ar":"مبانٍ بنظام الوحدات بتصميم خاص"},{"en":"Turnkey delivery: foundations, transport, installation and finishing","ar":"تسليم مفتاح: الأساسات والنقل والتركيب والتشطيبات"}]}]},{"id":"maintenance","n":{"en":"Building Maintenance","ar":"صيانة المباني"},"s":{"en":"Planned and emergency maintenance for electrics, plumbing, HVAC, generators and roofs.","ar":"صيانة دورية وطارئة للكهرباء والسباكة والتكييف والمولّدات والأسطح."},"note":null,"lead":null,"g":[{"h":null,"it":[{"en":"Electrical maintenance","ar":"صيانة كهربائية"},{"en":"Plumbing and water systems","ar":"السباكة وأنظمة المياه"},{"en":"Heating, cooling and HVAC maintenance","ar":"صيانة التدفئة والتبريد وأنظمة التكييف والتهوئة"},{"en":"Generator maintenance","ar":"صيانة المولّدات"},{"en":"Waterproofing","ar":"العزل المائي"},{"en":"Roof repairs","ar":"تصليح الأسطح"},{"en":"Painting and general repairs","ar":"دهان وتصليحات عامة"},{"en":"Preventive maintenance","ar":"صيانة وقائية"},{"en":"Emergency maintenance coordination","ar":"تنسيق الصيانة الطارئة"}]}]},{"id":"fm","n":{"en":"Facilities Management","ar":"إدارة المرافق"},"s":{"en":"Day-to-day running of residential and commercial properties, including annual agreements.","ar":"إدارة يومية للعقارات السكنية والتجارية، بما في ذلك اتفاقيات سنوية."},"note":null,"lead":null,"g":[{"h":null,"it":[{"en":"Residential building management","ar":"إدارة المباني السكنية"},{"en":"Commercial property management","ar":"إدارة العقارات التجارية"},{"en":"Office and business facilities","ar":"مرافق المكاتب والشركات"},{"en":"Common-area maintenance","ar":"صيانة الأقسام المشتركة"},{"en":"Annual and technical maintenance contracts","ar":"عقود صيانة سنوية وفنية"},{"en":"Cleaning coordination","ar":"تنسيق أعمال التنظيف"},{"en":"Security service coordination","ar":"تنسيق خدمات الحراسة"},{"en":"Landscaping maintenance","ar":"صيانة المساحات الخضراء"},{"en":"Property inspection and reporting","ar":"الكشف على العقارات وإعداد التقارير"}]}]},{"id":"gardens","n":{"en":"Gardens & Landscaping","ar":"الحدائق وتنسيقها"},"s":{"en":"Garden design, irrigation, planting and outdoor structures, then regular upkeep.","ar":"تصميم الحدائق والريّ والزراعة والمنشآت الخارجية، ثم صيانتها بانتظام."},"note":null,"lead":null,"g":[{"h":null,"it":[{"en":"Garden design","ar":"تصميم الحدائق"},{"en":"Garden renovation","ar":"تجديد الحدائق"},{"en":"Landscaping","ar":"تنسيق المساحات الخارجية"},{"en":"Irrigation systems","ar":"أنظمة الريّ"},{"en":"Tree planting","ar":"زراعة الأشجار"},{"en":"Tree trimming and pruning","ar":"تقليم الأشجار وتشذيبها"},{"en":"Lawn installation and maintenance","ar":"تركيب العشب وصيانته"},{"en":"Outdoor lighting","ar":"الإنارة الخارجية"},{"en":"Pergolas and outdoor structures","ar":"العرائش والمنشآت الخارجية"},{"en":"Swimming pool surroundings","ar":"محيط المسابح"},{"en":"Regular garden maintenance","ar":"صيانة دورية للحدائق"}]}]},{"id":"solar","n":{"en":"Solar Energy Solutions","ar":"حلول الطاقة الشمسية"},"s":{"en":"Solar power and water heating for homes and businesses, designed, sized and maintained.","ar":"طاقة شمسية وتسخين مياه للمنازل والمؤسسات، بالتصميم وتحديد القدرة والصيانة."},"note":{"en":"We work with approved solar suppliers and installers.","ar":"نعمل مع مورّدين ومركّبين معتمدين للطاقة الشمسية."},"lead":null,"g":[{"h":null,"it":[{"en":"Residential solar systems","ar":"أنظمة شمسية سكنية"},{"en":"Commercial solar systems","ar":"أنظمة شمسية تجارية"},{"en":"Solar panels","ar":"ألواح شمسية"},{"en":"Batteries and storage","ar":"بطاريات وتخزين الطاقة"},{"en":"Inverters","ar":"محوّلات (إنفرتر)"},{"en":"Solar water heating","ar":"تسخين المياه بالطاقة الشمسية"},{"en":"System design and sizing","ar":"تصميم الأنظمة وتحديد قدرتها"},{"en":"Installation coordination","ar":"تنسيق التركيب"},{"en":"Maintenance and technical support","ar":"الصيانة والدعم الفني"}]}]},{"id":"civil","n":{"en":"Roads, Civil Works & Earthworks","ar":"الطرقات والأعمال المدنية والحفريات"},"s":{"en":"Roads, drainage, retaining walls and infrastructure, plus excavation, levelling and site preparation, for public and private projects.","ar":"طرقات وتصريف وجدران دعم وبنى تحتية، إلى جانب الحفر والتسوية وتجهيز المواقع، لمشاريع عامة وخاصة."},"note":null,"lead":null,"g":[{"h":{"en":"Roads and civil works","ar":"الطرقات والأعمال المدنية"},"it":[{"en":"Road construction","ar":"إنشاء الطرقات"},{"en":"Road rehabilitation","ar":"إعادة تأهيل الطرقات"},{"en":"Asphalt paving","ar":"التزفيت"},{"en":"Concrete roads","ar":"طرقات من الباطون"},{"en":"Retaining walls","ar":"جدران الدعم"},{"en":"Drainage systems","ar":"أنظمة تصريف المياه"},{"en":"Infrastructure works","ar":"أعمال البنى التحتية"},{"en":"Public and private road projects","ar":"مشاريع طرقات عامة وخاصة"},{"en":"Land development","ar":"تطوير الأراضي"}]},{"h":{"en":"Excavation and earthworks","ar":"الحفريات وأعمال الأتربة"},"it":[{"en":"Land excavation","ar":"حفر الأراضي"},{"en":"Building foundations","ar":"أساسات المباني"},{"en":"Earthmoving","ar":"نقل الأتربة"},{"en":"Demolition coordination","ar":"تنسيق أعمال الهدم"},{"en":"Rock breaking","ar":"تكسير الصخور"},{"en":"Land levelling","ar":"تسوية الأراضي"},{"en":"Backfilling","ar":"الردم"},{"en":"Soil removal","ar":"إزالة التربة"},{"en":"Site preparation","ar":"تجهيز المواقع"}]}]},{"id":"materials","n":{"en":"Building Materials & Supply","ar":"مواد البناء والتوريد"},"s":{"en":"Steel, cement, blocks, ready-mix concrete, aggregates and finishing supplies, delivered to site.","ar":"حديد وإسمنت وبلوك وباطون جاهز ورمل وبحص ولوازم تشطيب، تُسلَّم إلى الموقع."},"note":null,"lead":{"en":"Supply and delivery of:","ar":"توريد وتسليم:"},"g":[{"h":null,"it":[{"en":"Steel and reinforcement bars","ar":"الحديد وقضبان التسليح"},{"en":"Cement","ar":"الإسمنت"},{"en":"Concrete blocks","ar":"حجارة البلوك"},{"en":"Ready-mix concrete","ar":"الباطون الجاهز"},{"en":"Sand and aggregates","ar":"الرمل والبحص"},{"en":"Insulation materials","ar":"مواد العزل"},{"en":"Building and finishing supplies","ar":"لوازم البناء والتشطيب"}]}]},{"id":"transport","n":{"en":"Transportation & Equipment","ar":"النقل والمعدات"},"s":{"en":"Trucks, site logistics, heavy-equipment transport and machinery hire.","ar":"شاحنات وخدمات لوجستية للمواقع ونقل معدات ثقيلة واستئجار آليات."},"note":null,"lead":null,"g":[{"h":null,"it":[{"en":"Pickup truck supply","ar":"تأمين شاحنات بيك أب"},{"en":"Truck transportation","ar":"النقل بالشاحنات"},{"en":"Heavy equipment transportation","ar":"نقل المعدات الثقيلة"},{"en":"Excavator and machinery rental coordination","ar":"تنسيق استئجار الحفّارات والآليات"},{"en":"Site delivery and logistics","ar":"التوصيل إلى المواقع والخدمات اللوجستية"}]}]}];
 const AREAS = [['beirut', 'Beirut', 'بيروت'], ['ml', 'Mount Lebanon', 'جبل لبنان'], ['north', 'North', 'الشمال'], ['akkar', 'Akkar', 'عكار'], ['bekaa', 'Bekaa', 'البقاع'], ['bh', 'Baalbek-Hermel', 'بعلبك الهرمل'], ['south', 'South', 'الجنوب'], ['nab', 'Nabatieh', 'النبطية']];
 // map positions: lat, lon, label side (w/e). Governorates are pinned at their main town.
 const AREA_LL = { beirut: [33.893, 35.502, 'w'], ml: [33.93, 35.68, 'e'], north: [34.43, 35.84, 'w'], akkar: [34.545, 36.08, 'e'], bekaa: [33.85, 35.9, 'e'], bh: [34.006, 36.21, 'e'], south: [33.56, 35.37, 'w'], nab: [33.378, 35.484, 'e'] };
@@ -520,7 +549,7 @@ const EN = {};
 $$('[data-t]').forEach(el => { EN[el.dataset.t] = el.innerHTML; });
 $$('[data-ta]').forEach(el => { const [a, k] = el.dataset.ta.split('|'); EN[k] = el.getAttribute(a); });
 
-const svcSel = $('#f-svc'), areaSel = $('#f-area'), out = $('#out'), msg = $('#msg'), cps = $('#cps'), tag = $('#tag'), langBtn = $('#lang');
+const svcSel = $('#f-svc'), areaSel = $('#f-area'), out = $('#out'), msg = $('#msg'), cps = $('#cps'), langBtn = $('#lang');
 UI.en.hero = {
   group: 'Parts of the street. Choose one to see which service covers it.',
   steps: ['Reported', 'Booked', 'Signed off'],
@@ -609,7 +638,6 @@ function setLang(l) {
   H.lang = l; H.dir = l === 'ar' ? 'rtl' : 'ltr';
   $$('[data-t]').forEach(el => { const v = D[el.dataset.t]; if (v != null) el.innerHTML = v; });
   $$('[data-ta]').forEach(el => { const [a, k] = el.dataset.ta.split('|'); if (D[k] != null) el.setAttribute(a, D[k]); });
-  tag.textContent = u.tag; tag.lang = l === 'ar' ? 'en' : 'ar'; tag.dir = l === 'ar' ? 'ltr' : 'rtl'; tag.classList.toggle('lat', l === 'ar');
   langBtn.textContent = u.toggle; langBtn.lang = u.toggleLang;
   document.title = u.title;
   out.hidden = true;
@@ -623,6 +651,7 @@ function setPhones() {
   $$('[data-phone]').forEach(e => { e.textContent = CFG.phone || '+961 XX XXX XXX'; });
   $$('[data-tel]').forEach(a => { if (CFG.phone) a.href = 'tel:' + CFG.phone.replace(/\s/g, ''); });
   $$('[data-wa]').forEach(a => { if (CFG.wa) { a.href = 'https://wa.me/' + CFG.wa; a.target = '_blank'; a.rel = 'noopener'; } });
+  document.getElementById('ptwa').href = 'https://wa.me/' + (CFG.wa || '') + '?text=' + encodeURIComponent(UI[lang].partner);
 }
 
 // ---- hero: the street model, its hotspots and the job story
@@ -635,7 +664,7 @@ const PHONE = matchMedia('(pointer: coarse)').matches && Math.min(screen.width, 
 const POSE = {"d":{"solar":[0.5701,0.1929],"maintenance":[0.5476,0.4322],"fm":[0.4764,0.4732],"construction":[0.3376,0.218],"engineering":[0.2,0.3303],"civil":[0.2916,0.3524],"materials":[0.3398,0.4555],"transport":[0.1517,0.4433],"prefab":[0.7828,0.4184],"gardens":[0.8,0.5851]},"m":{"solar":[0.5715,0.1337],"maintenance":[0.5483,0.4122],"fm":[0.4747,0.4604],"construction":[0.3348,0.1715],"engineering":[0.1953,0.2992],"civil":[0.2867,0.3228],"materials":[0.335,0.4405],"transport":[0.1408,0.426],"prefab":[0.7912,0.3965],"gardens":[0.8136,0.5907]}};
 const HERO = { api: null, stage: -1, part: null, done: false, an: null, t: [] };
 const hs = $('#hs'), job = $('#job'), stage = $('#stage');
-hs.innerHTML = CAT.map(c => `<button type="button" class="hp" data-part="${c.id}" aria-pressed="false"><span class="tip"></span></button>`).join('');
+hs.innerHTML = CAT.map(c => `<button type="button" class="hp" data-part="${c.id}" aria-pressed="false"><i aria-hidden="true"></i><span class="tip"></span></button>`).join('');
 function heroText() {
   const u = UI[lang].hero;
   hs.setAttribute('aria-label', u.group);
@@ -706,7 +735,7 @@ function playStory() {
   HERO.done = false; job.removeAttribute('aria-live'); hs.classList.remove('on');
   if (reduce) { setStage(2); finishStory(); return; }
   setStage(0);
-  HERO.t = [setTimeout(() => setStage(1), 2000), setTimeout(() => setStage(2), 4200), setTimeout(finishStory, 5000)];
+  HERO.t = [setTimeout(() => setStage(1), 2600), setTimeout(() => setStage(2), 5600), setTimeout(finishStory, 6600)];
 }
 function selectPart(id, quiet) {
   if (id && !HERO.done) { stopStory(); setStage(2); finishStory(); }
@@ -823,7 +852,7 @@ const STILL = (location.search.match(/[?&]still=(d|m)/) || [])[1];
 const fontsP = Promise.race([document.fonts ? document.fonts.ready : null, wait(700)]);
 if (STILL) {
   // render the fallback image: tools/scene/poster.js
-  H.classList.remove('anim'); H.classList.add('still', 'still-' + STILL);
+  H.classList.remove('anim', 'intro'); H.classList.add('still', 'still-' + STILL);
   sceneP.then(m => { mount3d(m); HERO.api.story(2, true); setTimeout(() => { const a = HERO.api.anchors(), w = stage.clientWidth, h = stage.clientHeight, o = {}; for (const k in a) o[k] = [+(a[k].x / w).toFixed(4), +(a[k].y / h).toFixed(4)]; window.__pose = o; }, 300); });
 } else if (window.gsap && !reduce) {
   try {
@@ -841,31 +870,32 @@ if (STILL) {
       const bx = sr.left + (pa ? pa.x : sr.width / 2) - hr.left, by = sr.top + (pa ? pa.y : sr.height / 2) - hr.top;
       const land = gsap.timeline({ paused: true })
         .add(() => { setStage(0); pin.classList.add('cur'); })
-        .fromTo(pin, { scale: 0 }, { scale: 1, duration: .45, ease: 'back.out(2)', immediateRender: false })
-        .fromTo('#job', { autoAlpha: 0, y: 8 }, { autoAlpha: 1, y: 0, duration: .45, ease: 'power2.out', immediateRender: false }, '-=.2')
-        .add(() => { gsap.set(pin, { clearProps: 'transform' }); placePins(HERO.api ? HERO.api.anchors() : HERO.an); playStory(); });
+        .fromTo(pin, { autoAlpha: 0 }, { autoAlpha: 1, duration: .5, ease: 'power1.out', immediateRender: false })
+        .fromTo('#job', { autoAlpha: 0, y: 6 }, { autoAlpha: 1, y: 0, duration: .7, ease: 'power2.out', immediateRender: false }, '-=.3')
+        .add(() => { gsap.set(pin, { clearProps: 'opacity,visibility' }); placePins(HERO.api ? HERO.api.anchors() : HERO.an); playStory(); });
       gsap.set('#job', { autoAlpha: 0 });
       // First load of a visit, opened at the top: the mark draws in the middle of the screen, then settles into place.
-      let big = scrollY < 40 && !location.hash;
-      try { big = big && !sessionStorage.getItem('pf-intro'); sessionStorage.setItem('pf-intro', '1'); } catch (e) {}
-      if (big) {
-        const top = Math.max($('header').getBoundingClientRect().bottom, hr.top), bot = Math.min(innerHeight, hr.bottom);
-        const sz = Math.max(mk.width, Math.min(128, innerWidth * .28));
+      // The header is hidden meanwhile (html.intro, set in <head>) and comes back as the mark leaves the middle.
+      const big = H.classList.contains('intro') && scrollY < 40;
+      if (!big) H.classList.remove('intro');
+      else {
+        const top = 0, bot = Math.min(innerHeight, hr.bottom);
+        const sz = Math.max(mk.width, Math.min(240, innerWidth * .42, (bot - top) * .32));
         gsap.set('#hm', { x: innerWidth / 2 - (mk.left + mk.width / 2), y: (top + bot) / 2 - (mk.top + mk.height / 2), scale: sz / mk.width, transformOrigin: '50% 50%' });
       }
       const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
       tl.from('#hm-dot', { scale: 0, svgOrigin: '74 48', duration: .5 })
         .from('#hm-ring', { strokeDashoffset: 157.08, duration: .75, ease: 'power2.inOut' }, '+=.05')
         .from('#hm-stem', { scaleY: 0, svgOrigin: '35 14', duration: .5 }, '-=.3');
-      if (big) tl.to('#hm', { x: 0, y: 0, scale: 1, duration: .85, ease: 'power3.inOut', clearProps: 'transform' }, '+=.15');
-      tl.from('.hl .l > span', { yPercent: 110, duration: .7, stagger: .08 }, big ? '-=.3' : '-=.35');
+      if (big) tl.to('#hm', { x: 0, y: 0, scale: 1, duration: .85, ease: 'power3.inOut', clearProps: 'transform' }, '+=.2').add(() => H.classList.remove('intro'), '<.1');
+      tl.from('.hl .l > span', { yPercent: 110, duration: .9, ease: 'power2.out', stagger: .1 }, big ? '-=.3' : '-=.35');
       if (api) api.intro(tl, '-=.55'); else tl.from('.pst', { autoAlpha: 0, y: 24, duration: .7 }, '-=.55');
-      tl.from('.hero .r', { autoAlpha: 0, y: 12, duration: .5, stagger: .07 }, api ? '-=1.4' : '-=.5');
+      tl.from('.hero .r', { autoAlpha: 0, y: 6, duration: .7, ease: 'power1.out', stagger: .08 }, api ? '-=1.4' : '-=.5');
       if (hr.top + by < innerHeight - 40 && pa) {
         gsap.set(fly, { width: dA, height: dA, x: ax - dA / 2, y: ay - dA / 2 });
         tl.set(fly, { visibility: 'visible' }, '-=.25')
-          .to(fly, { x: bx - dB / 2, width: dB, height: dB, duration: .85, ease: 'power1.inOut' })
-          .to(fly, { y: by - dB / 2, duration: .85, ease: 'power2.in' }, '<')
+          .to(fly, { x: bx - dB / 2, width: dB, height: dB, duration: 1.2, ease: 'sine.inOut' })
+          .to(fly, { y: by - dB / 2, duration: 1.2, ease: 'sine.inOut' }, '<')
           .set(fly, { visibility: 'hidden' })
           .add(() => { land.play(); fly.remove(); });
       } else {
@@ -876,16 +906,16 @@ if (STILL) {
       H.classList.remove('anim');
       if (!api) sceneP.then(late => {
         if (HERO.api) return;
-        try { mount3d(late); gsap.from('.gl', { autoAlpha: 0, duration: .6 }); } catch (e) {}
+        try { mount3d(late); gsap.from('.gl', { autoAlpha: 0, duration: 1 }); } catch (e) {}
       }, () => {});
     };
     fontsP.then(() => Promise.race([sceneP.catch(() => null), wait(500).then(() => null)])).then(run, () => run(null));
     if (window.ScrollTrigger) {
       gsap.registerPlugin(ScrollTrigger);
       gsap.matchMedia().add('(min-width: 761px)', () => {
-        gsap.fromTo('#trk', { '--p': 0 }, { '--p': 1, ease: 'none', scrollTrigger: { trigger: '#trk', start: 'top 80%', end: 'bottom 45%', scrub: .6 } });
+        gsap.fromTo('#trk', { '--p': 0 }, { '--p': 1, ease: 'none', scrollTrigger: { trigger: '#trk', start: 'top 80%', end: 'bottom 45%', scrub: 1.2 } });
       });
-      gsap.from('#thr .msgs li', { autoAlpha: 0, y: 10, duration: .4, stagger: .45, ease: 'power2.out', scrollTrigger: { trigger: '#thr', start: 'top 70%', once: true } });
+      gsap.from('#thr .msgs li', { autoAlpha: 0, y: 4, duration: .6, stagger: .3, ease: 'power1.out', scrollTrigger: { trigger: '#thr', start: 'top 70%', once: true } });
     }
   } catch (err) { H.classList.remove('anim'); playStory(); }
 } else {

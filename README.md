@@ -11,6 +11,7 @@ Bilingual (English / Arabic, RTL) one-page site for Prime Facilities, built on b
 ## 3D
 Two scenes are drawn with three.js, both from `tools/scene/scene.js`, bundled to `assets/scene.js` (about 140 KB gzipped):
 
+- Materials are physically based (glass, water, panels and metal reflect a soft studio environment) under a warm low sun with soft shadows. Motion is kept calm: the model fades in and settles instead of building piece by piece.
 - **Hero street model.** Every service has a part on the model: hotspots and taps open that service, and the job story (reported, booked, signed off) plays once on load.
 - **Coverage map** in "Where we work". It mounts only when that section comes near.
 
