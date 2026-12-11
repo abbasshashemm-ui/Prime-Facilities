@@ -56,7 +56,7 @@ function head({ path, title, desc }) {
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="/assets/page.css">
 <script>(function(){var d=document.documentElement;d.dataset.titleEn=${JSON.stringify(title.en + ' | Prime Facilities')};d.dataset.titleAr=${JSON.stringify(title.ar + ' | برايم لإدارة المرافق')};try{if(localStorage.getItem('pf-lang')==='ar'){d.lang='ar';d.dir='rtl';document.title=d.dataset.titleAr}}catch(e){}})();</script>
 </head>
@@ -110,7 +110,7 @@ function cta() {
   return `<section class="band dk ctb ctb-s" aria-labelledby="cta-h">
 <div class="wrap ctw">
 <div>
-<h2 id="cta-h" class="cth">${bi('<span class="l">One call.</span> <span class="l">Every trade.</span> <span class="l cu-l">Fully accountable.</span>', '<span class="l">اتصال واحد.</span> <span class="l">كل الاختصاصات.</span> <span class="l cu-l">مسؤولية كاملة.</span>')}</h2>
+<h2 id="cta-h" class="cth">${bi('One call. Every trade. Fully accountable.', 'اتصال واحد. كل الاختصاصات. مسؤولية كاملة.')}</h2>
 </div>
 <div>
 ${bi('Tell us what you need and where. One person picks it up and stays with it until you sign off.', 'أخبرنا ما الذي تحتاجه وأين. شخص واحد يتسلّم طلبك ويبقى معه حتى توقيعك على التسليم.', 'p', ' class="ctp"')}

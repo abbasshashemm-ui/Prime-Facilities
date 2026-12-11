@@ -459,7 +459,8 @@ float vn(vec3 x) {
       }
       if (fine) {
         if (!opt.calm) yawT = Math.max(-LIM, Math.min(LIM, rest + ((e.clientX - r.left) / r.width - .5) * .06));
-        const p = pick(e);
+        // parts only light up when the page listens for them (the hero no longer does)
+        const p = opt.onPick || opt.onHover ? pick(e) : null;
         if (p !== hover) { hover = p; cv.style.cursor = p ? 'pointer' : ''; glow(); if (opt.onHover) opt.onHover(p); }
         invalidate();
       }
