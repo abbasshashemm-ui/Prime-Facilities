@@ -24,7 +24,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
 <link rel="modulepreload" href="/assets/scene.js">
 <script>
 (function(){var d=document.documentElement;try{if(localStorage.getItem('pf-lang')==='ar'){d.lang='ar';d.dir='rtl'}}catch(e){}if(!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('anim');var i=!location.hash&&!/[?&]still=/.test(location.search);try{i=i&&!sessionStorage.getItem('pf-intro');sessionStorage.setItem('pf-intro','1')}catch(e){}if(i)d.classList.add('intro');setTimeout(function(){if(!window.gsap)d.classList.remove('anim','intro')},2500);setTimeout(function(){d.classList.remove('intro')},6000)}})();
@@ -34,10 +34,11 @@
    IDEA the company's own job sheet: one point, one named contact, a job moving through three states
    PICTURE the P mark drawing itself around its copper point; later a job token travelling from request to sign-off
    COLOUR white and Mist carry the page, Deep Navy carries the weight, Copper only for the point and the WhatsApp action
-   TYPE Outfit 600 display + Outfit 400 text, IBM Plex Sans Arabic for Arabic (the brand's own pairing)
+   TYPE IBM Plex Sans 600/400 for English, IBM Plex Sans Arabic for Arabic, IBM Plex Mono for phone numbers
    LAYOUT laptop: navy hero, headline at the reading start, mark opposite; phone: small mark, headline, actions; RTL mirrors all but the mark */
 /* @shared:start (copied into assets/page.css by tools/pages/build.mjs) */
-:root{color-scheme:light;--bp:#BCD3F0;--navy:#10264A;--steel:#2C4670;--cu:#D9772F;--mist:#F3F5F8;--ink:#1D2430;--mut:#555E6E;--line:#C9D1DD;--rule:#E3E8EF;--soft:#D6DDE8;--g:clamp(20px,3vw,40px);--ff:Outfit,'IBM Plex Sans Arabic',system-ui,sans-serif}
+:root{color-scheme:light;--bp:#BCD3F0;--navy:#10264A;--steel:#2C4670;--cu:#D9772F;--mist:#F3F5F8;--ink:#1D2430;--mut:#555E6E;--line:#C9D1DD;--rule:#E3E8EF;--soft:#D6DDE8;--g:clamp(20px,3vw,40px);--ff:'IBM Plex Sans','IBM Plex Sans Arabic',system-ui,sans-serif;--fm:'IBM Plex Mono',ui-monospace,monospace}
+html[lang=ar]{--ff:'IBM Plex Sans Arabic','IBM Plex Sans',system-ui,sans-serif}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
@@ -62,7 +63,7 @@ a{color:inherit}
 .btn.cu:hover{background:#E58A45}
 .btn.nv{background:var(--navy);color:#fff}
 .btn.nv:hover{background:var(--steel)}
-.btn.gh{border-color:rgba(255,255,255,.55);color:#fff;background:transparent}
+.btn.gh{border-width:1px;border-color:rgba(255,255,255,.28);color:#fff;background:transparent;padding-inline:20px}
 .btn.gh:hover{border-color:#fff;background:rgba(255,255,255,.08)}
 .btn.ln{border-color:var(--navy);color:var(--navy);background:#fff}
 .btn.ln:hover{background:var(--mist)}
@@ -148,8 +149,8 @@ html[dir=rtl] .fl-rtl{transform:scaleX(-1)}
 html[dir=rtl] .ctb .wrap{position:relative}
 .cth{font-size:clamp(36px,4.4vw,60px);line-height:1.05;letter-spacing:-.025em;margin-bottom:20px}
 .btn.lg{min-height:56px;padding:0 26px;font-size:17px}
-.btn.lg [data-phone]{font-size:18px}
-[data-phone]{unicode-bidi:isolate;white-space:nowrap}
+.btn.lg [data-phone]{font-size:17px}
+[data-phone]{unicode-bidi:isolate;white-space:nowrap;font-family:var(--fm);font-weight:500;font-variant-numeric:tabular-nums;letter-spacing:0}
 html[lang=ar] body{line-height:1.75}
 html[lang=ar] h1,html[lang=ar] h2,html[lang=ar] h3{letter-spacing:0;line-height:1.35}
 /* @shared:end */
@@ -159,18 +160,20 @@ html[lang=ar] h1,html[lang=ar] h2,html[lang=ar] h3{letter-spacing:0;line-height:
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,var(--navy) 35%,#0b1d3a 100%);clip-path:inset(calc(var(--hp) * var(--hi)) round calc(var(--hp) * var(--hr)));will-change:clip-path}
 .hgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:var(--g);align-items:center}
 .htext{padding-bottom:clamp(24px,3vw,48px)}
-.hmk{display:block;width:clamp(64px,6vw,84px);height:auto;margin-bottom:28px;overflow:visible}
+.hmk{display:none;position:fixed;z-index:40;margin:0;overflow:visible;pointer-events:none}
+html.intro .hmk,.hmk.land{display:block}
 .scene{position:relative;width:100%;max-width:680px;justify-self:end}
+.scene::before{content:"";position:absolute;inset:-6% -6% 0;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,rgba(44,70,112,.55),transparent),repeating-linear-gradient(0deg,transparent 0 31px,rgba(188,211,240,.07) 31px 32px),repeating-linear-gradient(90deg,transparent 0 31px,rgba(188,211,240,.07) 31px 32px);-webkit-mask-image:radial-gradient(closest-side,#000 40%,transparent);mask-image:radial-gradient(closest-side,#000 40%,transparent)}
 .stage{position:relative;aspect-ratio:4/3}
 .stage>.gl,.pst,.pst img{position:absolute;inset:0;width:100%;height:100%;display:block}
 .stage>.gl{touch-action:pan-y;-webkit-tap-highlight-color:transparent;outline:none}
 .pst img{object-fit:contain}
 .stage>.gl,.pst{-webkit-mask-image:linear-gradient(to right,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(to right,transparent,#000 6%,#000 94%,transparent)}
 .is3d .pst{opacity:0;pointer-events:none}
-.hl{font-size:clamp(36px,5vw,68px);line-height:1.02;letter-spacing:-.025em;margin-bottom:28px}
+.hl{font-size:clamp(36px,5vw,68px);line-height:1.08;letter-spacing:-.03em;margin-bottom:24px}
 .hl .l{display:block;overflow:hidden;padding-bottom:.06em}
 .hl .l>span{display:inline-block}
-.lead{font-size:clamp(17px,1.4vw,19px);color:var(--soft);max-width:34em;margin-bottom:32px}
+.lead{font-size:clamp(17px,1.4vw,19px);line-height:1.6;color:#CBD5E1;max-width:52ch;margin-bottom:32px}
 .ar{font-family:'IBM Plex Sans Arabic',sans-serif;font-weight:600;font-size:21px;color:var(--soft);margin-top:28px}
 .ar.lat{font-family:var(--ff);font-weight:500;font-size:19px}
 html[dir=ltr] .ar{text-align:left}
@@ -814,22 +817,25 @@ if (STILL) {
     const run = m => {
       let api = null;
       if (m) { try { api = mount3d(m); } catch (e) { api = null; } }
-      const hr = $('.hero').getBoundingClientRect(), mk = $('#hm').getBoundingClientRect();
-      // First load of a visit, opened at the top: the mark draws in the middle of the screen, then settles into place.
-      // The header is hidden meanwhile (html.intro, set in <head>) and comes back as the mark leaves the middle.
+      const hm = $('#hm');
+      // First load of a visit, opened at the top: the mark draws in the middle of the screen, then flies into the navbar logo.
+      // The header is hidden meanwhile (html.intro, set in <head>) and fades back in under the mark as it lands.
       const big = H.classList.contains('intro') && scrollY < 40;
+      const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
       if (!big) H.classList.remove('intro');
       else {
-        const top = 0, bot = Math.min(innerHeight, hr.bottom);
-        const sz = Math.max(mk.width, Math.min(240, innerWidth * .42, (bot - top) * .32));
-        gsap.set('#hm', { x: innerWidth / 2 - (mk.left + mk.width / 2), y: (top + bot) / 2 - (mk.top + mk.height / 2), scale: sz / mk.width, transformOrigin: '50% 50%' });
+        const lg = $('.logo svg').getBoundingClientRect();
+        document.body.appendChild(hm);
+        Object.assign(hm.style, { left: lg.left + 'px', top: lg.top + 'px', width: lg.width + 'px', height: lg.height + 'px' });
+        const sz = Math.min(240, innerWidth * .42, innerHeight * .32);
+        gsap.set(hm, { x: innerWidth / 2 - (lg.left + lg.width / 2), y: innerHeight / 2 - (lg.top + lg.height / 2), scale: sz / lg.width, transformOrigin: '50% 50%' });
+        tl.from('#hm-dot', { scale: 0, svgOrigin: '74 48', duration: .5 })
+          .from('#hm-ring', { strokeDashoffset: 157.08, duration: .75, ease: 'power2.inOut' }, '+=.05')
+          .from('#hm-stem', { scaleY: 0, svgOrigin: '35 14', duration: .5 }, '-=.3')
+          .to(hm, { x: 0, y: 0, scale: 1, duration: .85, ease: 'power3.inOut' }, '+=.2')
+          .add(() => { hm.classList.add('land'); H.classList.remove('intro'); setTimeout(() => hm.remove(), 800); });
       }
-      const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
-      tl.from('#hm-dot', { scale: 0, svgOrigin: '74 48', duration: .5 })
-        .from('#hm-ring', { strokeDashoffset: 157.08, duration: .75, ease: 'power2.inOut' }, '+=.05')
-        .from('#hm-stem', { scaleY: 0, svgOrigin: '35 14', duration: .5 }, '-=.3');
-      if (big) tl.to('#hm', { x: 0, y: 0, scale: 1, duration: .85, ease: 'power3.inOut', clearProps: 'transform' }, '+=.2').add(() => H.classList.remove('intro'), '<.1');
-      tl.from('.hl .l > span', { yPercent: 110, duration: .9, ease: 'power2.out', stagger: .1 }, big ? '-=.3' : '-=.35');
+      tl.from('.hl .l > span', { yPercent: 110, duration: .9, ease: 'power2.out', stagger: .1 }, big ? '-=.3' : 0);
       if (api) api.intro(tl, '-=.55'); else tl.from('.pst', { autoAlpha: 0, y: 24, duration: .7 }, '-=.55');
       tl.from('.hero .r', { autoAlpha: 0, y: 6, duration: .7, ease: 'power1.out', stagger: .08 }, api ? '-=1.4' : '-=.5');
       H.classList.remove('anim');
