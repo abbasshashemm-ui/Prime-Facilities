@@ -581,10 +581,11 @@ export function createMap(host, opt = {}) {
   const px = lon => (lon - LON0) * CL * K, py = lat => (lat - LAT0) * K;
   const shape = new Shape(LEBANON.map(([lo, la]) => new Vector2(px(lo), py(la))));
   const geo = new ExtrudeGeometry(shape, { depth: .55, bevelEnabled: true, bevelThickness: .06, bevelSize: .06, bevelSegments: 1, curveSegments: 1 });
-  const land = new Mesh(geo, [new MeshStandardMaterial({ color: 0x2d4e84, roughness: .75 }), new MeshStandardMaterial({ color: 0x10264a, roughness: .6 })]);
+  // corporate palette: a navy slab with a slightly lighter top, read as a scale model rather than a toy
+  const land = new Mesh(geo, [new MeshStandardMaterial({ color: 0x173059, roughness: .9 }), new MeshStandardMaterial({ color: 0x0c1d3a, roughness: .8 })]);
   land.rotation.x = -Math.PI / 2; land.castShadow = true; land.receiveShadow = true;
   const slab = new Group(); slab.add(land); root.add(slab);
-  const floor = new Mesh(new PlaneGeometry(40, 40), new ShadowMaterial({ opacity: .16 }));
+  const floor = new Mesh(new PlaneGeometry(40, 40), new ShadowMaterial({ opacity: .1 }));
   floor.rotation.x = -Math.PI / 2; floor.position.y = -.07; floor.receiveShadow = true; root.add(floor);
   const TOP = .62;
   const post = new CylinderGeometry(.045, .045, 1, 8); post.translate(0, .5, 0);
@@ -592,7 +593,7 @@ export function createMap(host, opt = {}) {
   const pins = {};
   for (const p of opt.points || []) {
     const g = new Group(); g.position.set(px(p.lon), TOP, -py(p.lat)); root.add(g);
-    const mp = new MeshStandardMaterial({ color: 0xe8edf3, roughness: .35, metalness: .5 }), mh = new MeshStandardMaterial({ color: 0xffffff, roughness: .3 });
+    const mp = new MeshStandardMaterial({ color: 0xc9d1dd, roughness: .5, metalness: .2 }), mh = new MeshStandardMaterial({ color: 0xffffff, roughness: .4 });
     const st = new Mesh(post, mp); st.scale.y = .9; st.castShadow = true; g.add(st);
     const hd = new Mesh(head, mh); hd.position.y = 1.05; hd.castShadow = true; hd.userData.area = p.id; st.userData.area = p.id; g.add(hd);
     pins[p.id] = { g, mh, top: new Vector3(px(p.lon), TOP + 1.05, -py(p.lat)) };
@@ -636,7 +637,7 @@ export function createMap(host, opt = {}) {
   }
   function focus(id) {
     hot = id;
-    for (const k in pins) pins[k].mh.color.setHex(k === id ? 0xd9772f : 0xffffff);
+    for (const k in pins) { pins[k].mh.color.setHex(k === id ? 0xbcd3f0 : 0xffffff); pins[k].g.scale.setScalar(k === id ? 1.25 : 1); }
     invalidate();
   }
   function anchors() {

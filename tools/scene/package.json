@@ -3,7 +3,7 @@
   "private": true,
   "description": "Builds the hero 3D scene into /assets/scene.js. Not part of the Vercel build: the output is committed.",
   "scripts": {
-    "build": "esbuild scene.js --bundle --format=esm --minify --target=es2020 --outfile=../../assets/scene.js",
+    "build": "esbuild map.js --bundle --format=esm --minify --target=es2020 --outfile=../../assets/map.js",
     "watch": "esbuild scene.js --bundle --format=esm --target=es2020 --outfile=../../assets/scene.js --watch",
     "poster": "node poster.js",
     "map-data": "node gen-map.js"
