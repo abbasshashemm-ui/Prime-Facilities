@@ -201,13 +201,14 @@ html.intro .hmk,.hmk.land{display:block}
 /* "Your" holds "our": the Y stands apart in copper, so the two "our"s line up one above the other */
 .htext{container-type:inline-size}
 .hl{font-size:min(clamp(40px,4.9vw,78px),11.2cqi)}
-html[lang=en] .hl .l{padding-inline-start:.64em}
-.hy{display:inline-block;width:.64em;margin-inline-start:-.64em;padding-inline-end:.03em;text-align:end;font-weight:600;color:var(--cu)}
-@media (min-width:1100px){html[lang=en] .hl{margin-inline-start:-.64em}}
+html[lang=en] .hl .l{padding-inline-start:.58em;padding-bottom:.2em}
+html[lang=en] .hl .l+.l{margin-top:-.24em}
+.hy{display:inline-block;width:.58em;margin-inline-start:-.58em;color:var(--cu)}
+@media (min-width:1100px){html[lang=en] .hl{margin-inline-start:-.58em}}
 /* in Arabic the difference is the ending: ك (your) against نا (our) */
 /* the Y is drawn: its stem runs down to the second "our"; the letter in the text stays for reading, unseen */
 .hl{position:relative}
-.hyg{position:absolute;top:0;inset-inline-start:0;width:.64em;height:2em;color:var(--cu);pointer-events:none}
+.hyg{position:absolute;top:0;inset-inline-start:0;width:.66em;height:1.863em;color:var(--cu);pointer-events:none}
 html[lang=en] .hy:not(.hya){color:transparent}
 html[lang=ar] .hyg{display:none}
 .hy.hya{display:inline;width:auto;margin:0;padding:0;font-weight:inherit}
@@ -450,7 +451,7 @@ html[lang=ar] .lead,html[lang=ar] .onet>p,html[lang=ar] .head p,html[lang=ar] .s
 <circle id="hm-dot" cx="74" cy="48" r="9" fill="#D9772F"/>
 </svg>
 <p class="hk r eyb" data-t="hk">Facilities management, maintenance and construction in Lebanon</p>
-<h1 class="hl" id="hero-h"><svg class="hyg r" viewBox="0 0 640 2000" aria-hidden="true" focusable="false"><defs><clipPath id="hyc"><rect x="-100" y="182" width="900" height="1781"/></clipPath></defs><path clip-path="url(#hyc)" d="M10 72L320 570M630 72L320 570V1963" fill="none" stroke="currentColor" stroke-width="104" stroke-linejoin="miter"/></svg><span class="l"><span data-t="h1a"><b class="hy">Y</b>our property.</span></span> <span class="l"><span data-t="h1b">our responsibility.</span></span></h1>
+<h1 class="hl" id="hero-h"><svg class="hyg r" viewBox="0 0 660 1863" aria-hidden="true" focusable="false"><path d="M394 1863L286 1863L286 534L293 583L10 183L140 183L356 493L331 490L526 183L650 183L379 594L394 526L394 1863Z" fill="currentColor"/></svg><span class="l"><span data-t="h1a"><b class="hy">Y</b>our property.</span></span> <span class="l"><span data-t="h1b">our responsibility.</span></span></h1>
 </div>
 <figure class="hpic r" id="hpic">
 <div class="hmod" id="hmod">
