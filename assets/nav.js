@@ -18,6 +18,8 @@
     top.classList.toggle('scrolled', y > 24);
     // the header takes on whatever is behind it: navy sections (heroes, .dk bands, the contact block, the footer) turn it dark
     top.classList.toggle('on-dk', H.classList.contains('mopen') || onDark(hh));
+    // at the very top of a hero that runs up under the header, the header is clear: the hero shows through it
+    top.classList.toggle('clear', y < 8 && !H.classList.contains('mopen') && !!document.querySelector('[data-dk-hero=shrink]'));
     H.style.setProperty('--hh', hh + 'px');
   };
   addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(paint); }, { passive: true });

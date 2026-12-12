@@ -76,7 +76,7 @@ html[dir=rtl] #nav .nl::after{--o:right}
 .nx{display:none}
 @media (max-width:900px){
 html{--hs:58px}
-.top{-webkit-backdrop-filter:none;backdrop-filter:none;background:#fff}.top.on-dk{background:var(--navy)}
+.top{-webkit-backdrop-filter:none;backdrop-filter:none;background:#fff}.top.on-dk{background:var(--navy)}.top.clear{background:transparent;box-shadow:none}
 .menu{display:inline-flex;padding:0 14px}
 .bar{min-height:64px}.top.scrolled .bar{min-height:58px}
 #nav{position:fixed;inset:var(--hh,64px) 0 0;z-index:-1;flex-direction:column;align-items:stretch;gap:0;padding:12px max(5vw,16px) calc(24px + env(safe-area-inset-bottom));background:var(--navy);overflow-y:auto;visibility:hidden;opacity:0;transform:translateY(-8px);transition:opacity .35s cubic-bezier(.2,.7,.2,1),transform .5s cubic-bezier(.2,.7,.2,1),visibility 0s .5s}

@@ -113,7 +113,7 @@ html[dir=rtl] #nav .nl::after{--o:right}
 .nx{display:none}
 @media (max-width:900px){
 html{--hs:58px}
-.top{-webkit-backdrop-filter:none;backdrop-filter:none;background:#fff}.top.on-dk{background:var(--navy)}
+.top{-webkit-backdrop-filter:none;backdrop-filter:none;background:#fff}.top.on-dk{background:var(--navy)}.top.clear{background:transparent;box-shadow:none}
 .menu{display:inline-flex;padding:0 14px}
 .bar{min-height:64px}.top.scrolled .bar{min-height:58px}
 #nav{position:fixed;inset:var(--hh,64px) 0 0;z-index:-1;flex-direction:column;align-items:stretch;gap:0;padding:12px max(5vw,16px) calc(24px + env(safe-area-inset-bottom));background:var(--navy);overflow-y:auto;visibility:hidden;opacity:0;transform:translateY(-8px);transition:opacity .35s cubic-bezier(.2,.7,.2,1),transform .5s cubic-bezier(.2,.7,.2,1),visibility 0s .5s}
@@ -168,6 +168,8 @@ html[lang=ar] h1,html[lang=ar] h2,html[lang=ar] h3{letter-spacing:0;line-height:
 /* the navy panel only: as you scroll it pulls in from the edges and its corners round off; the content keeps its size */
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--navy);clip-path:inset(calc(var(--hp) * var(--hi)) round calc(var(--hp) * var(--hr)));will-change:clip-path}
 .hero>.wrap{width:100%}
+.hero{margin-top:-76px;padding-top:calc(76px + clamp(40px,5vw,72px));min-height:min(100svh,936px)}
+.top.clear{background:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
 #areas{overflow-x:clip}
 /* two tilted glass sheets coming in from outside the frame; clipped with the navy panel, behind the text */
 .hgl{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;clip-path:inset(calc(var(--hp) * var(--hi)) round calc(var(--hp) * var(--hr)))}
@@ -179,8 +181,8 @@ html[lang=ar] h1,html[lang=ar] h2,html[lang=ar] h3{letter-spacing:0;line-height:
 .gp i:nth-child(3){background:linear-gradient(165deg,#2B4E84,#1C3A69 50%,#15305A);box-shadow:inset 1.5px 1.5px 0 rgba(255,255,255,.22),0 40px 80px -18px rgba(2,8,22,.8)}
 .gpl{left:-6%;transform:perspective(1200px) rotateY(-22deg) rotate(9deg)}
 .gpl i:nth-child(1){transform:translateX(64px)}.gpl i:nth-child(2){transform:translateX(32px)}
-.gpr{right:-6%;transform:perspective(1200px) rotateY(22deg) rotate(9deg)}
-.gpr i:nth-child(1){transform:translateX(-64px)}.gpr i:nth-child(2){transform:translateX(-32px)}
+.gpr{right:-6%;transform:perspective(1200px) rotate(180deg) rotateY(-22deg) rotate(9deg)}
+.gpr i:nth-child(1){transform:translateX(64px)}.gpr i:nth-child(2){transform:translateX(32px)}
 .hgrid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);grid-template-areas:"txt pic" "bot bot";gap:clamp(24px,3vw,48px) clamp(24px,3vw,48px);align-items:center}
 .htext{grid-area:txt}.hpic{grid-area:pic}.hbot{grid-area:bot;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px 48px}.hacts{flex-wrap:nowrap}
 /* the campus model, cut out of its backdrop, sitting on the hero with its own shadow.
@@ -394,8 +396,8 @@ html[lang=ar] .lead,html[lang=ar] .onet>p,html[lang=ar] .head p,html[lang=ar] .s
 .anim #hm,.anim .hl,.anim .hero .r{visibility:hidden}
 @media (prefers-reduced-motion:reduce){.mqt{animation:none}.fic,.loop,.loop::after{animation:none}}
 @media (max-width:900px){
-.hero{min-height:0;padding-block:48px 40px}
-.hgrid{display:flex;flex-direction:column;align-items:stretch;gap:0}.htext{margin-bottom:18px}.hbot{display:contents}.lead{margin-bottom:24px}.hacts{flex-wrap:wrap}.hpic{order:3;margin:28px -2vw 4px!important}.hero{overflow:clip}.gp{width:14%;opacity:.8}.gpl{left:-8%}.gpr{right:-8%}.gpl i:nth-child(1){transform:translateX(36px)}.gpl i:nth-child(2){transform:translateX(18px)}.gpr i:nth-child(1){transform:translateX(-36px)}.gpr i:nth-child(2){transform:translateX(-18px)}
+.hero{min-height:0;padding-block:48px 40px;margin-top:-64px;padding-top:112px}
+.hgrid{display:flex;flex-direction:column;align-items:stretch;gap:0}.htext{margin-bottom:18px}.hbot{display:contents}.lead{margin-bottom:24px}.hacts{flex-wrap:wrap}.hpic{order:3;margin:28px -2vw 4px!important}.hero{overflow:clip}.gp{width:14%;opacity:.8}.gpl{left:-8%}.gpr{right:-8%}.gp i:nth-child(1){transform:translateX(36px)}.gp i:nth-child(2){transform:translateX(18px)}
 .stmt{grid-template-columns:minmax(0,1fr);gap:8px}
 .flow ol{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:40px}.flow li:not(:last-child)::after{display:none}.loop{margin:0 0 32px;height:auto;border:0}.loop span{position:static;transform:none;padding:0;white-space:normal}.loop::after{display:none}
 .pt3,.svhd,.areas,.ct,.head{grid-template-columns:minmax(0,1fr)}.ptl{position:static}.map{max-width:360px}
