@@ -168,6 +168,13 @@ html[lang=ar] h1,html[lang=ar] h2,html[lang=ar] h3{letter-spacing:0;line-height:
 /* the navy panel only: as you scroll it pulls in from the edges and its corners round off; the content keeps its size */
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--navy);clip-path:inset(calc(var(--hp) * var(--hi)) round calc(var(--hp) * var(--hr)));will-change:clip-path}
 .hero>.wrap{width:100%}
+#areas{overflow-x:clip}
+/* two tilted glass sheets coming in from outside the frame; clipped with the navy panel, behind the text */
+.hgl{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;clip-path:inset(calc(var(--hp) * var(--hi)) round calc(var(--hp) * var(--hr)));--gf:0;--gl:0;--gx:0}
+.gp{position:absolute;top:-14%;bottom:-14%;width:24%;border-radius:28px;border:1px solid rgba(255,255,255,.13);background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.025) 45%,rgba(143,163,192,.06));box-shadow:inset 1px 1px 0 rgba(255,255,255,.12),0 40px 80px -30px rgba(2,8,22,.6);-webkit-mask-image:linear-gradient(to bottom,#000 45%,transparent 88%);mask-image:linear-gradient(to bottom,#000 45%,transparent 88%)}
+.gp::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.07) 46%,transparent 58%)}
+.gpl{left:-8%;transform:perspective(1400px) translate3d(calc(var(--hp) * -60px + var(--gx) * -6px),calc(var(--gf) * 14px - var(--gl) * 40px),0) rotateY(28deg) rotateZ(-7deg)}
+.gpr{right:-8%;transform:perspective(1400px) translate3d(calc(var(--hp) * 60px + var(--gx) * -10px),calc(var(--gf) * -14px - var(--gl) * 70px),0) rotateY(-28deg) rotateZ(7deg)}
 .hgrid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);grid-template-areas:"txt pic" "bot bot";gap:clamp(24px,3vw,48px) clamp(24px,3vw,48px);align-items:center}
 .htext{grid-area:txt}.hpic{grid-area:pic}.hbot{grid-area:bot;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px 48px}.hacts{flex-wrap:nowrap}
 /* the campus model, cut out of its backdrop, sitting on the hero with its own shadow.
@@ -342,7 +349,7 @@ html[lang=ar] .lead,html[lang=ar] .onet>p,html[lang=ar] .head p,html[lang=ar] .s
 @media (prefers-reduced-motion:reduce){.mqt{animation:none}.fic,.loop,.loop::after{animation:none}}
 @media (max-width:900px){
 .hero{min-height:0;padding-block:48px 40px}
-.hgrid{display:flex;flex-direction:column;align-items:stretch;gap:0}.htext{margin-bottom:18px}.hbot{display:contents}.lead{margin-bottom:24px}.hacts{flex-wrap:wrap}.hpic{order:3;margin:28px -2vw 4px!important}.hero{overflow:clip}
+.hgrid{display:flex;flex-direction:column;align-items:stretch;gap:0}.htext{margin-bottom:18px}.hbot{display:contents}.lead{margin-bottom:24px}.hacts{flex-wrap:wrap}.hpic{order:3;margin:28px -2vw 4px!important}.hero{overflow:clip}.gp{width:20%;bottom:auto;height:46%;border-radius:18px;opacity:.8}.gpl{left:-12%}.gpr{right:-12%}
 .stmt{grid-template-columns:minmax(0,1fr);gap:8px}
 .flow ol{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:40px}.flow li:not(:last-child)::after{display:none}.loop{margin:0 0 32px;height:auto;border:0}.loop span{position:static;transform:none;padding:0;white-space:normal}.loop::after{display:none}
 .pt3,.svhd,.areas,.ct,.head{grid-template-columns:minmax(0,1fr)}.ptl{position:static}.map{max-width:360px}
@@ -376,6 +383,7 @@ html[lang=ar] .lead,html[lang=ar] .onet>p,html[lang=ar] .head p,html[lang=ar] .s
 
 <main>
 <section class="hero dk" id="top" aria-labelledby="hero-h" data-dk-hero="shrink">
+<div class="hgl" aria-hidden="true"><span class="gp gpl"></span><span class="gp gpr"></span></div>
 <div class="wrap hgrid">
 <div class="htext">
 <svg id="hm" class="hmk" viewBox="0 0 120 120" role="img" data-ta="aria-label|markAl" aria-label="Prime Facilities mark: a letter P drawn around a copper point">
@@ -837,7 +845,7 @@ $('#cp').addEventListener('click', async () => {
 // It also floats: a slow 8 s rise and fall of a few pixels, with the shadow breathing under it; paused off screen.
 // Values ease toward their targets each frame, so the motion can be redirected at any moment. Still under reduced motion.
 if (!reduce) {
-  const hero = $('.hero'), mod = $('#hmod'), fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const hero = $('.hero'), mod = $('#hmod'), gl = $('.hgl'), fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
   const cur = { rx: 0, ry: 0, lift: 0 }, tgt = { rx: 0, ry: 0, lift: 0 };
   let raf = 0, onScreen = true;
   const t0 = performance.now();
@@ -846,6 +854,7 @@ if (!reduce) {
     const f = (1 - Math.cos((now - t0) / 8000 * 2 * Math.PI)) / 2; // 0..1, eases at both ends
     for (const k in cur) { const d = tgt[k] - cur[k]; if (Math.abs(d) > .001) { cur[k] += d * .09; moving = true; } else cur[k] = tgt[k]; }
     const L = cur.lift + f * .1;
+    gl.style.setProperty('--gf', (f - .5).toFixed(3)); gl.style.setProperty('--gl', cur.lift.toFixed(3)); gl.style.setProperty('--gx', cur.ry.toFixed(3));
     mod.style.setProperty('--rx', cur.rx.toFixed(3) + 'deg');
     mod.style.setProperty('--ry', cur.ry.toFixed(3) + 'deg');
     mod.style.setProperty('--ty', (-L * 56).toFixed(1) + 'px');
