@@ -8,7 +8,11 @@ html{scroll-behavior:smooth;scroll-padding-top:var(--hs,62px)}
 main>section[id]:not(#top){scroll-margin-top:calc(32px - var(--bpad))}
 body{margin:0;background:#fff;color:var(--ink);font:16px/1.55 var(--ff);overflow-x:clip}
 h1,h2,h3{font-weight:600;color:var(--navy);margin:0;text-wrap:balance}
-h2{font-size:clamp(30px,3.4vw,44px);line-height:1.05;letter-spacing:-.02em;margin-bottom:16px}
+h1,h2{font-weight:400}
+html[lang=ar] h1,html[lang=ar] h2{font-weight:500}
+.dim{color:var(--mut)}
+.dk .dim{color:#8FA3C0}
+h2{font-size:clamp(34px,4.2vw,60px);line-height:1.04;letter-spacing:-.03em;margin-bottom:16px}
 h3{font-size:21px;line-height:1.2;margin-bottom:8px}
 p{margin:0}
 a{color:inherit}
@@ -107,12 +111,15 @@ html[dir=rtl] .fl .fnm{align-items:flex-start}
 @media (max-width:640px){.fl svg{width:60px;height:60px}.fl .n{font-size:21px}.fnav{gap:0 20px}}
 html[dir=rtl] .fl-rtl{transform:scaleX(-1)}
 .acts{display:flex;flex-wrap:wrap;gap:12px}
-.eyb{font-size:15px;font-weight:600;color:var(--steel);margin-bottom:10px;display:flex;align-items:center;gap:10px}
-.eyb::before{content:"";width:22px;height:1.5px;background:currentColor}
+/* section tag: a small square and a mono label */
+.eyb{font:500 12.5px/1 var(--fm);text-transform:uppercase;letter-spacing:.06em;color:var(--steel);margin-bottom:22px;display:flex;align-items:center;gap:10px}
+.eyb::before{content:"";flex:none;width:7px;height:7px;background:currentColor}
+html[lang=ar] .eyb{font:600 14px/1.2 var(--ff);letter-spacing:0}
 .dk .eyb{color:var(--bp)}
-.ctb{position:relative;background:var(--navy)}
+.ctb{position:relative;background:var(--navy);border-radius:clamp(20px,2.4vw,32px) clamp(20px,2.4vw,32px) 0 0}
+.mist+.ctb{box-shadow:0 0 0 0 var(--mist)}
 html[dir=rtl] .ctb .wrap{position:relative}
-.cth{font-size:clamp(36px,4.4vw,60px);line-height:1.05;letter-spacing:-.025em;margin-bottom:20px}
+.cth{font-size:clamp(40px,5.4vw,80px);line-height:1.02;letter-spacing:-.035em;margin-bottom:20px}
 .btn.lg{min-height:56px;padding:0 26px;font-size:17px}
 .btn.lg [data-phone]{font-size:17px}
 [data-phone]{unicode-bidi:isolate;white-space:nowrap;font-family:var(--fm);font-weight:500;font-variant-numeric:tabular-nums;letter-spacing:0}

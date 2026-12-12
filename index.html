@@ -45,7 +45,11 @@ html{scroll-behavior:smooth;scroll-padding-top:var(--hs,62px)}
 main>section[id]:not(#top){scroll-margin-top:calc(32px - var(--bpad))}
 body{margin:0;background:#fff;color:var(--ink);font:16px/1.55 var(--ff);overflow-x:clip}
 h1,h2,h3{font-weight:600;color:var(--navy);margin:0;text-wrap:balance}
-h2{font-size:clamp(30px,3.4vw,44px);line-height:1.05;letter-spacing:-.02em;margin-bottom:16px}
+h1,h2{font-weight:400}
+html[lang=ar] h1,html[lang=ar] h2{font-weight:500}
+.dim{color:var(--mut)}
+.dk .dim{color:#8FA3C0}
+h2{font-size:clamp(34px,4.2vw,60px);line-height:1.04;letter-spacing:-.03em;margin-bottom:16px}
 h3{font-size:21px;line-height:1.2;margin-bottom:8px}
 p{margin:0}
 a{color:inherit}
@@ -144,12 +148,15 @@ html[dir=rtl] .fl .fnm{align-items:flex-start}
 @media (max-width:640px){.fl svg{width:60px;height:60px}.fl .n{font-size:21px}.fnav{gap:0 20px}}
 html[dir=rtl] .fl-rtl{transform:scaleX(-1)}
 .acts{display:flex;flex-wrap:wrap;gap:12px}
-.eyb{font-size:15px;font-weight:600;color:var(--steel);margin-bottom:10px;display:flex;align-items:center;gap:10px}
-.eyb::before{content:"";width:22px;height:1.5px;background:currentColor}
+/* section tag: a small square and a mono label */
+.eyb{font:500 12.5px/1 var(--fm);text-transform:uppercase;letter-spacing:.06em;color:var(--steel);margin-bottom:22px;display:flex;align-items:center;gap:10px}
+.eyb::before{content:"";flex:none;width:7px;height:7px;background:currentColor}
+html[lang=ar] .eyb{font:600 14px/1.2 var(--ff);letter-spacing:0}
 .dk .eyb{color:var(--bp)}
-.ctb{position:relative;background:var(--navy)}
+.ctb{position:relative;background:var(--navy);border-radius:clamp(20px,2.4vw,32px) clamp(20px,2.4vw,32px) 0 0}
+.mist+.ctb{box-shadow:0 0 0 0 var(--mist)}
 html[dir=rtl] .ctb .wrap{position:relative}
-.cth{font-size:clamp(36px,4.4vw,60px);line-height:1.05;letter-spacing:-.025em;margin-bottom:20px}
+.cth{font-size:clamp(40px,5.4vw,80px);line-height:1.02;letter-spacing:-.035em;margin-bottom:20px}
 .btn.lg{min-height:56px;padding:0 26px;font-size:17px}
 .btn.lg [data-phone]{font-size:17px}
 [data-phone]{unicode-bidi:isolate;white-space:nowrap;font-family:var(--fm);font-weight:500;font-variant-numeric:tabular-nums;letter-spacing:0}
@@ -161,21 +168,23 @@ html[lang=ar] h1,html[lang=ar] h2,html[lang=ar] h3{letter-spacing:0;line-height:
 /* the navy panel only: as you scroll it pulls in from the edges and its corners round off; the content keeps its size */
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--navy);clip-path:inset(calc(var(--hp) * var(--hi)) round calc(var(--hp) * var(--hr)));will-change:clip-path}
 .hero>.wrap{width:100%}
-.hgrid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:clamp(24px,3vw,48px);align-items:center}
+.hgrid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);grid-template-areas:"txt pic" "bot bot";gap:clamp(24px,3vw,48px) clamp(24px,3vw,48px);align-items:center}
+.htext{grid-area:txt}.hpic{grid-area:pic}.hbot{grid-area:bot;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px 48px}.hacts{flex-wrap:nowrap}
 /* the campus model, cut out of its backdrop, sitting on the hero with its own shadow.
    It tilts toward the pointer and lifts as the page scrolls (assets: assets/hero/campus-*.avif|webp) */
-.hpic{position:relative;margin:0;perspective:1600px}
+.hpic{position:relative;margin:0 calc(-1 * clamp(0px,4vw,80px)) 0 0;perspective:1600px}
+html[dir=rtl] .hpic{margin:0 0 0 calc(-1 * clamp(0px,4vw,80px))}
 .hmod{position:relative;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translate3d(0,var(--ty,0px),0);transform-style:preserve-3d;will-change:transform}
 .hmod img{position:relative;display:block;width:100%;height:auto}
 .hsh{position:absolute;left:6%;right:2%;top:40%;bottom:-4%;border-radius:50%;background:radial-gradient(closest-side,rgba(2,8,20,.9),rgba(2,8,20,.55) 50%,transparent);filter:blur(22px);opacity:var(--so,1);transform:translate3d(var(--sx,18px),var(--sy,26px),-40px) rotate(-18deg) scale(var(--ss,1));pointer-events:none}
-.htext{max-width:640px;position:relative;z-index:1}
-.hk{font-size:15px;font-weight:500;color:var(--bp);margin-bottom:28px}
+.htext{position:relative;z-index:1}
+.hk{color:var(--bp)}
 .hmk{display:none;position:fixed;z-index:40;margin:0;overflow:visible;pointer-events:none}
 html.intro .hmk,.hmk.land{display:block}
-.hl{font-size:clamp(44px,4.6vw,72px);line-height:1.02;letter-spacing:-.035em;margin-bottom:28px}
+.hl{font-size:clamp(46px,6vw,96px);line-height:1.02;letter-spacing:-.035em;margin-bottom:28px}
 .hl .l{display:block;overflow:hidden;padding-bottom:.06em}
 .hl .l>span{display:inline-block}
-.lead{font-size:clamp(18px,1.5vw,20px);line-height:1.6;color:#CBD5E1;max-width:40em;margin-bottom:40px}
+.lead{font-size:clamp(18px,1.5vw,20px);line-height:1.6;color:#CBD5E1;max-width:34em;margin:0}
 /* section heads */
 .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--g);align-items:end;margin-bottom:clamp(40px,5vw,64px)}
 .head h2{margin:0}
@@ -214,42 +223,38 @@ html[dir=rtl] .sc:hover .more svg{transform:scaleX(-1) translateX(3px)}
 .none a{color:var(--navy);font-weight:500}
 @media (max-width:1100px){.sgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:760px){.sgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-/* how it works: the WhatsApp thread on a phone, and the three states of a job */
-.one{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,96px);align-items:center}
-.phone{position:relative;justify-self:center;display:flex;flex-direction:column;width:clamp(264px,22vw,300px);aspect-ratio:9/19.5;border:9px solid #1b1f27;border-radius:46px;overflow:clip;overflow-clip-margin:16px;background:#fff;color:var(--ink);outline:1px solid #3b414c;outline-offset:-1px}
-.phone::before,.phone::after{content:"";position:absolute;width:3px;border-radius:2px;background:#2a2f39}
-.phone::before{inset-inline-end:-12px;top:120px;height:60px}
-.phone::after{inset-inline-start:-12px;top:96px;height:96px;background:linear-gradient(#2a2f39 0 34px,transparent 34px 46px,#2a2f39 46px)}
-.sb{flex:none;position:relative;display:flex;align-items:center;justify-content:space-between;height:40px;padding:3px 22px 0;font-size:13px;font-weight:600}
-.sb svg{display:block;width:58px;height:auto}
-.sb::after{content:"";position:absolute;top:9px;left:50%;width:80px;height:24px;margin-left:-40px;border-radius:12px;background:#0d0f13}
-.thr{flex:1;min-height:0;display:flex;flex-direction:column;margin:0}
-.thd{flex:none;display:flex;align-items:center;gap:8px;padding:4px 12px 8px;border-bottom:1px solid var(--line)}
-.thbk{flex:none;width:20px;height:20px;margin-inline-end:-2px;color:var(--navy)}
-html[dir=rtl] .thbk{transform:scaleX(-1)}
-.thav{flex:none;width:30px;height:30px;padding:5px;border-radius:50%;background:var(--navy);color:#fff}
-.thd b{display:block;color:var(--navy);font-weight:600;font-size:14px;line-height:1.3}
-.thd small{display:block;font-size:11.5px;line-height:1.4;color:var(--mut)}
-.msgs{list-style:none;margin:0;flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-start;gap:7px;background:var(--mist);padding:10px 10px 12px}
-.msgs .day{align-self:center;max-width:none;padding:3px 10px;border-radius:6px;background:rgba(16,38,74,.08);color:var(--mut);font-size:11px;font-weight:500;margin-bottom:4px}
-.msgs li{flex:none;display:flow-root;align-self:flex-start;max-width:84%;padding:6px 10px 5px;border-radius:12px;border-end-start-radius:4px;background:#fff;font-size:13.5px;line-height:1.42}
-.msgs li.me{align-self:flex-end;background:var(--navy);color:#fff;border-end-start-radius:12px;border-end-end-radius:4px}
-.msgs p{display:inline;margin:0}
-.msgs time{float:inline-end;margin:4px 0 -3px;margin-inline-start:8px;font-size:10px;line-height:1.2;color:var(--mut)}
-.msgs .me time{color:var(--soft)}
-.msgs .att{display:flex;align-items:center;gap:6px;margin-bottom:4px;font-size:11.5px;font-weight:500;color:var(--steel)}
-.msgs .att svg{flex:none}
-html[lang=ar] .msgs li{line-height:1.6}
-.cmp{flex:none;position:relative;display:flex;align-items:center;gap:8px;padding:6px 12px 24px;border-top:1px solid var(--line);color:var(--navy)}
-.cmp span{flex:1;height:28px;border:1px solid var(--line);border-radius:17px;background:#fff}
-.cmp svg{flex:none;display:block}
-.cmp::after{content:"";position:absolute;bottom:7px;left:50%;width:100px;height:4px;margin-left:-50px;border-radius:3px;background:#0d0f13}
-.onet>p{font-size:18px;color:var(--soft);max-width:32em}
-.sts{list-style:none;margin:40px 0 0;padding:0;display:grid;border-top:1px solid rgba(188,211,240,.2)}
-.st2{display:grid;grid-template-columns:48px minmax(0,1fr);gap:16px;padding:22px 0;border-bottom:1px solid rgba(188,211,240,.2)}
-.st2 .nd{font:500 14px/1.9 var(--fm);color:var(--bp)}
-.st2 h3{font-size:20px;margin:0 0 6px}
-.st2 p{color:var(--soft);font-size:16px}
+/* how it works: a numbered process that loops back to the start */
+.stmt{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);align-items:start;gap:var(--g);padding-top:20px;border-top:1px solid var(--line);margin-bottom:clamp(56px,7vw,96px)}
+.stmt h2{margin-bottom:24px}
+.stmt>.eyb{margin-top:14px}
+.stmt p:not(.eyb){font-size:18px;color:var(--mut);max-width:38em}
+.flow{position:relative}
+.flow ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2.4vw,32px);text-align:center}
+.flow li{position:relative;display:flex;flex-direction:column;align-items:center}
+.flow li:not(:last-child)::after{content:"";position:absolute;top:48px;inset-inline-start:calc(50% + 64px);width:calc(100% - 128px + clamp(16px,2.4vw,32px));height:1px;background:var(--line)}
+.fic{display:grid;place-items:center;width:96px;height:96px;margin-bottom:22px;border:1px solid var(--line);border-radius:50%;background:#fff;color:var(--navy);animation:fstep 8s calc(var(--i) * 2s) infinite}
+.fic svg{width:44px;height:44px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+@keyframes fstep{0%,20%{background:var(--navy);border-color:var(--navy);color:#fff}26%,100%{background:#fff;border-color:var(--line);color:var(--navy)}}
+.flow .num{margin-bottom:10px}
+.flow h3{font-size:20px;font-weight:500;margin-bottom:8px}
+.flow li p{font-size:15px;color:var(--mut);max-width:24ch}
+/* the loop: a line from step 04 back over the top to step 01 */
+.loop{position:relative;margin:0 12.5% 28px;height:40px;border:1px solid var(--line);border-bottom:0;border-radius:12px 12px 0 0;animation:floop 8s infinite}
+.loop span{position:absolute;left:50%;top:0;transform:translate(-50%,-55%);padding:0 14px;background:#fff;color:var(--steel);font-size:15px;white-space:nowrap}
+.loop::after{content:"";position:absolute;bottom:-1px;inset-inline-start:-5px;width:9px;height:9px;border:solid currentColor;border-width:0 1px 1px 0;transform:rotate(45deg);color:var(--line);animation:floopc 8s infinite}
+@keyframes floop{0%,74%{border-color:var(--line)}80%,96%{border-color:var(--navy)}100%{border-color:var(--line)}}
+@keyframes floopc{0%,74%{color:var(--line)}80%,96%{color:var(--navy)}100%{color:var(--line)}}
+/* marquee */
+.mq{overflow:hidden;padding-block:clamp(8px,2vw,24px);border-block:1px solid var(--rule)}
+.mqt{display:flex;width:max-content;animation:mq 60s linear infinite}
+.mqt span{flex:none;padding-inline-end:.4em;font-size:clamp(64px,10vw,160px);line-height:1.1;letter-spacing:-.04em;color:var(--navy);white-space:nowrap}
+html[lang=ar] .mqt span{letter-spacing:0}
+@keyframes mq{to{transform:translateX(-25%)}}
+html[dir=rtl] .mqt{animation-name:mqr}
+@keyframes mqr{to{transform:translateX(25%)}}
+/* footer wordmark */
+.fwm{margin:clamp(32px,5vw,64px) 0 0;font-size:clamp(56px,12.4vw,190px);line-height:.9;letter-spacing:-.05em;color:#fff;white-space:nowrap;overflow:hidden}
+html[lang=ar] .fwm{font-size:clamp(40px,8.6vw,132px);letter-spacing:0;line-height:1.2}
 /* work with us */
 .pt3{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(32px,5vw,80px);align-items:start}
 .ptl{position:sticky;top:96px}
@@ -334,10 +339,12 @@ html[lang=ar] .hl{line-height:1.25;letter-spacing:0;font-size:clamp(42px,5vw,76p
 html[lang=ar] .hl .l{padding-bottom:.12em}
 html[lang=ar] .lead,html[lang=ar] .onet>p,html[lang=ar] .head p,html[lang=ar] .svhd p,html[lang=ar] .cti>p,html[lang=ar] .areas p{line-height:1.8}
 .anim #hm,.anim .hl,.anim .hero .r{visibility:hidden}
+@media (prefers-reduced-motion:reduce){.mqt{animation:none}.fic,.loop,.loop::after{animation:none}}
 @media (max-width:900px){
 .hero{min-height:0;padding-block:48px 40px}
-.hgrid{display:flex;flex-direction:column;align-items:stretch;gap:0}.hpic{margin:28px -2vw 4px}
-.one{display:flex;flex-direction:column;align-items:stretch;gap:0}.onet{display:contents}.onet .eyb,.onet h2,.onet>p{order:0}.phone{order:1;margin:36px auto 8px}.sts{order:2}
+.hgrid{display:flex;flex-direction:column;align-items:stretch;gap:0}.htext{margin-bottom:18px}.hbot{display:contents}.lead{margin-bottom:24px}.hacts{flex-wrap:wrap}.hpic{order:3;margin:28px -2vw 4px!important}.hero{overflow:clip}
+.stmt{grid-template-columns:minmax(0,1fr);gap:8px}
+.flow ol{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:40px}.flow li:not(:last-child)::after{display:none}.loop{margin:0 0 32px;height:auto;border:0}.loop span{position:static;transform:none;padding:0;white-space:normal}.loop::after{display:none}
 .pt3,.svhd,.areas,.ct,.head{grid-template-columns:minmax(0,1fr)}.ptl{position:static}.map{max-width:360px}
 .c3{grid-template-columns:minmax(0,1fr);gap:28px}
 }
@@ -376,13 +383,8 @@ html[lang=ar] .lead,html[lang=ar] .onet>p,html[lang=ar] .head p,html[lang=ar] .s
 <rect id="hm-stem" x="26" y="14" width="18" height="92" rx="3" fill="#fff"/>
 <circle id="hm-dot" cx="74" cy="48" r="9" fill="#D9772F"/>
 </svg>
-<p class="hk r" data-t="hk">Facilities management, maintenance and construction in Lebanon</p>
+<p class="hk r eyb" data-t="hk">Facilities management, maintenance and construction in Lebanon</p>
 <h1 class="hl" id="hero-h"><span class="l"><span data-t="h1a">Your property.</span></span> <span class="l"><span data-t="h1b">Our responsibility.</span></span></h1>
-<p class="lead r" data-t="lead">One call, every trade, fully accountable. For homes, buildings and businesses across Lebanon, with one named contact from the first message to sign-off.</p>
-<div class="acts r">
-<a class="btn cu" href="#contact" data-wa><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/></svg><span data-t="ctaWa">Message us on WhatsApp</span></a>
-<a class="btn gh" href="#contact" data-tel><span data-t="call">Call</span> <span data-phone dir="ltr">+961 XX XXX XXX</span></a>
-</div>
 </div>
 <figure class="hpic r" id="hpic">
 <div class="hmod" id="hmod">
@@ -394,6 +396,13 @@ html[lang=ar] .lead,html[lang=ar] .onet>p,html[lang=ar] .head p,html[lang=ar] .s
 </picture>
 </div>
 </figure>
+<div class="hbot">
+<p class="lead r" data-t="lead">One call, every trade, fully accountable. For homes, buildings and businesses across Lebanon, with one named contact from the first message to sign-off.</p>
+<div class="acts hacts r">
+<a class="btn cu" href="#contact" data-wa><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/></svg><span data-t="ctaWa">Message us on WhatsApp</span></a>
+<a class="btn gh" href="#contact" data-tel><span data-t="call">Call</span> <span data-phone dir="ltr">+961 XX XXX XXX</span></a>
+</div>
+</div>
 </div>
 </section>
 
@@ -416,7 +425,7 @@ html[lang=ar] .lead,html[lang=ar] .onet>p,html[lang=ar] .head p,html[lang=ar] .s
 <div class="svhd">
 <div>
 <p class="eyb" data-t="svK">Services</p>
-<h2 id="sv-h" data-t="svH">Ten services. One contact.</h2>
+<h2 id="sv-h" data-t="svH">Ten services. <span class="dim">One contact.</span></h2>
 <p data-t="svP">Most property problems need more than one trade. A leak turns into a plaster job, then a paint job. We book the trades, check the work and answer for all of it.</p>
 </div>
 <div class="find">
@@ -430,35 +439,28 @@ html[lang=ar] .lead,html[lang=ar] .onet>p,html[lang=ar] .head p,html[lang=ar] .s
 </div>
 </section>
 
-<section class="band dk" id="how" aria-labelledby="how-h">
-<div class="wrap one">
-<div class="phone">
-<div class="sb" aria-hidden="true"><span dir="ltr">17:05</span><span><svg width="70" height="13" viewBox="0 0 70 13" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="6" width="3" height="6" rx="1"/><rect x="10" y="3.5" width="3" height="8.5" rx="1"/><rect x="15" y="1" width="3" height="11" rx="1"/><path d="M31.5 11.6 29.4 9.4a3 3 0 0 1 4.2 0zM26.6 6.7a7 7 0 0 1 9.8 0l-1.4 1.4a5 5 0 0 0-7 0zM23.8 3.9a11 11 0 0 1 15.4 0l-1.4 1.4a9 9 0 0 0-12.6 0z"/><rect x="44.5" y="1" width="22" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".4"/><rect x="46.5" y="3" width="15" height="7" rx="1.6"/><rect x="67.5" y="4.5" width="1.6" height="4" rx=".8" opacity=".4"/></svg></span></div>
-<figure class="thr" id="thr">
-<figcaption class="thd"><svg class="thbk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><svg class="thav" viewBox="0 0 120 120" aria-hidden="true"><use href="#pm"/></svg><span><b data-t="thN">Karim, your site lead</b><small data-t="thS">An example job in Achrafieh</small></span></figcaption>
-<ol class="msgs">
-<li class="day" aria-hidden="true" data-t="day">Today</li>
-<li class="me"><p data-t="m1">Water is coming through the bathroom ceiling, 3rd floor.</p><time>09:12</time></li>
-<li><p data-t="m2">I'm Karim, I'm responsible for your job. The team is booked for tomorrow, between 10:00 and 12:00.</p><time>09:20</time></li>
-<li><span class="att"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.2"/></svg><span data-t="ph1">1 photo</span></span><p data-t="m3">On our way, there at 10:15.</p><time>10:02</time></li>
-<li><span class="att"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.2"/></svg><span data-t="ph2">3 photos</span></span><p data-t="m4">Done. Pipe fixed, ceiling replastered and painted. Please check it and sign off.</p><time>16:40</time></li>
-<li class="me"><p data-t="m5">Checked. Signed off, thank you.</p><time>17:05</time></li>
-</ol>
-</figure>
-<div class="cmp" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span></span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></div>
-</div>
-<div class="onet">
+<section class="band" id="how" aria-labelledby="how-h">
+<div class="wrap">
+<div class="stmt">
 <p class="eyb" data-t="howK">How it works</p>
-<h2 id="how-h" data-t="howH">You always know where your job is</h2>
+<div>
+<h2 id="how-h" data-t="howH">You always know <span class="dim">where your job is.</span></h2>
 <p data-t="howP">One person is responsible for your job from the first message to sign-off. Their name is on your quotation, and every update comes from them on WhatsApp, in Arabic or English.</p>
-<ol class="sts" id="sts">
-<li class="st2"><span class="nd" aria-hidden="true">01</span><div><h3 data-t="s1h">Request received</h3><p data-t="s1p">Send a message, photos or a voice note. Your contact confirms what's needed, books a visit and, after the inspection, sends a written quotation with their name on it.</p></div></li>
-<li class="st2"><span class="nd" aria-hidden="true">02</span><div><h3 data-t="s2h">Team on the way</h3><p data-t="s2p">You get the team's names and an arrival window, and a message when they set off.</p></div></li>
-<li class="st2"><span class="nd" aria-hidden="true">03</span><div><h3 data-t="s3h">Completed and signed off</h3><p data-t="s3p">We walk you through the finished work. The job closes only when you sign off, and if something isn't right afterwards, we come back.</p></div></li>
+</div>
+</div>
+<div class="flow">
+<p class="loop"><span data-t="loop">If something isn't right afterwards, we come back.</span></p>
+<ol>
+<li style="--i:0"><span class="fic" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M12 14h40a4 4 0 0 1 4 4v22a4 4 0 0 1-4 4H28l-10 8v-8h-6a4 4 0 0 1-4-4V18a4 4 0 0 1 4-4z"/><path d="M18 24h28M18 32h18"/></svg></span><span class="num">01</span><h3 data-t="f1h">Reported</h3><p data-t="f1p">Send a message, photos or a voice note on WhatsApp. One person picks it up.</p></li>
+<li style="--i:1"><span class="fic" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M16 8h24l10 10v38H16z"/><path d="M40 8v10h10"/><path d="M22 28h20M22 35h20M22 42h12"/></svg></span><span class="num">02</span><h3 data-t="f2h">Booked</h3><p data-t="f2p">Your lead visits, then sends a written quotation with their name on it.</p></li>
+<li style="--i:2"><span class="fic" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M14 42v-4a18 18 0 0 1 36 0v4"/><path d="M27 21v-6h10v6"/><path d="M32 15v6"/><path d="M8 42h48v5H8z"/></svg></span><span class="num">03</span><h3 data-t="f3h">On site</h3><p data-t="f3p">You get the team's names, an arrival window and photos as the work goes.</p></li>
+<li style="--i:3"><span class="fic" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M16 8h32v48H16z"/><path d="M22 18h20M22 25h14"/><path d="M22 46c3-5 5 1 8-2s4-3 6 0"/><path d="M36 33l4 4 8-9"/></svg></span><span class="num">04</span><h3 data-t="f4h">Signed off</h3><p data-t="f4p">We walk you through the finished work. The job closes when you sign.</p></li>
 </ol>
 </div>
 </div>
 </section>
+
+<div class="mq" aria-hidden="true"><div class="mqt"><span data-t="mq">Your property. Our responsibility. </span><span data-t="mq">Your property. Our responsibility. </span><span data-t="mq">Your property. Our responsibility. </span><span data-t="mq">Your property. Our responsibility. </span></div></div>
 
 <section class="band" id="partners" aria-labelledby="pt-h">
 <div class="wrap">
@@ -552,6 +554,7 @@ html[lang=ar] .lead,html[lang=ar] .onet>p,html[lang=ar] .head p,html[lang=ar] .s
 <a href="#services" data-t="nSv2">Services</a><a href="#how" data-t="nHow2">How it works</a><a href="#partners" data-t="nPt2">Work with us</a><a href="#areas" data-t="nAr2">Areas</a><a href="#contact" data-t="nReq2">Request a visit</a><a href="/privacy/" data-t="nPriv">Privacy policy</a>
 </nav>
 </div>
+<p class="fwm" aria-hidden="true" data-t="fwm">Prime Facilities</p>
 <div class="fb"><span data-t="copy1">© 2026 Prime Facilities. Lebanon.</span><span data-t="copy2">The phone number is a placeholder until the business line is confirmed.</span></div>
 </div>
 </footer>
@@ -579,19 +582,14 @@ const AR = {
   w1h: 'المنازل', w1p: 'شقق وفلل وشاليهات في الجبل. تصليحات وتحسينات، وفريق على الأرض حين تكون مقيماً في الخارج، مع صور للأعمال نرسلها إليك على واتساب.',
   w2h: 'المباني', w2p: 'لجان المباني والمالكون. المولّدات وخزانات المياه والمضخات والأقسام المشتركة، بصيانة مجدولة بدل انتظار الأعطال.',
   w3h: 'المؤسسات', w3p: 'محال ومكاتب وعيادات ومدارس ومطاعم. أعمال مخطّطة حول ساعات عملك، وشخص واحد تتصل به بشأنها كلها.',
-  howK: 'كيف نعمل', howH: 'تعرف دائماً أين وصل طلبك', howP: 'شخص واحد مسؤول عن طلبك من أول رسالة حتى التوقيع. اسمه مكتوب على عرض السعر، وكل تحديث يصلك منه على واتساب، بالعربية أو الإنكليزية.',
-  s1h: 'تم استلام الطلب', s1p: 'أرسل رسالة أو صوراً أو رسالة صوتية. يؤكد لك المسؤول ما المطلوب ويحدد موعد الزيارة، وبعد المعاينة يرسل لك عرض سعر مكتوباً يحمل اسمه.',
-  s2h: 'الفريق في الطريق', s2p: 'تصلك أسماء أفراد الفريق والوقت المتوقع لوصولهم، ورسالة حين ينطلقون إليك.',
-  s3h: 'أُنجز العمل وتم التوقيع', s3p: 'نرافقك في جولة على العمل المنجز. لا يُغلق الطلب إلا بعد توقيعك، وإن ظهرت مشكلة لاحقاً نعود لإصلاحها.',
-  svK: 'الخدمات', svH: 'عشر خدمات. مسؤول واحد.', svP: 'معظم مشاكل العقارات تحتاج أكثر من اختصاص. تسرّب المياه يتحوّل إلى أعمال تلييس، ثم إلى دهان. نحن ننسّق مع أصحاب الاختصاص، ونتحقق من العمل، ونتحمّل مسؤوليته كاملة.',
+  howK: 'كيف نعمل', howH: 'تعرف دائماً <span class="dim">أين وصل طلبك.</span>', howP: 'شخص واحد مسؤول عن طلبك من أول رسالة حتى التوقيع. اسمه مكتوب على عرض السعر، وكل تحديث يصلك منه على واتساب، بالعربية أو الإنكليزية.',
+  f1h: 'تم الإبلاغ', f1p: 'أرسل رسالة أو صوراً أو رسالة صوتية على واتساب. يتسلّمها شخص واحد.',
+  f2h: 'تم الحجز', f2p: 'يعاين المسؤول العقار، ثم يرسل عرض سعر مكتوباً يحمل اسمه.',
+  f3h: 'في الموقع', f3p: 'تصلك أسماء الفريق ووقت الوصول، وصور أثناء العمل.',
+  f4h: 'تم التسليم', f4p: 'نرافقك في جولة على العمل المنجز. لا يُغلق الطلب إلا بتوقيعك.',
+  loop: 'وإن ظهرت مشكلة لاحقاً، نعود لإصلاحها.', mq: 'عقارك. مسؤوليتنا. ', fwm: 'برايم لإدارة المرافق',
+  svK: 'الخدمات', svH: 'عشر خدمات. <span class="dim">مسؤول واحد.</span>', svP: 'معظم مشاكل العقارات تحتاج أكثر من اختصاص. تسرّب المياه يتحوّل إلى أعمال تلييس، ثم إلى دهان. نحن ننسّق مع أصحاب الاختصاص، ونتحقق من العمل، ونتحمّل مسؤوليته كاملة.',
   findL: 'ابحث عن خدمة', findPh: 'مثلاً: مولّد، مسبح، تزفيت',
-  thN: 'كريم، مسؤول طلبك', thS: 'مثال على طلب في الأشرفية',
-  m1: 'في تسرّب مياه من سقف الحمّام، الطابق الثالث.',
-  m2: 'معك كريم، أنا المسؤول عن طلبك. حجزنا الفريق ليوم غد بين الساعة 10:00 و12:00.',
-  m3: 'نحن في الطريق، نصل عند 10:15.',
-  m4: 'انتهينا. أصلحنا الأنبوب، وأعدنا تلييس السقف ودهانه. يرجى المعاينة والتوقيع.',
-  m5: 'عاينت العمل. تم التوقيع، شكراً.',
-  day: 'اليوم', ph1: 'صورة واحدة', ph2: '3 صور',
   ptK: 'للمتعهدين والمورّدين', ptH: 'اعمل معنا',
   ptWh: 'مع مَن نعمل',
   pg1h: 'أصحاب الحِرف والفنيون', pg1p: 'كهربائيون وسبّاكون وفنيو تكييف ومولّدات، وفنيو تلييس ودهان وتبليط، وفرق عزل وأسطح، ومركّبو أنظمة شمسية، ومنسّقو حدائق.',
