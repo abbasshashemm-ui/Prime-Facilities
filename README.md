@@ -1,6 +1,6 @@
 # Prime Facilities website
 
-Bilingual (English / Arabic, RTL) site for Prime Facilities, built on brand direction B, "One Point": the home page, a page per service and a privacy policy.
+Bilingual (English / Arabic, RTL) site for Prime Facilities: the home page, a page per service and a privacy policy.
 
 - Static site: `index.html`, the hero model images in `assets/hero/`, the coverage map bundle `assets/map.js`, plus icons (`favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`) and the share image `og.png`. Vercel needs no build step: the built files are committed.
 - Fonts load from Google Fonts. GSAP 3.12.5 loads from cdnjs (only for the P intro and the headline).
@@ -10,7 +10,7 @@ Bilingual (English / Arabic, RTL) site for Prime Facilities, built on brand dire
 - `assets/nav.js` runs the header on every page: dark over a navy hero, compact once scrolled, the marker under the section in view, and the phone menu.
 
 ## Look
-Corporate and firm, kept deliberately quiet: navy, white and grey; copper only on the main buttons and the dot in the P; Readex Pro (English and Arabic); 1px rules and 6px corners, no shadows or gradients. The hero is the headline beside a scale model of an office campus (`assets/hero/campus-*.avif|webp`, cut out of its backdrop, with a CSS shadow). The model floats slowly, tilts toward the mouse and lifts off its shadow as the hero scrolls away; it is still for reduced motion. Other motion: the P intro and the headline on first load, plus hover and press feedback. As you scroll, the navy hero panel pulls in from the edges and rounds its corners. Each service has a model picture (`assets/p/<id>.webp`) in the services index, in its page header and in the related links. The design notes sit at the top of the `<style>` block in `index.html`.
+Corporate and firm: navy, white and grey; copper on the main buttons, the dot in the P and the Y of the headline; Readex Pro for English and Arabic. The hero is the headline beside a scale model of a street block with a villa, apartments and offices under maintenance (`assets/hero/property-*.avif|webp`, cut out of its backdrop, with a CSS shadow), between two still stacks of navy panels. The model floats slowly, tilts toward the mouse and lifts off its shadow as the hero scrolls away; it is still for reduced motion. Other motion: the P intro and the headline on first load, blocks rising in as you reach them, plus hover and press feedback. As you scroll, the navy hero panel pulls in from the edges and rounds its corners. Each service has a model picture (`assets/p/<id>.webp`) in the services index, in its page header and in the related links. The design notes sit at the top of the `<style>` block in `index.html`.
 
 ## Service pages and privacy policy
 `services/<id>/index.html` and `privacy/index.html` are generated, along with `assets/page.css`. Don't edit them by hand:
@@ -24,16 +24,15 @@ node tools/pages/build.mjs
 - Both languages are in each generated page; `html[lang]` decides which one shows, and the choice is shared with the home page.
 
 ## 3D coverage map
-The only 3D on the site is the map in "Where we work": a still, navy scale model of Lebanon with a post at each area. It is drawn with three.js from `tools/scene/scene.js` (`createMap`), bundled through `tools/scene/map.js` to `assets/map.js` (about 135 KB gzipped), and loaded only when the section comes near.
+The only 3D on the site is the map in "Where we work": a still, navy scale model of Lebanon with a post at each area. It is drawn with three.js from `tools/map/map.js` (`createMap`), bundled to `assets/map.js` (about 135 KB gzipped), and loaded only when the section comes near.
 
 - No motion: it does not tilt, follow the pointer or build in. Hovering an area in the list highlights its post.
 - Fallback: a flat SVG map of the same border is in the page and stays when WebGL is missing, Data Saver is on, memory is low or the script fails.
-- The street model (`createScene`) is no longer used on the site and is kept in the source only.
 
 To change the map:
 
 ```
-cd tools/scene
+cd tools/map
 npm ci
 npm run build        # writes assets/map.js
 npm run map-data     # only if the border data changes: writes lebanon.json
@@ -58,4 +57,4 @@ Later phases add contractor sign-up, paid featured placement and job matching by
 - When a custom domain is connected, update `og:url`, `og:image` and the canonical link in `index.html`; they point at prime-facilities.vercel.app.
 
 ## Deploy
-Import this repository in Vercel. Set the framework preset to "Other" and leave the build command and output directory empty. `tools/` holds build tooling only; Vercel does not run it. `.vercelignore` keeps `docs/`, `tools/` and this README off the live site.
+Import this repository in Vercel. Set the framework preset to "Other" and leave the build command and output directory empty. `tools/` holds build tooling only; Vercel does not run it. `.vercelignore` keeps `tools/` and this README off the live site.

@@ -125,7 +125,6 @@ ${bi('Tell us what you need and where. One person picks it up and stays with it 
 CAT.forEach(c => {
   const en = EN[c.id], ar = AR[c.id], path = `/services/${c.id}/`;
   if (!en || !ar || en.s.length !== ar.s.length) throw new Error('copy missing or mismatched for ' + c.id);
-  const others = CAT.filter(x => x.id !== c.id);
   const rel = en.rel.map(id => CAT.find(x => x.id === id));
   let h = head({ path, title: { en: c.n.en, ar: c.n.ar }, desc: c.s.en });
   h += header('/#services');
@@ -160,7 +159,7 @@ ${bi('Often part of the same job', 'غالباً ما تكون جزءاً من �
 </aside>
 </div>
 </section>
-<section class="band mist pall" aria-labelledby="all-h">
+<section class="band mist" aria-labelledby="all-h">
 <div class="wrap">
 <div class="pallh">${bi('All ten services', 'الخدمات العشر', 'h2', ' id="all-h"')}<a class="tl" href="/#services">${bi('Back to services', 'العودة إلى الخدمات')}</a></div>
 <ul class="pchips">${CAT.map(x => `<li><a href="/services/${x.id}/"${x.id === c.id ? ' aria-current="page"' : ''}>${bi(esc(x.n.en), esc(x.n.ar))}</a></li>`).join('')}</ul>
@@ -171,7 +170,6 @@ ${cta()}</main>
   h += footer();
   mkdirSync(join(ROOT, 'services', c.id), { recursive: true });
   writeFileSync(join(ROOT, 'services', c.id, 'index.html'), h);
-  void others;
 });
 
 // ---- privacy

@@ -1,4 +1,3 @@
-# Review screenshots and build tools stay in the repo but are not deployed
-docs/
+# Build tools stay in the repo but are not deployed
 tools/
 README.md
