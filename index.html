@@ -191,6 +191,7 @@ html[lang=ar] h1,html[lang=ar] h2,html[lang=ar] h3{letter-spacing:0;line-height:
 html[dir=rtl] .hpic{margin:0 0 0 calc(-1 * clamp(0px,4vw,80px))}
 .hmod{position:relative;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translate3d(0,var(--ty,0px),0);transform-style:preserve-3d;will-change:transform}
 .hmod img{position:relative;display:block;width:100%;height:auto}
+@media (min-width:901px){.hmod img{width:auto;max-width:100%;max-height:min(54vh,600px);margin-inline:auto}}
 .hsh{position:absolute;left:6%;right:2%;top:40%;bottom:-4%;border-radius:50%;background:radial-gradient(closest-side,rgba(2,8,20,.9),rgba(2,8,20,.55) 50%,transparent);filter:blur(22px);opacity:var(--so,1);transform:translate3d(var(--sx,18px),var(--sy,26px),-40px) rotate(-18deg) scale(var(--ss,1));pointer-events:none}
 .htext{position:relative;z-index:1}
 .hk{color:var(--bp)}
@@ -456,7 +457,7 @@ html[lang=ar] .lead,html[lang=ar] .onet>p,html[lang=ar] .head p,html[lang=ar] .s
 <picture>
 <source type="image/avif" srcset="/assets/hero/property-640.avif 640w, /assets/hero/property-1000.avif 1000w, /assets/hero/property-1400.avif 1400w" sizes="(max-width:900px) 92vw, 56vw">
 <source type="image/webp" srcset="/assets/hero/property-640.webp 640w, /assets/hero/property-1000.webp 1000w, /assets/hero/property-1400.webp 1400w" sizes="(max-width:900px) 92vw, 56vw">
-<img src="/assets/hero/property-1000.webp" width="1963" height="1275" fetchpriority="high" decoding="async" data-ta="alt|heroAl" alt="A scale model of a finished office property in daily use: people in the courtyard and around the pool, and maintenance crews at work on the roofs, the glass facade and the street, with a service van parked outside.">
+<img src="/assets/hero/property-1000.webp" width="1955" height="1703" fetchpriority="high" decoding="async" data-ta="alt|heroAl" alt="A scale model of one street block on a navy base: a family villa with a garden and pool, an apartment building and tower, and an office building with shops at street level, with maintenance crews at work on the roofs and facades and a service van parked outside.">
 </picture>
 </div>
 </figure>
@@ -636,7 +637,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 const AR = {
   logoAl: 'برايم لإدارة المرافق، العودة إلى الأعلى', navAl: 'القائمة الرئيسية', markAl: 'شعار برايم لإدارة المرافق: حرف P مرسوم حول نقطة نحاسية',
   wm: '<b>برايم</b> لإدارة المرافق', nSv: 'الخدمات', nHow: 'كيف نعمل', nAr: 'المناطق', nPt: 'اعمل معنا', nReq: 'اطلب زيارة', menu: 'القائمة', nxCall: 'أو اتصل على',
-  heroAl: 'نموذج مصغّر لمجمّع مكاتب مكتمل وقيد الاستخدام: أشخاص في الساحة وحول المسبح، وفرق صيانة تعمل على الأسطح والواجهة الزجاجية والشارع، وسيارة خدمة متوقفة أمامه.',
+  heroAl: 'نموذج مصغّر لمربّع سكني وتجاري على قاعدة كحلية: فيلا عائلية مع حديقة ومسبح، ومبنى شقق وبرج، ومبنى مكاتب مع محلات في الطابق الأرضي، وفرق صيانة تعمل على الأسطح والواجهات، وسيارة خدمة متوقفة أمامه.',
   hk: 'إدارة مرافق وصيانة وأعمال بناء في لبنان',
   h1a: 'عقار<b class="hy hya">ك</b>.', h1b: 'مسؤوليتنا.',
   lead: 'اتصال واحد، كل الاختصاصات، ومسؤولية كاملة. للمنازل والمباني والمؤسسات في كل لبنان، مع مسؤول واحد باسمه من أول رسالة حتى استلامك العمل.',
