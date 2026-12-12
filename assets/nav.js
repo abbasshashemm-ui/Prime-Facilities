@@ -1,17 +1,23 @@
-// Header behaviour, shared by every page: dark over a navy hero, compact once scrolled,
+// Header behaviour, shared by every page: dark over any navy section, light over light ones, compact once scrolled,
 // a copper marker under the section in view, and the full-screen menu on phones.
 (() => {
   const H = document.documentElement, top = document.querySelector('.top'), nav = document.getElementById('nav');
   if (!top || !nav) return;
   const mb = top.querySelector('.menu'), ind = nav.querySelector('.ind');
-  const dark = document.querySelector('[data-dk-hero]');
+  const DARK = '[data-dk-hero], .dk, .ctb, .ftr';
+  // what sits just under the header, in the middle of the page
+  const onDark = hh => {
+    const els = document.elementsFromPoint(innerWidth / 2, hh + 2);
+    const el = els.find(e => !top.contains(e) && !(nav.contains(e)));
+    return !!(el && el.closest(DARK));
+  };
   let raf = 0;
   const paint = () => {
     raf = 0;
     const y = scrollY, hh = top.offsetHeight;
     top.classList.toggle('scrolled', y > 24);
-    // a hero marked "shrink" pulls away from the edges as soon as you scroll, so the header turns light with it
-    top.classList.toggle('on-dk', !!dark && dark.getBoundingClientRect().bottom > hh * .6 && (dark.dataset.dkHero !== 'shrink' || y < 8 || H.classList.contains('mopen')));
+    // the header takes on whatever is behind it: navy sections (heroes, .dk bands, the contact block, the footer) turn it dark
+    top.classList.toggle('on-dk', H.classList.contains('mopen') || onDark(hh));
     H.style.setProperty('--hh', hh + 'px');
   };
   addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(paint); }, { passive: true });
