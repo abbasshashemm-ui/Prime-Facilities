@@ -197,7 +197,15 @@ html[dir=rtl] .hpic{margin:0 0 0 calc(-1 * clamp(0px,4vw,80px))}
 .hmk{display:none;position:fixed;z-index:40;margin:0;overflow:visible;pointer-events:none}
 html.intro .hmk,.hmk.land{display:block}
 .hl{font-size:clamp(44px,4.9vw,78px);line-height:1.02;letter-spacing:-.035em;margin-bottom:28px}
-.hl .l{display:block;overflow:hidden;padding-bottom:.06em}
+.hl .l{display:block;overflow:hidden;padding-bottom:.06em;white-space:nowrap}
+/* "Your" holds "our": the Y stands apart in copper, so the two "our"s line up one above the other */
+.htext{container-type:inline-size}
+.hl{font-size:min(clamp(40px,4.9vw,78px),11.2cqi)}
+html[lang=en] .hl .l{padding-inline-start:.64em}
+.hy{display:inline-block;width:.64em;margin-inline-start:-.64em;padding-inline-end:.03em;text-align:end;font-weight:600;color:var(--cu)}
+@media (min-width:1100px){html[lang=en] .hl{margin-inline-start:-.64em}}
+/* in Arabic the difference is the ending: ك (your) against نا (our) */
+.hy.hya{display:inline;width:auto;margin:0;padding:0;font-weight:inherit}
 .hl .l>span{display:inline-block}
 .lead{font-size:clamp(18px,1.5vw,20px);line-height:1.6;color:#CBD5E1;max-width:34em;margin:0}
 /* section heads */
@@ -437,7 +445,7 @@ html[lang=ar] .lead,html[lang=ar] .onet>p,html[lang=ar] .head p,html[lang=ar] .s
 <circle id="hm-dot" cx="74" cy="48" r="9" fill="#D9772F"/>
 </svg>
 <p class="hk r eyb" data-t="hk">Facilities management, maintenance and construction in Lebanon</p>
-<h1 class="hl" id="hero-h"><span class="l"><span data-t="h1a">Your property.</span></span> <span class="l"><span data-t="h1b">Our responsibility.</span></span></h1>
+<h1 class="hl" id="hero-h"><span class="l"><span data-t="h1a"><b class="hy">Y</b>our property.</span></span> <span class="l"><span data-t="h1b">Our responsibility.</span></span></h1>
 </div>
 <figure class="hpic r" id="hpic">
 <div class="hmod" id="hmod">
@@ -627,7 +635,7 @@ const AR = {
   wm: '<b>برايم</b> لإدارة المرافق', nSv: 'الخدمات', nHow: 'كيف نعمل', nAr: 'المناطق', nPt: 'اعمل معنا', nReq: 'اطلب زيارة', menu: 'القائمة', nxCall: 'أو اتصل على',
   heroAl: 'نموذج مصغّر لمجمّع مكاتب قيد الأعمال: سقالات على المبنى الرئيسي، وحفرة أساسات مع حفّارة، وطريق تُعاد تزفيته، وفرق عمل في أنحاء الموقع.',
   hk: 'إدارة مرافق وصيانة وأعمال بناء في لبنان',
-  h1a: 'عقارك.', h1b: 'مسؤوليتنا.',
+  h1a: 'عقار<b class="hy hya">ك</b>.', h1b: 'مسؤوليتنا.',
   lead: 'اتصال واحد، كل الاختصاصات، ومسؤولية كاملة. للمنازل والمباني والمؤسسات في كل لبنان، مع مسؤول واحد باسمه من أول رسالة حتى استلامك العمل.',
   ctaWa: 'راسلنا على واتساب', call: 'اتصل',
   whoK: 'لمن نعمل', whoH: 'مَن يتصل بنا', whoP: 'ثلاثة أنواع من الزبائن، وطريقة عمل واحدة: نطاق مكتوب، ومسؤول باسمه، وتوقيع على التسليم في النهاية.',
