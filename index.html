@@ -170,11 +170,25 @@ html[lang=ar] h1,html[lang=ar] h2,html[lang=ar] h3{letter-spacing:0;line-height:
 .hero>.wrap{width:100%}
 #areas{overflow-x:clip}
 /* two tilted glass sheets coming in from outside the frame; clipped with the navy panel, behind the text */
-.hgl{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;clip-path:inset(calc(var(--hp) * var(--hi)) round calc(var(--hp) * var(--hr)));--gf:0;--gl:0;--gx:0}
-.gp{position:absolute;top:-14%;bottom:-14%;width:24%;border-radius:28px;border:1px solid rgba(255,255,255,.13);background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.025) 45%,rgba(143,163,192,.06));box-shadow:inset 1px 1px 0 rgba(255,255,255,.12),0 40px 80px -30px rgba(2,8,22,.6);-webkit-mask-image:linear-gradient(to bottom,#000 45%,transparent 88%);mask-image:linear-gradient(to bottom,#000 45%,transparent 88%)}
-.gp::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.07) 46%,transparent 58%)}
-.gpl{left:-8%;transform:perspective(1400px) translate3d(calc(var(--hp) * -60px + var(--gx) * -6px),calc(var(--gf) * 14px - var(--gl) * 40px),0) rotateY(28deg) rotateZ(-7deg)}
-.gpr{right:-8%;transform:perspective(1400px) translate3d(calc(var(--hp) * 60px + var(--gx) * -10px),calc(var(--gf) * -14px - var(--gl) * 70px),0) rotateY(-28deg) rotateZ(7deg)}
+.hero{--s:1}
+html[dir=rtl] .hero{--s:-1}
+.hgl,.hgf{position:absolute;inset:0;overflow:hidden;pointer-events:none;clip-path:inset(calc(var(--hp) * var(--hi)) round calc(var(--hp) * var(--hr)))}
+.hgl{z-index:-1}.hgf{z-index:2}
+/* two panes of glazing, tilted open toward the viewer, framing the model: the far one sits behind the headline, the near one passes in front of the model's edge and frosts what it covers */
+.gp{position:absolute;top:-16%;bottom:-16%;width:21%;border-radius:22px;overflow:hidden;
+  background:linear-gradient(150deg,rgba(255,255,255,.16),rgba(255,255,255,.04) 40%,rgba(160,190,235,.08));
+  border:1px solid rgba(255,255,255,.16);
+  box-shadow:inset 1.5px 0 0 rgba(255,255,255,.35),inset 0 1px 0 rgba(255,255,255,.25),0 50px 90px -30px rgba(2,8,22,.65);
+  -webkit-mask-image:linear-gradient(to bottom,#000 50%,transparent 92%);mask-image:linear-gradient(to bottom,#000 50%,transparent 92%)}
+/* mullions: the pane reads as building glazing */
+.gp::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent calc(50% - .5px),rgba(255,255,255,.1) calc(50% - .5px),rgba(255,255,255,.1) calc(50% + .5px),transparent calc(50% + .5px)),linear-gradient(180deg,transparent calc(34% - .5px),rgba(255,255,255,.1) calc(34% - .5px),rgba(255,255,255,.1) calc(34% + .5px),transparent calc(34% + .5px))}
+/* a slow sweep of light across the glass */
+.gp::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.16) 50%,transparent);transform:skewX(-12deg);animation:gsweep 9s cubic-bezier(.45,0,.2,1) infinite}
+.gpr::after{animation-delay:-4.5s}
+@keyframes gsweep{0%,55%{left:-60%}100%{left:130%}}
+.gpl{inset-inline-start:-6%;width:17%;transform:perspective(1200px) translate3d(calc(var(--s) * (var(--hp) * -60px + var(--gx) * -6px)),calc(var(--gf) * 14px - var(--gl) * 40px),0) rotateY(calc(var(--s) * -34deg)) rotateZ(calc(var(--s) * 6deg))}
+.gpr{inset-inline-end:-6%;width:15%;bottom:24%;-webkit-mask-image:linear-gradient(to bottom,#000 55%,transparent);mask-image:linear-gradient(to bottom,#000 55%,transparent);background:linear-gradient(210deg,rgba(255,255,255,.14),rgba(255,255,255,.03) 45%,rgba(160,190,235,.07));transform:perspective(1200px) translate3d(calc(var(--s) * (var(--hp) * 60px + var(--gx) * -14px)),calc(var(--gf) * -18px - var(--gl) * 90px),0) rotateY(calc(var(--s) * 34deg)) rotateZ(calc(var(--s) * -6deg))}
+@supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){.gpr{-webkit-backdrop-filter:blur(7px) saturate(140%);backdrop-filter:blur(7px) saturate(140%)}}
 .hgrid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);grid-template-areas:"txt pic" "bot bot";gap:clamp(24px,3vw,48px) clamp(24px,3vw,48px);align-items:center}
 .htext{grid-area:txt}.hpic{grid-area:pic}.hbot{grid-area:bot;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px 48px}.hacts{flex-wrap:nowrap}
 /* the campus model, cut out of its backdrop, sitting on the hero with its own shadow.
@@ -265,7 +279,7 @@ html[dir=rtl] .mqt{animation-name:mqr}
 .hgl::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 42% 55% at 74% 48%,rgba(120,160,220,.22),transparent 70%),radial-gradient(ellipse 80% 60% at 50% 120%,rgba(70,110,180,.28),transparent 70%)}
 html[dir=rtl] .hgl::before{background:radial-gradient(ellipse 42% 55% at 26% 48%,rgba(120,160,220,.22),transparent 70%),radial-gradient(ellipse 80% 60% at 50% 120%,rgba(70,110,180,.28),transparent 70%)}
 .hgl::after{content:"";position:absolute;left:-25%;right:-25%;bottom:-6%;height:58%;background-image:linear-gradient(rgba(170,195,235,.24) 1px,transparent 1px),linear-gradient(90deg,rgba(170,195,235,.24) 1px,transparent 1px);background-size:64px 64px;transform:perspective(520px) rotateX(62deg);transform-origin:50% 100%;-webkit-mask-image:linear-gradient(to top,rgba(0,0,0,.9),transparent 75%);mask-image:linear-gradient(to top,rgba(0,0,0,.9),transparent 75%)}
-.hl{text-shadow:0 2px 40px rgba(5,14,32,.35)}
+
 
 /* who calls us: picture cards */
 .c3>.wc{padding:0;border:0;display:flex;flex-direction:column;background:var(--mist);border-radius:14px;overflow:hidden}
@@ -386,10 +400,10 @@ html[lang=ar] .hl{line-height:1.25;letter-spacing:0;font-size:clamp(42px,5vw,76p
 html[lang=ar] .hl .l{padding-bottom:.12em}
 html[lang=ar] .lead,html[lang=ar] .onet>p,html[lang=ar] .head p,html[lang=ar] .svhd p,html[lang=ar] .cti>p,html[lang=ar] .areas p{line-height:1.8}
 .anim #hm,.anim .hl,.anim .hero .r{visibility:hidden}
-@media (prefers-reduced-motion:reduce){.mqt{animation:none}.fic,.loop,.loop::after{animation:none}}
+@media (prefers-reduced-motion:reduce){.gp::after{animation:none;display:none}.mqt{animation:none}.fic,.loop,.loop::after{animation:none}}
 @media (max-width:900px){
 .hero{min-height:0;padding-block:48px 40px}
-.hgrid{display:flex;flex-direction:column;align-items:stretch;gap:0}.htext{margin-bottom:18px}.hbot{display:contents}.lead{margin-bottom:24px}.hacts{flex-wrap:wrap}.hpic{order:3;margin:28px -2vw 4px!important}.hero{overflow:clip}.gp{width:20%;bottom:auto;height:46%;border-radius:18px;opacity:.8}.gpl{left:-12%}.gpr{right:-12%}
+.hgrid{display:flex;flex-direction:column;align-items:stretch;gap:0}.htext{margin-bottom:18px}.hbot{display:contents}.lead{margin-bottom:24px}.hacts{flex-wrap:wrap}.hpic{order:3;margin:28px -2vw 4px!important}.hero{overflow:clip}.gp{width:18%;bottom:auto;height:44%;border-radius:16px;opacity:.85}.gpl{inset-inline-start:-10%}.gpr{inset-inline-end:-10%;width:16%}.hgf{z-index:-1}.gpr{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 .stmt{grid-template-columns:minmax(0,1fr);gap:8px}
 .flow ol{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:40px}.flow li:not(:last-child)::after{display:none}.loop{margin:0 0 32px;height:auto;border:0}.loop span{position:static;transform:none;padding:0;white-space:normal}.loop::after{display:none}
 .pt3,.svhd,.areas,.ct,.head{grid-template-columns:minmax(0,1fr)}.ptl{position:static}.map{max-width:360px}
@@ -423,7 +437,8 @@ html[lang=ar] .lead,html[lang=ar] .onet>p,html[lang=ar] .head p,html[lang=ar] .s
 
 <main>
 <section class="hero dk" id="top" aria-labelledby="hero-h" data-dk-hero="shrink">
-<div class="hgl" aria-hidden="true"><span class="gp gpl"></span><span class="gp gpr"></span></div>
+<div class="hgl" aria-hidden="true"><span class="gp gpl"></span></div>
+<div class="hgf" aria-hidden="true"><span class="gp gpr"></span></div>
 <div class="wrap hgrid">
 <div class="htext">
 <svg id="hm" class="hmk" viewBox="0 0 120 120" role="img" data-ta="aria-label|markAl" aria-label="Prime Facilities mark: a letter P drawn around a copper point">
@@ -895,7 +910,7 @@ $('#cp').addEventListener('click', async () => {
   } else els.forEach(e => e.classList.add('in'));
 }
 if (!reduce) {
-  const hero = $('.hero'), mod = $('#hmod'), gl = $('.hgl'), fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const hero = $('.hero'), mod = $('#hmod'), gl = hero, fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
   const cur = { rx: 0, ry: 0, lift: 0 }, tgt = { rx: 0, ry: 0, lift: 0 };
   let raf = 0, onScreen = true;
   const t0 = performance.now();
