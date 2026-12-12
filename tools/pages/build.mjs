@@ -56,7 +56,7 @@ function head({ path, title, desc }) {
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600&display=swap">
 <link rel="stylesheet" href="/assets/page.css">
 <script>(function(){var d=document.documentElement;d.dataset.titleEn=${JSON.stringify(title.en + ' | Prime Facilities')};d.dataset.titleAr=${JSON.stringify(title.ar + ' | برايم لإدارة المرافق')};try{if(localStorage.getItem('pf-lang')==='ar'){d.lang='ar';d.dir='rtl';document.title=d.dataset.titleAr}}catch(e){}})();</script>
 </head>
@@ -138,10 +138,7 @@ CAT.forEach(c => {
 ${bi(esc(en.lead), esc(ar.lead), 'p', ' class="plead"')}
 <div class="acts"><a class="btn cu" href="/?svc=${c.id}#contact" data-wa-svc="${c.id}">${WA}${bi('Request this service', 'اطلب هذه الخدمة')}</a><a class="btn gh" href="/#contact" data-tel>${PH}<span data-phone dir="ltr">+961 XX XXX XXX</span></a></div>
 </div>
-<div class="pfig" dir="ltr">
-<div class="stage" id="stage" data-part="${c.id}"><picture class="pst"><img src="/assets/p/${c.id}.webp" width="400" height="300" alt="" decoding="async"></picture></div>
-<p class="pcap">${bi('The ' + esc(c.n.en.toLowerCase().replace(/ & /g, ' and ')) + ' part of our street model', 'جزء ' + esc(c.n.ar) + ' في نموذج الشارع')}</p>
-</div>
+<figure class="pfig"><img src="/assets/p/${c.id}.webp" width="400" height="300" alt="" decoding="async" fetchpriority="high"></figure>
 </div>
 </section>
 <section class="band" aria-label="${esc(c.n.en)}">
