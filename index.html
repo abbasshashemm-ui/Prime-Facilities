@@ -170,25 +170,17 @@ html[lang=ar] h1,html[lang=ar] h2,html[lang=ar] h3{letter-spacing:0;line-height:
 .hero>.wrap{width:100%}
 #areas{overflow-x:clip}
 /* two tilted glass sheets coming in from outside the frame; clipped with the navy panel, behind the text */
-.hero{--s:1}
-html[dir=rtl] .hero{--s:-1}
-.hgl,.hgf{position:absolute;inset:0;overflow:hidden;pointer-events:none;clip-path:inset(calc(var(--hp) * var(--hi)) round calc(var(--hp) * var(--hr)))}
-.hgl{z-index:-1}.hgf{z-index:2}
-/* two panes of glazing, tilted open toward the viewer, framing the model: the far one sits behind the headline, the near one passes in front of the model's edge and frosts what it covers */
-.gp{position:absolute;top:-16%;bottom:-16%;width:21%;border-radius:22px;overflow:hidden;
-  background:linear-gradient(150deg,rgba(255,255,255,.16),rgba(255,255,255,.04) 40%,rgba(160,190,235,.08));
-  border:1px solid rgba(255,255,255,.16);
-  box-shadow:inset 1.5px 0 0 rgba(255,255,255,.35),inset 0 1px 0 rgba(255,255,255,.25),0 50px 90px -30px rgba(2,8,22,.65);
-  -webkit-mask-image:linear-gradient(to bottom,#000 50%,transparent 92%);mask-image:linear-gradient(to bottom,#000 50%,transparent 92%)}
-/* mullions: the pane reads as building glazing */
-.gp::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent calc(50% - .5px),rgba(255,255,255,.1) calc(50% - .5px),rgba(255,255,255,.1) calc(50% + .5px),transparent calc(50% + .5px)),linear-gradient(180deg,transparent calc(34% - .5px),rgba(255,255,255,.1) calc(34% - .5px),rgba(255,255,255,.1) calc(34% + .5px),transparent calc(34% + .5px))}
-/* a slow sweep of light across the glass */
-.gp::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.16) 50%,transparent);transform:skewX(-12deg);animation:gsweep 9s cubic-bezier(.45,0,.2,1) infinite}
-.gpr::after{animation-delay:-4.5s}
-@keyframes gsweep{0%,55%{left:-60%}100%{left:130%}}
-.gpl{inset-inline-start:-6%;width:17%;transform:perspective(1200px) translate3d(calc(var(--s) * (var(--hp) * -60px + var(--gx) * -6px)),calc(var(--gf) * 14px - var(--gl) * 40px),0) rotateY(calc(var(--s) * -34deg)) rotateZ(calc(var(--s) * 6deg))}
-.gpr{inset-inline-end:-6%;width:15%;bottom:24%;-webkit-mask-image:linear-gradient(to bottom,#000 55%,transparent);mask-image:linear-gradient(to bottom,#000 55%,transparent);background:linear-gradient(210deg,rgba(255,255,255,.14),rgba(255,255,255,.03) 45%,rgba(160,190,235,.07));transform:perspective(1200px) translate3d(calc(var(--s) * (var(--hp) * 60px + var(--gx) * -14px)),calc(var(--gf) * -18px - var(--gl) * 90px),0) rotateY(calc(var(--s) * 34deg)) rotateZ(calc(var(--s) * -6deg))}
-@supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){.gpr{-webkit-backdrop-filter:blur(7px) saturate(140%);backdrop-filter:blur(7px) saturate(140%)}}
+.hgl{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;clip-path:inset(calc(var(--hp) * var(--hi)) round calc(var(--hp) * var(--hr)))}
+/* two stacks of glass sheets, still. Each stack is three sheets offset in depth; the stacks lean the same way, so one meets the centre at the top and the other at the bottom */
+.gp{position:absolute;top:-10%;bottom:-10%;width:16%;border-radius:18px;
+  background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.035) 50%,rgba(160,190,235,.07));
+  border:1px solid rgba(255,255,255,.18);
+  box-shadow:inset 1px 1px 0 rgba(255,255,255,.28),0 40px 70px -24px rgba(2,8,22,.6)}
+.gp::before,.gp::after{content:"";position:absolute;inset:0;border-radius:inherit;border:1px solid rgba(255,255,255,.12);background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.02) 55%);box-shadow:0 30px 60px -24px rgba(2,8,22,.5)}
+.gpl::before{transform:translate(-26px,22px);opacity:.75}.gpl::after{transform:translate(-52px,44px);opacity:.45}
+.gpr::before{transform:translate(26px,-22px);opacity:.75}.gpr::after{transform:translate(52px,-44px);opacity:.45}
+.gpl{left:-4%;transform:perspective(1200px) rotateY(-24deg) rotate(9deg)}
+.gpr{right:-4%;transform:perspective(1200px) rotateY(24deg) rotate(9deg)}
 .hgrid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);grid-template-areas:"txt pic" "bot bot";gap:clamp(24px,3vw,48px) clamp(24px,3vw,48px);align-items:center}
 .htext{grid-area:txt}.hpic{grid-area:pic}.hbot{grid-area:bot;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px 48px}.hacts{flex-wrap:nowrap}
 /* the campus model, cut out of its backdrop, sitting on the hero with its own shadow.
@@ -400,10 +392,10 @@ html[lang=ar] .hl{line-height:1.25;letter-spacing:0;font-size:clamp(42px,5vw,76p
 html[lang=ar] .hl .l{padding-bottom:.12em}
 html[lang=ar] .lead,html[lang=ar] .onet>p,html[lang=ar] .head p,html[lang=ar] .svhd p,html[lang=ar] .cti>p,html[lang=ar] .areas p{line-height:1.8}
 .anim #hm,.anim .hl,.anim .hero .r{visibility:hidden}
-@media (prefers-reduced-motion:reduce){.gp::after{animation:none;display:none}.mqt{animation:none}.fic,.loop,.loop::after{animation:none}}
+@media (prefers-reduced-motion:reduce){.mqt{animation:none}.fic,.loop,.loop::after{animation:none}}
 @media (max-width:900px){
 .hero{min-height:0;padding-block:48px 40px}
-.hgrid{display:flex;flex-direction:column;align-items:stretch;gap:0}.htext{margin-bottom:18px}.hbot{display:contents}.lead{margin-bottom:24px}.hacts{flex-wrap:wrap}.hpic{order:3;margin:28px -2vw 4px!important}.hero{overflow:clip}.gp{width:18%;bottom:auto;height:44%;border-radius:16px;opacity:.85}.gpl{inset-inline-start:-10%}.gpr{inset-inline-end:-10%;width:16%}.hgf{z-index:-1}.gpr{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.hgrid{display:flex;flex-direction:column;align-items:stretch;gap:0}.htext{margin-bottom:18px}.hbot{display:contents}.lead{margin-bottom:24px}.hacts{flex-wrap:wrap}.hpic{order:3;margin:28px -2vw 4px!important}.hero{overflow:clip}.gp{width:16%;opacity:.7}.gpl{left:-9%}.gpr{right:-9%}
 .stmt{grid-template-columns:minmax(0,1fr);gap:8px}
 .flow ol{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:40px}.flow li:not(:last-child)::after{display:none}.loop{margin:0 0 32px;height:auto;border:0}.loop span{position:static;transform:none;padding:0;white-space:normal}.loop::after{display:none}
 .pt3,.svhd,.areas,.ct,.head{grid-template-columns:minmax(0,1fr)}.ptl{position:static}.map{max-width:360px}
@@ -437,8 +429,7 @@ html[lang=ar] .lead,html[lang=ar] .onet>p,html[lang=ar] .head p,html[lang=ar] .s
 
 <main>
 <section class="hero dk" id="top" aria-labelledby="hero-h" data-dk-hero="shrink">
-<div class="hgl" aria-hidden="true"><span class="gp gpl"></span></div>
-<div class="hgf" aria-hidden="true"><span class="gp gpr"></span></div>
+<div class="hgl" aria-hidden="true"><span class="gp gpl"></span><span class="gp gpr"></span></div>
 <div class="wrap hgrid">
 <div class="htext">
 <svg id="hm" class="hmk" viewBox="0 0 120 120" role="img" data-ta="aria-label|markAl" aria-label="Prime Facilities mark: a letter P drawn around a copper point">
@@ -910,7 +901,7 @@ $('#cp').addEventListener('click', async () => {
   } else els.forEach(e => e.classList.add('in'));
 }
 if (!reduce) {
-  const hero = $('.hero'), mod = $('#hmod'), gl = hero, fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const hero = $('.hero'), mod = $('#hmod'), fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
   const cur = { rx: 0, ry: 0, lift: 0 }, tgt = { rx: 0, ry: 0, lift: 0 };
   let raf = 0, onScreen = true;
   const t0 = performance.now();
@@ -919,7 +910,6 @@ if (!reduce) {
     const f = (1 - Math.cos((now - t0) / 8000 * 2 * Math.PI)) / 2; // 0..1, eases at both ends
     for (const k in cur) { const d = tgt[k] - cur[k]; if (Math.abs(d) > .001) { cur[k] += d * .09; moving = true; } else cur[k] = tgt[k]; }
     const L = cur.lift + f * .1;
-    gl.style.setProperty('--gf', (f - .5).toFixed(3)); gl.style.setProperty('--gl', cur.lift.toFixed(3)); gl.style.setProperty('--gx', cur.ry.toFixed(3));
     mod.style.setProperty('--rx', cur.rx.toFixed(3) + 'deg');
     mod.style.setProperty('--ry', cur.ry.toFixed(3) + 'deg');
     mod.style.setProperty('--ty', (-L * 56).toFixed(1) + 'px');
