@@ -24,27 +24,32 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
-<link rel="modulepreload" href="/assets/scene.js">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600&display=swap">
 <script>
 (function(){var d=document.documentElement;try{if(localStorage.getItem('pf-lang')==='ar'){d.lang='ar';d.dir='rtl'}}catch(e){}if(!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('anim');var i=!location.hash&&!/[?&]still=/.test(location.search);try{i=i&&!sessionStorage.getItem('pf-intro');sessionStorage.setItem('pf-intro','1')}catch(e){}if(i)d.classList.add('intro');setTimeout(function(){if(!window.gsap)d.classList.remove('anim','intro')},2500);setTimeout(function(){d.classList.remove('intro')},6000)}})();
 </script>
 <style>
-/* VOICE everyday service: calm, organised, accountable, in English and Arabic
-   IDEA the company's own job sheet: one point, one named contact, a job moving through three states
-   PICTURE the P mark drawing itself around its copper point; later a job token travelling from request to sign-off
-   COLOUR white and Mist carry the page, Deep Navy carries the weight, Copper only for the point and the WhatsApp action
-   TYPE IBM Plex Sans 600/400 for English, IBM Plex Sans Arabic for Arabic, IBM Plex Mono for phone numbers
-   LAYOUT laptop: navy hero, headline at the reading start, mark opposite; phone: small mark, headline, actions; RTL mirrors all but the mark */
+/* VOICE direct, calm, accountable, in English and Arabic
+   LOOK corporate and firm: navy, white and grey; copper only on the main buttons and the dot in the P
+   TYPE Readex Pro for English and Arabic (one family, so both read equally warm), tabular figures for numbers; tight tracking on large type, none on body
+   SHAPE 1px rules, 6px corners, no decorative shadows or gradients
+   PICTURE the campus model in the hero (its shadow is the one shadow on the page); WebGL only for the coverage map, held still
+   MOTION the P intro and headline on first load; the hero model floats, tilts to the pointer and lifts on scroll; hover and press feedback */
 /* @shared:start (copied into assets/page.css by tools/pages/build.mjs) */
-:root{color-scheme:light;--bp:#BCD3F0;--navy:#10264A;--steel:#2C4670;--cu:#D9772F;--mist:#F3F5F8;--ink:#1D2430;--mut:#555E6E;--line:#C9D1DD;--rule:#E3E8EF;--soft:#D6DDE8;--g:clamp(20px,3vw,40px);--ff:'IBM Plex Sans','IBM Plex Sans Arabic',system-ui,sans-serif;--fm:'IBM Plex Mono',ui-monospace,monospace}
-html[lang=ar]{--ff:'IBM Plex Sans Arabic','IBM Plex Sans',system-ui,sans-serif}
+:root{color-scheme:light;--bp:#BCD3F0;--navy:#10264A;--steel:#2C4670;--cu:#D9772F;--mist:#F3F5F8;--ink:#1D2430;--mut:#555E6E;--line:#C9D1DD;--rule:#E3E8EF;--soft:#D6DDE8;--g:clamp(20px,3vw,40px);--ff:'Readex Pro',system-ui,sans-serif;--fm:'Readex Pro',system-ui,sans-serif}
+html[lang=ar]{--ff:'Readex Pro',system-ui,sans-serif}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:84px}
+html{scroll-behavior:smooth;scroll-padding-top:var(--hs,62px)}
+/* anchor landings: the header (compact once scrolled: 62px, 58px on phones) plus 32px of the section's own top padding, not all of it */
+main>section[id]:not(#top){scroll-margin-top:calc(32px - var(--bpad))}
 body{margin:0;background:#fff;color:var(--ink);font:16px/1.55 var(--ff);overflow-x:clip}
 h1,h2,h3{font-weight:600;color:var(--navy);margin:0;text-wrap:balance}
-h2{font-size:clamp(30px,3.4vw,44px);line-height:1.05;letter-spacing:-.02em;margin-bottom:16px}
+h1,h2{font-weight:400}
+html[lang=ar] h1,html[lang=ar] h2{font-weight:500}
+.dim{color:var(--mut)}
+.dk .dim{color:#8FA3C0}
+h2{font-size:clamp(34px,4.2vw,60px);line-height:1.04;letter-spacing:-.03em;margin-bottom:16px}
 h3{font-size:21px;line-height:1.2;margin-bottom:8px}
 p{margin:0}
 a{color:inherit}
@@ -52,26 +57,26 @@ a{color:inherit}
 .dk :focus-visible{outline-color:#fff}
 .dk form :focus-visible{outline-color:var(--navy)}
 .wrap{max-width:1240px;margin-inline:auto}
-.band{padding-block:clamp(56px,8vw,112px);padding-inline:max(5vw,16px)}
+:root{--bpad:clamp(56px,7vw,96px)}
+.band{padding-block:var(--bpad);padding-inline:max(5vw,16px)}
 .mist{background:var(--mist)}
 .band.who-b{padding-bottom:0}
 .dk{background:var(--navy);color:#fff}
 .dk h1,.dk h2,.dk h3{color:#fff}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;border:1.5px solid transparent;font:600 16px/1 var(--ff);text-decoration:none;cursor:pointer;transition:background-color .2s,border-color .2s,color .2s}
-.btn:active{transform:translateY(1px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border-radius:6px;border:1px solid transparent;font:600 16px/1 var(--ff);text-decoration:none;cursor:pointer;transition:background-color .2s,border-color .2s,color .2s,transform .1s ease-out}
+.btn:active{transform:scale(.98)}
 .btn.cu{background:var(--cu);color:var(--navy)}
 .btn.cu:hover{background:#E58A45}
 .btn.nv{background:var(--navy);color:#fff}
 .btn.nv:hover{background:var(--steel)}
-.btn.gh{border-width:1px;border-color:rgba(255,255,255,.28);color:#fff;background:transparent;padding-inline:20px}
+.btn.gh{border-color:rgba(255,255,255,.3);color:#fff;background:transparent;padding-inline:20px}
 .btn.gh:hover{border-color:#fff;background:rgba(255,255,255,.08)}
 .btn.ln{border-color:var(--navy);color:var(--navy);background:#fff}
 .btn.ln:hover{background:var(--mist)}
 .btn.sm{min-height:44px;padding:0 18px;font-size:15px}
-.pt{flex:none;display:inline-block;width:8px;height:8px;border-radius:50%;border:1.5px solid currentColor}
 .top{position:sticky;top:0;z-index:30;padding-inline:max(5vw,16px);background:rgba(255,255,255,.9);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);box-shadow:0 1px 0 var(--rule);transition:background-color .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s cubic-bezier(.2,.7,.2,1)}
-.top.scrolled{box-shadow:0 1px 0 var(--rule),0 10px 30px -18px rgba(16,38,74,.35)}
-.top.on-dk{background:var(--navy);box-shadow:0 1px 0 rgba(188,211,240,.12)}
+.top.scrolled{box-shadow:0 1px 0 var(--rule)}
+.top.on-dk{background:rgba(16,38,74,.86);box-shadow:0 1px 0 rgba(188,211,240,.12)}
 .top>*{transition:opacity .5s cubic-bezier(.2,.7,.2,1) .2s}
 .intro .top{background:var(--navy);box-shadow:none}.intro .top>*{opacity:0;visibility:hidden}
 .bar{display:flex;align-items:center;gap:clamp(16px,2.4vw,36px);min-height:76px;transition:min-height .5s cubic-bezier(.2,.7,.2,1)}
@@ -94,7 +99,7 @@ html[dir=rtl] #nav .nl::after{--o:right}
 .top.on-dk .btn.nv{background:#fff;color:var(--navy)}
 .top.on-dk .btn.nv:hover{background:var(--soft)}
 .tools{display:flex;align-items:center;gap:8px}
-.pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:0 16px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--navy);font:500 15px var(--ff);cursor:pointer;transition:border-color .2s,background-color .2s,color .5s}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:0 16px;border:1px solid var(--line);border-radius:6px;background:transparent;color:var(--navy);font:500 15px var(--ff);cursor:pointer;transition:border-color .2s,background-color .2s,color .5s}
 .pill:hover{border-color:var(--navy);background:var(--mist)}
 .top.on-dk .pill{border-color:rgba(255,255,255,.32);color:#fff}
 .top.on-dk .pill:hover{border-color:#fff;background:rgba(255,255,255,.08)}
@@ -107,7 +112,8 @@ html[dir=rtl] #nav .nl::after{--o:right}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .nx{display:none}
 @media (max-width:900px){
-.top{-webkit-backdrop-filter:none;backdrop-filter:none;background:#fff}
+html{--hs:58px}
+.top{-webkit-backdrop-filter:none;backdrop-filter:none;background:#fff}.top.on-dk{background:var(--navy)}.top.clear{background:transparent;box-shadow:none}
 .menu{display:inline-flex;padding:0 14px}
 .bar{min-height:64px}.top.scrolled .bar{min-height:58px}
 #nav{position:fixed;inset:var(--hh,64px) 0 0;z-index:-1;flex-direction:column;align-items:stretch;gap:0;padding:12px max(5vw,16px) calc(24px + env(safe-area-inset-bottom));background:var(--navy);overflow-y:auto;visibility:hidden;opacity:0;transform:translateY(-8px);transition:opacity .35s cubic-bezier(.2,.7,.2,1),transform .5s cubic-bezier(.2,.7,.2,1),visibility 0s .5s}
@@ -132,7 +138,7 @@ html.mopen .top .pill:hover{background:rgba(255,255,255,.08)}
 .fl .fnm{display:flex;flex-direction:column;gap:2px}
 .fl .n{font-size:24px;font-weight:400;line-height:1.15}
 .fl .n b{font-weight:600}
-.fl .fa{font-family:'IBM Plex Sans Arabic',sans-serif;font-size:16px;font-weight:500;color:var(--soft);line-height:1.4}
+.fl .fa{font-family:'Readex Pro',sans-serif;font-size:16px;font-weight:500;color:var(--soft);line-height:1.4}
 html[dir=rtl] .fl .fnm{align-items:flex-start}
 .fnav{display:flex;flex-wrap:wrap;gap:4px 26px}
 .fnav a{padding-block:8px;color:var(--soft);text-decoration:none;font-size:15px;transition:color .2s}
@@ -142,197 +148,267 @@ html[dir=rtl] .fl .fnm{align-items:flex-start}
 @media (max-width:640px){.fl svg{width:60px;height:60px}.fl .n{font-size:21px}.fnav{gap:0 20px}}
 html[dir=rtl] .fl-rtl{transform:scaleX(-1)}
 .acts{display:flex;flex-wrap:wrap;gap:12px}
-.eyb{font-size:15px;font-weight:600;color:var(--steel);margin-bottom:10px;display:flex;align-items:center;gap:10px}
-.eyb::before{content:"";width:22px;height:1.5px;background:currentColor}
+/* section tag: a small square and a mono label */
+.eyb{font:500 15px/1.2 var(--ff);letter-spacing:0;color:var(--steel);margin-bottom:22px;display:flex;align-items:center;gap:10px}
+.eyb::before{content:"";flex:none;width:7px;height:7px;background:currentColor}
+html[lang=ar] .eyb{font:600 14px/1.2 var(--ff);letter-spacing:0}
 .dk .eyb{color:var(--bp)}
-.ctb{position:relative;background:var(--navy)}
+.ctb{position:relative;background:var(--navy);border-radius:clamp(20px,2.4vw,32px) clamp(20px,2.4vw,32px) 0 0}
+.mist+.ctb{box-shadow:0 0 0 0 var(--mist)}
 html[dir=rtl] .ctb .wrap{position:relative}
-.cth{font-size:clamp(36px,4.4vw,60px);line-height:1.05;letter-spacing:-.025em;margin-bottom:20px}
+.cth{font-size:clamp(40px,5.4vw,80px);line-height:1.02;letter-spacing:-.035em;margin-bottom:20px}
 .btn.lg{min-height:56px;padding:0 26px;font-size:17px}
 .btn.lg [data-phone]{font-size:17px}
 [data-phone]{unicode-bidi:isolate;white-space:nowrap;font-family:var(--fm);font-weight:500;font-variant-numeric:tabular-nums;letter-spacing:0}
 html[lang=ar] body{line-height:1.75}
 html[lang=ar] h1,html[lang=ar] h2,html[lang=ar] h3{letter-spacing:0;line-height:1.35}
 /* @shared:end */
-.hero{position:relative;padding-top:clamp(40px,5vw,72px);padding-inline:max(5vw,16px)}
-.hero{background:transparent;isolation:isolate;--hp:0;--hi:clamp(10px,1.8vw,24px);--hr:clamp(18px,2.2vw,32px)}
+/* hero: one navy sheet, the headline, and a building elevation drawn in hairlines. Nothing moves after the intro. */
+.hero{position:relative;isolation:isolate;display:flex;align-items:center;min-height:min(calc(100svh - 76px),860px);padding:clamp(40px,5vw,72px) max(5vw,16px);background:transparent;--hp:0;--hi:clamp(10px,1.8vw,24px);--hr:clamp(18px,2.2vw,32px)}
 /* the navy panel only: as you scroll it pulls in from the edges and its corners round off; the content keeps its size */
-.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,var(--navy) 35%,#0b1d3a 100%);clip-path:inset(calc(var(--hp) * var(--hi)) round calc(var(--hp) * var(--hr)));will-change:clip-path}
-.hgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:var(--g);align-items:center}
-.htext{padding-bottom:clamp(24px,3vw,48px)}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--navy);clip-path:inset(calc(var(--hp) * var(--hi)) round calc(var(--hp) * var(--hr)));will-change:clip-path}
+.hero>.wrap{width:100%}
+.hero{margin-top:-76px;padding-top:calc(76px + clamp(40px,5vw,72px));min-height:min(100svh,936px)}
+.top.clear{background:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+#areas{overflow-x:clip}
+/* two tilted glass sheets coming in from outside the frame; clipped with the navy panel, behind the text */
+.hgl{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;clip-path:inset(calc(var(--hp) * var(--hi)) round calc(var(--hp) * var(--hr)))}
+/* two still stacks of navy planes, three deep, each lit on its leading edge; the back planes step in toward the centre. Both stacks lean the same way, so one meets the centre at the top and the other at the bottom */
+.gp{position:absolute;top:-12%;bottom:-12%;width:15%}
+.gp i{position:absolute;inset:0;border-radius:14px;box-shadow:inset 1.5px 1.5px 0 rgba(255,255,255,.16),0 30px 70px -18px rgba(2,8,22,.75)}
+.gp i:nth-child(1){background:linear-gradient(165deg,#1A365F,#122A51 55%,#0F244A)}
+.gp i:nth-child(2){background:linear-gradient(165deg,#21406E,#17325D 55%,#122B52)}
+.gp i:nth-child(3){background:linear-gradient(165deg,#2B4E84,#1C3A69 50%,#15305A);box-shadow:inset 1.5px 1.5px 0 rgba(255,255,255,.22),0 40px 80px -18px rgba(2,8,22,.8)}
+.gpl{left:-6%;transform:perspective(1200px) rotateY(-22deg) rotate(9deg)}
+.gpl i:nth-child(1){transform:translateX(64px)}.gpl i:nth-child(2){transform:translateX(32px)}
+.gpr{right:-6%;transform:perspective(1200px) rotate(180deg) rotateY(-22deg) rotate(9deg)}
+.gpr i:nth-child(1){transform:translateX(64px)}.gpr i:nth-child(2){transform:translateX(32px)}
+.hgrid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);grid-template-areas:"txt pic" "bot bot";gap:clamp(24px,3vw,48px) clamp(24px,3vw,48px);align-items:center}
+.htext{grid-area:txt}.hpic{grid-area:pic}.hbot{grid-area:bot;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px 48px}.hacts{flex-wrap:nowrap}
+/* the campus model, cut out of its backdrop, sitting on the hero with its own shadow.
+   It tilts toward the pointer and lifts as the page scrolls (assets: assets/hero/campus-*.avif|webp) */
+.hpic{position:relative;margin:0 calc(-1 * clamp(0px,4vw,80px)) 0 0;perspective:1600px}
+html[dir=rtl] .hpic{margin:0 0 0 calc(-1 * clamp(0px,4vw,80px))}
+.hmod{position:relative;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translate3d(0,var(--ty,0px),0);transform-style:preserve-3d;will-change:transform}
+.hmod img{position:relative;display:block;width:100%;height:auto}
+.hsh{position:absolute;left:6%;right:2%;top:40%;bottom:-4%;border-radius:50%;background:radial-gradient(closest-side,rgba(2,8,20,.9),rgba(2,8,20,.55) 50%,transparent);filter:blur(22px);opacity:var(--so,1);transform:translate3d(var(--sx,18px),var(--sy,26px),-40px) rotate(-18deg) scale(var(--ss,1));pointer-events:none}
+.htext{position:relative;z-index:1}
+.hk{color:var(--bp)}
 .hmk{display:none;position:fixed;z-index:40;margin:0;overflow:visible;pointer-events:none}
 html.intro .hmk,.hmk.land{display:block}
-.scene{position:relative;width:100%;max-width:680px;justify-self:end}
-.scene::before{content:"";position:absolute;inset:-6% -6% 0;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,rgba(44,70,112,.55),transparent),repeating-linear-gradient(0deg,transparent 0 31px,rgba(188,211,240,.07) 31px 32px),repeating-linear-gradient(90deg,transparent 0 31px,rgba(188,211,240,.07) 31px 32px);-webkit-mask-image:radial-gradient(closest-side,#000 40%,transparent);mask-image:radial-gradient(closest-side,#000 40%,transparent)}
-.stage{position:relative;aspect-ratio:4/3}
-.stage>.gl,.pst,.pst img{position:absolute;inset:0;width:100%;height:100%;display:block}
-.stage>.gl{touch-action:pan-y;-webkit-tap-highlight-color:transparent;outline:none}
-.pst img{object-fit:contain}
-.stage>.gl,.pst{-webkit-mask-image:linear-gradient(to right,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(to right,transparent,#000 6%,#000 94%,transparent)}
-.is3d .pst{opacity:0;pointer-events:none}
-.hl{font-size:clamp(36px,5vw,68px);line-height:1.08;letter-spacing:-.03em;margin-bottom:24px}
-.hl .l{display:block;overflow:hidden;padding-bottom:.06em}
+.hl{font-size:clamp(44px,4.9vw,78px);line-height:1.02;letter-spacing:-.035em;margin-bottom:28px}
+.hl .l{display:block;overflow:hidden;padding-bottom:.06em;white-space:nowrap}
+/* "Your" holds "our": the Y stands apart in copper, so the two "our"s line up one above the other */
+.htext{container-type:inline-size}
+.hl{font-size:min(clamp(40px,4.9vw,78px),11.2cqi)}
+html[lang=en] .hl .l{padding-inline-start:.64em}
+.hy{display:inline-block;width:.64em;margin-inline-start:-.64em;padding-inline-end:.03em;text-align:end;font-weight:600;color:var(--cu)}
+@media (min-width:1100px){html[lang=en] .hl{margin-inline-start:-.64em}}
+/* in Arabic the difference is the ending: ك (your) against نا (our) */
+.hy.hya{display:inline;width:auto;margin:0;padding:0;font-weight:inherit}
 .hl .l>span{display:inline-block}
-.lead{font-size:clamp(17px,1.4vw,19px);line-height:1.6;color:#CBD5E1;max-width:52ch;margin-bottom:32px}
-.ar{font-family:'IBM Plex Sans Arabic',sans-serif;font-weight:600;font-size:21px;color:var(--soft);margin-top:28px}
-.ar.lat{font-family:var(--ff);font-weight:500;font-size:19px}
-html[dir=ltr] .ar{text-align:left}
-html[dir=rtl] .ar{text-align:right}
-.who h2{margin-bottom:clamp(32px,4vw,48px)}
-.c3{--cg:clamp(32px,4.4vw,64px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--cg)}
-.who .c3>div{position:relative}
-.who .c3>div+div::before{content:"";position:absolute;inset-inline-start:calc(var(--cg) / -2);top:24px;bottom:0;width:1px;background:var(--rule)}
-.who .c3>div+div::after{content:"";position:absolute;inset-inline-start:calc(var(--cg) / -2 - 3px);top:20px;width:7px;height:7px;border-radius:50%;background:#fff;border:1.5px solid var(--navy)}
-.wim{display:block;width:100%;max-width:280px;height:auto;aspect-ratio:4/3;margin-bottom:16px}
-.c3 p,.head p,.st p{color:var(--mut)}
+.lead{font-size:clamp(18px,1.5vw,20px);line-height:1.6;color:#CBD5E1;max-width:34em;margin:0}
+/* section heads */
 .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--g);align-items:end;margin-bottom:clamp(40px,5vw,64px)}
 .head h2{margin:0}
-.head p{font-size:18px;max-width:32em}
+.head p{font-size:18px;color:var(--mut);max-width:32em}
+.num{display:block;font:500 13px/1 var(--fm);letter-spacing:.02em;color:var(--mut);margin-bottom:20px}
+.dk .num{color:var(--bp)}
+/* who calls us: three columns hung from a rule */
+.c3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3.4vw,48px)}
+.c3>div{padding-top:24px;border-top:1px solid var(--navy)}
+.c3 h3{font-size:22px;margin-bottom:10px}
+.c3 p{color:var(--mut)}
+/* services: a ruled index, ten cells */
 .svhd{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--g);align-items:end;margin-bottom:clamp(28px,4vw,44px)}
 .svhd p{color:var(--mut);font-size:18px;max-width:34em}
 .fi{position:relative}
 .fi svg{position:absolute;inset-inline-start:14px;top:50%;margin-top:-10px;color:var(--mut);pointer-events:none}
 .fi input{padding-inline-start:44px}
 .fbar{min-height:28px;margin-top:8px;font-size:14px;color:var(--mut)}
-.sgrid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(216px,1fr));gap:16px}
-.sgrid>li{display:flex}
-.sc{position:relative;display:flex;flex-direction:column;width:100%;padding:0 0 20px;border:1px solid var(--rule);border-radius:16px;background:#fff;text-decoration:none;color:inherit;overflow:hidden;transition:border-color .2s cubic-bezier(.2,.7,.2,1)}
-.sc:hover{border-color:var(--navy)}
-.sci{display:block;background:var(--mist);border-bottom:1px solid var(--rule);margin-bottom:16px}
-.sci img{display:block;width:100%;height:auto;aspect-ratio:4/3}
-.sc h3,.sc p,.sc .hit,.sc .more{padding-inline:20px}
-.sc h3{font-size:18px;margin-bottom:6px}
-.sc p{font-size:14.5px;line-height:1.5;color:var(--mut);margin-bottom:14px}
-.sc .hit{font-size:13.5px;color:var(--navy);margin:-6px 0 12px}
+.sgrid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--line);border-inline-start:1px solid var(--line)}
+.sgrid>li{display:flex;border-inline-end:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sc{display:flex;flex-direction:column;width:100%;min-height:248px;padding:24px 22px 22px;text-decoration:none;color:inherit;transition:background-color .2s cubic-bezier(.2,.7,.2,1)}
+.sc:hover{background:#fff}
+.sci{display:block;margin:-8px -6px 14px}
+.sci img{display:block;width:100%;height:auto;aspect-ratio:4/3;filter:drop-shadow(0 10px 10px rgba(16,38,74,.16));transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.sc:hover .sci img{transform:translateY(-3px)}
+.sc h3{font-size:18px;line-height:1.25;margin-bottom:8px}
+.sc p{font-size:14.5px;line-height:1.5;color:var(--mut);margin-bottom:16px}
+.sc .hit{font-size:13.5px;color:var(--navy);margin:-6px 0 14px}
 .sc .hit b{font-weight:600}
 .sc .more{margin-top:auto;display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;color:var(--navy)}
-.sc .more svg{transition:transform .35s cubic-bezier(.2,.7,.2,1)}
-.sc:hover .more svg{transform:translateX(4px)}
+.sc .more svg{transition:transform .25s cubic-bezier(.2,.7,.2,1)}
+.sc:hover .more svg{transform:translateX(3px)}
 html[dir=rtl] .sc .more svg{transform:scaleX(-1)}
-html[dir=rtl] .sc:hover .more svg{transform:scaleX(-1) translateX(4px)}
-.none{padding:28px 12px;color:var(--mut);font-size:17px;border-bottom:1px solid var(--rule)}
+html[dir=rtl] .sc:hover .more svg{transform:scaleX(-1) translateX(3px)}
+.none{padding:28px 0;color:var(--mut);font-size:17px}
 .none a{color:var(--navy);font-weight:500}
-@keyframes pin{from{opacity:0}}
-.one{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,96px);align-items:center}
-.phone{position:relative;justify-self:center;display:flex;flex-direction:column;width:clamp(264px,22vw,300px);aspect-ratio:9/19.5;border:9px solid #1b1f27;border-radius:46px;overflow:clip;overflow-clip-margin:16px;background:#fff;color:var(--ink);outline:1px solid #3b414c;outline-offset:-1px}
-.phone::before,.phone::after{content:"";position:absolute;width:3px;border-radius:2px;background:#2a2f39}
-.phone::before{inset-inline-end:-12px;top:120px;height:60px}
-.phone::after{inset-inline-start:-12px;top:96px;height:96px;background:linear-gradient(#2a2f39 0 34px,transparent 34px 46px,#2a2f39 46px)}
-.sb{flex:none;position:relative;display:flex;align-items:center;justify-content:space-between;height:40px;padding:3px 22px 0;font-size:13px;font-weight:600}.sb svg{width:58px;height:auto}
-.sb::after{content:"";position:absolute;top:9px;left:50%;width:80px;height:24px;margin-left:-40px;border-radius:12px;background:#0d0f13}
-.sb svg{display:block}
-.thr{flex:1;min-height:0;display:flex;flex-direction:column;margin:0}
-.thd{flex:none;display:flex;align-items:center;gap:8px;padding:4px 12px 8px;border-bottom:1px solid var(--line)}
-.thbk{flex:none;width:20px;height:20px;margin-inline-end:-2px;color:var(--navy)}
-html[dir=rtl] .thbk{transform:scaleX(-1)}
-.thr .msgs{flex:1;min-height:0;overflow:hidden;justify-content:flex-end;background:var(--mist);padding:10px 10px 12px;gap:5px}
-.thr .msgs li{flex:none}
-.thr .msgs li{display:flow-root;font-size:12.5px;line-height:1.38;padding:6px 10px 5px}
-.thr .msgs li.pic{width:60%;padding:4px 10px 5px}
-.thr .msgs li.pic img{width:calc(100% + 14px);margin:0 -7px 6px}
-.thr .msgs li.pic p,.thr .msgs li.pic time{padding-inline:0}
-.thr .msgs p{display:inline;margin:0}
-.thr .msgs time{float:inline-end;margin:4px 0 -3px 8px;margin-inline:8px 0;font-size:10px;line-height:1.2}
-html[lang=ar] .thr .msgs li{line-height:1.55}
-.cmp{flex:none;position:relative;display:flex;align-items:center;gap:8px;padding:6px 12px 24px;border-top:1px solid var(--line);color:var(--navy)}
-.cmp span{flex:1;height:28px;border:1px solid var(--line);border-radius:17px;background:#fff}
-.cmp svg{flex:none;display:block}
-.cmp::after{content:"";position:absolute;bottom:7px;left:50%;width:100px;height:4px;margin-left:-50px;border-radius:3px;background:#0d0f13}
-.thav{flex:none;width:30px;height:30px;padding:5px;border-radius:50%;background:var(--navy);color:#fff}
-.thd b{display:block;color:var(--navy);font-weight:600;font-size:14px;line-height:1.3}
-.thd small{display:block;font-size:11.5px;line-height:1.4;color:var(--mut)}
-.msgs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
-.msgs li{align-self:flex-start;max-width:84%;padding:9px 12px 7px;border-radius:14px;border-end-start-radius:4px;background:#fff;font-size:15px;line-height:1.45}
-.msgs li.me{align-self:flex-end;background:var(--navy);color:#fff;border-end-start-radius:14px;border-end-end-radius:4px}
-.msgs li.pic{width:58%;padding:4px 4px 7px}
-.msgs li.pic p,.msgs li.pic time{padding-inline:8px}
-.msgs img{display:block;width:100%;height:auto;aspect-ratio:4/3;border-radius:11px;background:var(--navy);margin-bottom:7px}
-.msgs time{display:block;font-size:12px;color:var(--mut);text-align:end}
-.msgs .me time{color:var(--soft)}
-html[lang=ar] .msgs li{line-height:1.7}
-.onet>p{font-size:18px;color:var(--soft);max-width:32em}
-.how2 .one{align-items:start}
-.how2 .onet{padding-top:clamp(0px,4vw,48px)}
-.sts{list-style:none;margin:36px 0 0;padding:0;display:grid;gap:0}
-.st2{position:relative;display:grid;grid-template-columns:32px minmax(0,1fr);gap:18px;padding-bottom:28px;transition:opacity .5s cubic-bezier(.2,.7,.2,1)}
-.st2:last-child{padding-bottom:0}
-.st2:not(:last-child)::before{content:"";position:absolute;inset-inline-start:15px;top:36px;bottom:4px;width:2px;background:rgba(188,211,240,.2)}
-.st2:not(:last-child)::after{content:"";position:absolute;inset-inline-start:15px;top:36px;bottom:4px;width:2px;background:var(--bp);transform:scaleY(var(--f,1));transform-origin:top;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
-.st2 .nd{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;border:1.5px solid var(--bp);background:var(--bp);color:var(--navy);font-size:14px;font-weight:600;transition:background-color .35s,color .35s,border-color .35s,box-shadow .35s}
-.st2 h3{font-size:20px;margin:4px 0 6px}
-.st2 p{color:var(--soft);font-size:16px}
-.sts.pend .st2{opacity:.4;--f:0}
-.sts.pend .st2 .nd{background:transparent;color:var(--bp);border-color:rgba(188,211,240,.45)}
-.sts.pend .st2.on,.sts.pend .st2.dn{opacity:1}
-.sts.pend .st2.dn{--f:1}
-.sts.pend .st2.dn .nd{background:var(--bp);color:var(--navy);border-color:var(--bp)}
-.sts.pend .st2.on .nd{background:var(--cu);border-color:var(--cu);color:var(--navy)}
+@media (max-width:1100px){.sgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:760px){.sgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* how it works: a numbered process that loops back to the start */
+.stmt{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);align-items:start;gap:var(--g);padding-top:20px;border-top:1px solid var(--line);margin-bottom:clamp(56px,7vw,96px)}
+.stmt h2{margin-bottom:24px}
+.stmt>.eyb{margin-top:14px}
+.stmt p:not(.eyb){font-size:18px;color:var(--mut);max-width:38em}
+.flow{position:relative}
+.flow ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2.4vw,32px);text-align:center}
+.flow li{position:relative;display:flex;flex-direction:column;align-items:center}
+.flow li:not(:last-child)::after{content:"";position:absolute;top:48px;inset-inline-start:calc(50% + 64px);width:calc(100% - 128px + clamp(16px,2.4vw,32px));height:1px;background:var(--line)}
+.fic{display:grid;place-items:center;width:96px;height:96px;margin-bottom:22px;border:1px solid var(--line);border-radius:50%;background:#fff;color:var(--navy);animation:fstep 8s calc(var(--i) * 2s) infinite}
+.fic svg{width:44px;height:44px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+@keyframes fstep{0%,20%{background:var(--navy);border-color:var(--navy);color:#fff}26%,100%{background:#fff;border-color:var(--line);color:var(--navy)}}
+.flow .num{margin-bottom:10px}
+.flow h3{font-size:20px;font-weight:500;margin-bottom:8px}
+.flow li p{font-size:15px;color:var(--mut);max-width:24ch}
+/* the loop: a line from step 04 back over the top to step 01 */
+.loop{position:relative;margin:0 12.5% 28px;height:40px;border:1px solid var(--line);border-bottom:0;border-radius:12px 12px 0 0;animation:floop 8s infinite}
+.loop span{position:absolute;left:50%;top:0;transform:translate(-50%,-55%);padding:0 14px;background:#fff;color:var(--steel);font-size:15px;white-space:nowrap}
+.loop::after{content:"";position:absolute;bottom:-1px;inset-inline-start:-5px;width:9px;height:9px;border:solid currentColor;border-width:0 1px 1px 0;transform:rotate(45deg);color:var(--line);animation:floopc 8s infinite}
+@keyframes floop{0%,74%{border-color:var(--line)}80%,96%{border-color:var(--navy)}100%{border-color:var(--line)}}
+@keyframes floopc{0%,74%{color:var(--line)}80%,96%{color:var(--navy)}100%{color:var(--line)}}
+/* marquee */
+.mq{overflow:hidden;padding-block:clamp(8px,2vw,24px);border-block:1px solid var(--rule)}
+.mqt{display:flex;width:max-content;animation:mq 60s linear infinite}
+.mqt span{flex:none;padding-inline-end:.4em;font-size:clamp(64px,10vw,160px);line-height:1.1;letter-spacing:-.04em;color:var(--navy);white-space:nowrap}
+html[lang=ar] .mqt span{letter-spacing:0}
+@keyframes mq{to{transform:translateX(-25%)}}
+html[dir=rtl] .mqt{animation-name:mqr}
+@keyframes mqr{to{transform:translateX(25%)}}
 
+/* ---------- richer pass: depth, light and pictures ---------- */
+/* hero: a pool of light behind the model and a floor grid running into the distance */
+.hgl::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 42% 55% at 74% 48%,rgba(120,160,220,.22),transparent 70%),radial-gradient(ellipse 80% 60% at 50% 120%,rgba(70,110,180,.28),transparent 70%)}
+html[dir=rtl] .hgl::before{background:radial-gradient(ellipse 42% 55% at 26% 48%,rgba(120,160,220,.22),transparent 70%),radial-gradient(ellipse 80% 60% at 50% 120%,rgba(70,110,180,.28),transparent 70%)}
+.hgl::after{content:"";position:absolute;left:-25%;right:-25%;bottom:-6%;height:58%;background-image:linear-gradient(rgba(170,195,235,.24) 1px,transparent 1px),linear-gradient(90deg,rgba(170,195,235,.24) 1px,transparent 1px);background-size:64px 64px;transform:perspective(520px) rotateX(62deg);transform-origin:50% 100%;-webkit-mask-image:linear-gradient(to top,rgba(0,0,0,.9),transparent 75%);mask-image:linear-gradient(to top,rgba(0,0,0,.9),transparent 75%)}
+
+
+/* who calls us: picture cards */
+.c3>.wc{padding:0;border:0;display:flex;flex-direction:column;background:var(--mist);border-radius:14px;overflow:hidden}
+.wci{display:grid;place-items:center;aspect-ratio:16/10;background:radial-gradient(ellipse 60% 65% at 50% 55%,#fff,#E6ECF4 70%);border-bottom:1px solid var(--line)}
+.wci img{width:78%;height:auto;filter:drop-shadow(0 18px 18px rgba(16,38,74,.22))}
+.wc .num,.wc h3,.wc p{margin-inline:28px}
+.wc .num{margin-top:24px;margin-bottom:14px}
+.wc p{margin-bottom:28px}
+
+/* services: the renders on navy, each on its own lit tile */
+.svx{background:radial-gradient(ellipse 70% 50% at 50% 0%,#18396b,transparent 70%),var(--navy)}
+.svx .svhd p{color:#B8C6DA}
+.svx .sgrid{border:0;gap:14px}
+.svx .sgrid>li{border:0}
+.svx .sc{border-radius:14px;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.09);color:#fff;transition:border-color .25s cubic-bezier(.2,.7,.2,1),background-color .25s cubic-bezier(.2,.7,.2,1)}
+.svx .sc:hover{background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.03));border-color:rgba(255,255,255,.22)}
+.svx .sci{margin:-10px -8px 16px;border-radius:10px;background:radial-gradient(ellipse 60% 55% at 50% 55%,rgba(150,185,235,.32),transparent 72%)}
+.svx .sci img{filter:drop-shadow(0 16px 16px rgba(0,0,0,.45))}
+.svx .sc h3{color:#fff}
+.svx .sc p,.svx .num{color:#9FB2CC}
+.svx .sc .more,.svx .sc .hit{color:#fff}
+.svx .fi svg{color:#8FA3C0}
+.svx .fi input{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.18);color:#fff}
+.svx .fi input::placeholder{color:#8FA3C0}
+.svx .fbar,.svx .none,.svx label{color:#B8C6DA}
+.svx .none a{color:#fff}
+
+/* how it works: the steps sit on raised discs */
+.fic{box-shadow:0 14px 30px -12px rgba(16,38,74,.28)}
+
+/* content arrives as you reach it */
+.anim .rv{opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--d,0) * 80ms)}
+.anim .rv.in{opacity:1;transform:none}
+/* work with us */
 .pt3{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(32px,5vw,80px);align-items:start}
 .ptl{position:sticky;top:96px}
+.pth2{margin-bottom:clamp(32px,4vw,48px)}
+@media (max-width:900px){.pt3{display:flex;flex-direction:column;gap:0}.ptl{display:contents}.ptl>*{order:2}.ptl>.eyb,.ptl>.pth2{order:0}.pt3>.apf{order:1;margin-bottom:48px}.pth2{margin-bottom:24px}}
 .pth{font-size:15px;font-weight:600;color:var(--steel);margin:0 0 18px;padding-bottom:12px;border-bottom:1px solid var(--line)}
 .pg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 32px;margin-bottom:44px}
 .pg h4{margin:0 0 6px;font-size:18px;font-weight:600;color:var(--navy)}
 .pg p,.pw p{color:var(--mut);font-size:15.5px}
 .pw{display:grid;gap:16px}
 .pw b{color:var(--navy);font-weight:600}
-.apf{background:#fff;border:1px solid var(--rule);box-shadow:0 24px 48px -32px rgba(16,38,74,.3)}
+.apf{background:#fff;border:1px solid var(--line)}
 .apfh h3{font-size:22px;margin-bottom:6px}
 .apfh p{color:var(--mut);font-size:15px}
-.chips{border:0;margin:0;padding:0}
-.chips legend{display:block;font-size:15px;font-weight:500;color:var(--navy);margin-bottom:8px;padding:0}
-.chips>div{display:flex;flex-wrap:wrap;gap:8px}
-.chips label{position:relative;margin:0}
-.chips input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}
-.chips span{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1.5px solid var(--line);border-radius:999px;background:#fff;color:var(--navy);font-size:14.5px;font-weight:500;cursor:pointer;transition:border-color .2s,background-color .2s,color .2s}
-.chips label:hover span{border-color:var(--navy)}
-.chips input:checked+span{background:var(--navy);border-color:var(--navy);color:#fff}
-.chips input:focus-visible+span{outline:3px solid var(--navy);outline-offset:2px}
-.areas{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--g);align-items:center}
-.areas.has-map{grid-template-columns:minmax(0,6fr) minmax(0,6fr)}
-.areas .pins{margin-top:28px}
-.map{display:none;position:relative;width:100%;aspect-ratio:4/5;max-height:680px}
-.has-map .map{display:block}
-.map>.gl{position:absolute;inset:0;width:100%;height:100%;display:block}
-.mlabs{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-.ml{position:absolute;left:0;top:0;padding:4px 10px;border-radius:999px;background:#fff;color:var(--navy);font:600 13px/1.3 var(--ff);white-space:nowrap;box-shadow:0 1px 0 rgba(16,38,74,.14);opacity:0;transition:opacity .35s,background-color .2s,color .2s}
-.ml.w{transform:translate(calc(-100% - 12px),-50%)}
-.ml.e{transform:translate(12px,-50%)}
-.map.on .ml{opacity:1}
+/* multi-select dropdown: a button that opens a checkbox list; the button shows what is picked */
+.msel{position:relative;border:0;margin:0;padding:0}
+.msel legend{display:block;font-size:15px;font-weight:500;color:var(--navy);margin-bottom:6px;padding:0}
+.msb{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:48px;padding:12px 14px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);font:16px/1.4 var(--ff);text-align:start;cursor:pointer;transition:border-color .2s}
+.msb:hover{border-color:#9AA6B8}
+.msb[aria-expanded=true]{border-color:var(--navy)}
+.msb .msv{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.msb .msv.ph{color:var(--mut)}
+.msb .chev{flex:none;color:var(--navy);transition:transform .2s cubic-bezier(.2,.7,.2,1)}
+.msb[aria-expanded=true] .chev{transform:rotate(180deg)}
+.msel[aria-invalid=true] .msb{border-color:#B42318}
+.msp{position:absolute;z-index:5;inset-inline:0;top:calc(100% + 6px);max-height:320px;overflow-y:auto;padding:6px;border:1px solid var(--line);border-radius:6px;background:#fff;box-shadow:0 16px 32px -16px rgba(16,38,74,.35);transform-origin:top;animation:msp .16s ease-out}
+@keyframes msp{from{opacity:0;transform:scaleY(.96)}}
+.msp label{display:flex;align-items:center;gap:12px;margin:0;padding:10px;border-radius:4px;color:var(--ink);font-weight:400;font-size:15.5px;cursor:pointer}
+.msp label:hover{background:var(--mist)}
+.msp input{flex:none;width:18px;height:18px;min-height:0;margin:0;padding:0;accent-color:var(--navy)}
+.msp .err{padding:0 10px}
+/* where we work: a flat line map, no WebGL */
+.areas{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:var(--g);align-items:start}
+.areas p{color:var(--mut);font-size:18px;max-width:30em}
+.pins{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line);max-width:520px}
+.pins li{display:flex;align-items:center;gap:12px;padding:14px 4px;border-bottom:1px solid var(--line);color:var(--navy);font-weight:500;font-size:17px;transition:color .2s}
+.pins li:nth-child(odd){margin-inline-end:24px}
+.pt{flex:none;width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.5;transition:opacity .2s}
+.pins li.hot .pt{opacity:1}
+.map{width:100%;max-width:440px;justify-self:center}
+.map{position:relative}
+.map svg{display:block;width:100%;height:auto;overflow:visible}
+.map>.gl{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .8s ease}
+.map.is3d>.gl{opacity:1}
+.map.is3d{aspect-ratio:4/5;max-width:480px}
+.map.is3d .flat{display:none}
+.mlabs{position:absolute;inset:0;pointer-events:none;overflow:visible;opacity:0;transition:opacity .4s}
+.map.is3d .mlabs{opacity:1}
+.ml{position:absolute;left:0;top:0;padding:3px 8px;border-radius:4px;background:#fff;color:var(--navy);font:500 13px/1.3 var(--ff);white-space:nowrap;border:1px solid var(--line);transition:background-color .2s,color .2s,border-color .2s}
+.ml.w{transform:translate(calc(-100% - 10px),-50%)}
+.ml.e{transform:translate(10px,-50%)}
+.ml.hot{background:var(--navy);border-color:var(--navy);color:#fff}
 .map.nolab .mlabs{display:none}
-.ml.hot,.pins li.hot{background:var(--navy);color:#fff}
-.pins li{transition:background-color .2s,color .2s}
-html[lang=ar] .ml{font-family:'IBM Plex Sans Arabic',sans-serif}
-.areas p{color:var(--mut);max-width:30em}
-.pins{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-.pins li{display:flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;background:#fff;color:var(--navy);font-weight:500;font-size:17px;white-space:nowrap}
+html[lang=ar] .ml{font-family:'Readex Pro',sans-serif}
+.map .land{fill:#fff;stroke:var(--navy);stroke-width:1;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.map .ap circle{fill:var(--navy);transition:r .2s}
+.map .ap circle+circle{fill:none;stroke:var(--navy);stroke-opacity:0;stroke-width:1;transition:stroke-opacity .2s}
+.map .ap.hot circle+circle{stroke-opacity:.6}
+.map text{font:500 13px var(--ff);fill:var(--navy);paint-order:stroke;stroke:var(--mist);stroke-width:4px;stroke-linejoin:round}
+.map .ap.hot text{font-weight:600}
+html[lang=ar] .map text{font-family:'Readex Pro',sans-serif;font-size:14px}
+/* contact */
 .ct{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:clamp(32px,6vw,96px);align-items:center}
-.cti>p:not(.eyb):not(.lng){font-size:19px;color:var(--soft);max-width:30em;margin-bottom:32px}
+.cti>p:not(.lng){font-size:19px;color:var(--soft);max-width:30em;margin-bottom:32px}
 .lng{margin-top:24px;font-size:14px;color:var(--bp)}
-.ctb form{background:#fff;color:var(--ink);box-shadow:0 40px 80px -40px rgba(0,0,0,.6)}
+.ctb form{background:#fff;color:var(--ink)}
 .ctb form h3{color:var(--navy)}
-form{background:var(--mist);border-radius:16px;padding:clamp(20px,3vw,32px);display:grid;gap:18px}
+form{background:var(--mist);border-radius:8px;padding:clamp(20px,3vw,32px);display:grid;gap:18px}
 .r2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 label{display:block;font-size:15px;font-weight:500;color:var(--navy);margin-bottom:6px}
 label span{font-weight:400;color:var(--mut)}
-input,select,textarea{width:100%;min-height:48px;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:16px/1.4 var(--ff);transition:border-color .2s}
+input,select,textarea{width:100%;min-height:48px;padding:12px 14px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);font:16px/1.4 var(--ff);transition:border-color .2s}
 textarea{min-height:132px;resize:vertical}
 input:hover,select:hover,textarea:hover{border-color:#9AA6B8}
 input:focus,select:focus,textarea:focus{border-color:var(--navy)}
 [aria-invalid=true]{border-color:#B42318}
 .err{color:#B42318;font-size:14px;margin-top:6px}
-.out{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px}
-.out pre{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.6 var(--ff);color:var(--ink);margin:10px 0 16px;padding:14px;background:var(--mist);border-radius:8px}
+.out{background:#fff;border:1px solid var(--line);border-radius:6px;padding:20px}
+.out pre{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.6 var(--ff);color:var(--ink);margin:10px 0 16px;padding:14px;background:var(--mist);border-radius:4px}
 .note{font-size:14px;color:var(--mut);margin-top:10px}
-html[lang=ar] .hl{line-height:1.3;font-size:clamp(36px,4.8vw,66px)}
+html[lang=ar] .hl{line-height:1.25;letter-spacing:0;font-size:clamp(42px,5vw,76px)}
 html[lang=ar] .hl .l{padding-bottom:.12em}
-html[lang=ar] .lead,html[lang=ar] .onet>p,html[lang=ar] .head p,html[lang=ar] .svhd p,html[lang=ar] .cti>p{line-height:1.8}
-.anim #hm,.anim .hl,.anim .hero .r,.anim .pst,.anim .gl{visibility:hidden}
-@media (max-width:900px){.how2 .one{display:flex;flex-direction:column;align-items:stretch;gap:0}.how2 .onet{display:contents}.how2 .eyb,.how2 h2,.how2 .onet>p{order:0}.how2 .phone{order:1;margin:32px auto 4px}.how2 .sts{order:2}.pt3,.who,.svhd,.one,.areas,.areas.has-map,.ct,.head{grid-template-columns:minmax(0,1fr)}.ptl{position:static}.map{aspect-ratio:1/1;max-width:520px;margin-inline:auto}}
-@media (max-width:640px){.sgrid{grid-template-columns:minmax(0,1fr);gap:10px}.sc{display:grid;grid-template-columns:96px minmax(0,1fr);grid-template-rows:auto auto 1fr;gap:0 14px;padding:12px 14px 12px 0}html[dir=rtl] .sc{padding:12px 0 12px 14px}.sci{grid-row:1/4;margin:0;border:0;background:none;align-self:center}.sc h3,.sc p,.sc .hit,.sc .more{padding-inline:0}.sc h3{font-size:17px;margin:2px 0 4px}.sc p{font-size:14px;margin-bottom:8px}.sc .hit{margin:0 0 8px}.sc .more{font-size:14px}}
-@media (max-width:900px){.hero{padding-top:20px;padding-bottom:36px}.hgrid{display:flex;flex-direction:column;align-items:stretch;gap:0}.htext{display:contents}.hmk{order:0;width:32px;margin-bottom:12px}.hl{order:1;margin-bottom:14px}.scene{order:2;max-width:none;aspect-ratio:auto;display:flex;flex-direction:column;gap:8px;margin-bottom:16px}.stage{position:relative;inset:auto;aspect-ratio:3/2}.lead{order:3;margin-bottom:18px}.acts{order:4}#tag{order:5;margin-top:22px}}
-@media (max-width:640px){.who .c3>div{padding:20px 0}.who .c3>div:first-child{padding-top:0}.who .c3>div+div::before{inset-inline:0;top:0;bottom:auto;width:auto;height:1px}.who .c3>div+div::after{top:-3px;inset-inline-start:0}.c3{gap:0}.c3,.r2,.pg{grid-template-columns:minmax(0,1fr)}.c3>div{display:grid;grid-template-columns:104px minmax(0,1fr);gap:0 16px;align-items:start}.wim{grid-row:1/3;margin:4px 0 0}.c3 h3{margin-bottom:4px}}
-html.still .hero::before{display:none}html.still,html.still body,html.still .hero{background:transparent!important}html.still .top,html.still .htext,html.still .pst,html.still main>section:not(.hero),html.still footer{visibility:hidden}html.still .stage{position:fixed;left:0;top:0;width:680px;height:510px;aspect-ratio:auto}html.still-m .stage{width:360px;height:240px}
+html[lang=ar] .lead,html[lang=ar] .onet>p,html[lang=ar] .head p,html[lang=ar] .svhd p,html[lang=ar] .cti>p,html[lang=ar] .areas p{line-height:1.8}
+.anim #hm,.anim .hl,.anim .hero .r{visibility:hidden}
+@media (prefers-reduced-motion:reduce){.mqt{animation:none}.fic,.loop,.loop::after{animation:none}}
+@media (max-width:900px){
+.hero{min-height:0;padding-block:48px 40px;margin-top:-64px;padding-top:112px}
+.hgrid{display:flex;flex-direction:column;align-items:stretch;gap:0}.htext{margin-bottom:18px}.hbot{display:contents}.lead{margin-bottom:24px}.hacts{flex-wrap:wrap}.hpic{order:3;margin:28px -2vw 4px!important}.hero{overflow:clip}.gp{width:14%;opacity:.8}.gpl{left:-8%}.gpr{right:-8%}.gp i:nth-child(1){transform:translateX(36px)}.gp i:nth-child(2){transform:translateX(18px)}
+.stmt{grid-template-columns:minmax(0,1fr);gap:8px}
+.flow ol{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:40px}.flow li:not(:last-child)::after{display:none}.loop{margin:0 0 32px;height:auto;border:0}.loop span{position:static;transform:none;padding:0;white-space:normal}.loop::after{display:none}
+.pt3,.svhd,.areas,.ct,.head{grid-template-columns:minmax(0,1fr)}.ptl{position:static}.map{max-width:360px}
+.c3{grid-template-columns:minmax(0,1fr);gap:20px}.svx .sgrid{gap:10px}.hgl::after{height:30%;background-size:40px 40px}
+}
+@media (max-width:640px){.sc .more{display:none}.sc p{margin-bottom:0}.sgrid{grid-template-columns:minmax(0,1fr);border-inline-start:0}.sgrid>li{border-inline-end:0}.sc{display:grid;grid-template-columns:104px minmax(0,1fr);grid-template-rows:auto auto 1fr;gap:0 16px;min-height:0;padding:18px 4px}.sci{grid-row:1/4;margin:0;align-self:center}.sc .num{margin-bottom:8px}.r2,.pg{grid-template-columns:minmax(0,1fr)}.hero .acts .btn{width:100%}.pins{grid-template-columns:minmax(0,1fr)}.pins li:nth-child(odd){margin-inline-end:0}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -360,6 +436,7 @@ html.still .hero::before{display:none}html.still,html.still body,html.still .her
 
 <main>
 <section class="hero dk" id="top" aria-labelledby="hero-h" data-dk-hero="shrink">
+<div class="hgl" aria-hidden="true"><span class="gp gpl"><i></i><i></i><i></i></span><span class="gp gpr"><i></i><i></i><i></i></span></div>
 <div class="wrap hgrid">
 <div class="htext">
 <svg id="hm" class="hmk" viewBox="0 0 120 120" role="img" data-ta="aria-label|markAl" aria-label="Prime Facilities mark: a letter P drawn around a copper point">
@@ -367,38 +444,49 @@ html.still .hero::before{display:none}html.still,html.still body,html.still .her
 <rect id="hm-stem" x="26" y="14" width="18" height="92" rx="3" fill="#fff"/>
 <circle id="hm-dot" cx="74" cy="48" r="9" fill="#D9772F"/>
 </svg>
-<h1 class="hl" id="hero-h"><span class="l"><span data-t="h1a">Your property.</span></span> <span class="l"><span data-t="h1b">Our responsibility.</span></span></h1>
-<p class="lead r" data-t="lead">One call, every trade, fully accountable. Maintenance, facilities management and construction for homes, buildings and businesses across Lebanon, with one named contact from first message to sign-off.</p>
-<div class="acts r">
+<p class="hk r eyb" data-t="hk">Facilities management, maintenance and construction in Lebanon</p>
+<h1 class="hl" id="hero-h"><span class="l"><span data-t="h1a"><b class="hy">Y</b>our property.</span></span> <span class="l"><span data-t="h1b">Our responsibility.</span></span></h1>
+</div>
+<figure class="hpic r" id="hpic">
+<div class="hmod" id="hmod">
+<span class="hsh" aria-hidden="true"></span>
+<picture>
+<source type="image/avif" srcset="/assets/hero/campus-640.avif 640w, /assets/hero/campus-1000.avif 1000w, /assets/hero/campus-1400.avif 1400w" sizes="(max-width:900px) 92vw, 56vw">
+<source type="image/webp" srcset="/assets/hero/campus-640.webp 640w, /assets/hero/campus-1000.webp 1000w, /assets/hero/campus-1400.webp 1400w" sizes="(max-width:900px) 92vw, 56vw">
+<img src="/assets/hero/campus-1000.webp" width="1938" height="1259" fetchpriority="high" decoding="async" data-ta="alt|heroAl" alt="A scale model of an office campus under works: scaffolding on the main building, a foundation pit with an excavator, a road being resurfaced, and site crews across the grounds.">
+</picture>
+</div>
+</figure>
+<div class="hbot">
+<p class="lead r" data-t="lead">One call, every trade, fully accountable. For homes, buildings and businesses across Lebanon, with one named contact from the first message to sign-off.</p>
+<div class="acts hacts r">
 <a class="btn cu" href="#contact" data-wa><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/></svg><span data-t="ctaWa">Message us on WhatsApp</span></a>
 <a class="btn gh" href="#contact" data-tel><span data-t="call">Call</span> <span data-phone dir="ltr">+961 XX XXX XXX</span></a>
 </div>
 </div>
-<div class="scene" id="scene" dir="ltr">
-<div class="stage" id="stage">
-<picture class="pst"><source media="(max-width:900px)" srcset="/assets/hero-m.webp" width="1080" height="720"><img src="/assets/hero-d.webp" width="1360" height="1020" fetchpriority="high" decoding="async" data-ta="alt|sceneAl" alt="A scale model of one street: an apartment building with solar panels and water tanks, a building site with scaffolding and an excavator, a prefab chalet, a garden with a pool, and a truck and a van on the road."></picture>
-</div>
-</div>
 </div>
 </section>
 
-<section class="band who-b" aria-labelledby="who-h">
-<div class="wrap who">
-<h2 id="who-h" data-t="whoH">Who calls us</h2>
+<section class="band" aria-labelledby="who-h">
+<div class="wrap">
+<div class="head rv">
+<div><p class="eyb" data-t="whoK">Who we work for</p><h2 id="who-h" data-t="whoH">Who calls us</h2></div>
+<p data-t="whoP">Three kinds of client, one way of working: a written scope, a named lead and a sign-off at the end.</p>
+</div>
 <div class="c3">
-<div><img class="wim" src="/assets/p/home.webp" width="1200" height="900" loading="lazy" decoding="async" alt=""><h3 data-t="w1h">Homes</h3><p data-t="w1p">Apartments, villas and mountain chalets. Repairs and upgrades, and someone on the ground when you live abroad, with photos of the work sent to you on WhatsApp.</p></div>
-<div><img class="wim" src="/assets/p/bldg.webp" width="1200" height="900" loading="lazy" decoding="async" alt=""><h3 data-t="w2h">Buildings</h3><p data-t="w2p">Building committees and owners. Generators, water tanks, pumps and common areas, looked after on a schedule instead of after a breakdown.</p></div>
-<div><img class="wim" src="/assets/p/shop.webp" width="1200" height="900" loading="lazy" decoding="async" alt=""><h3 data-t="w3h">Businesses</h3><p data-t="w3p">Shops, offices, clinics, schools and restaurants. Work planned around your opening hours, with one person to call about all of it.</p></div>
+<div class="wc rv"><span class="wci" aria-hidden="true"><img src="/assets/p/home.webp" alt="" loading="lazy" width="800" height="600"></span><span class="num">01</span><h3 data-t="w1h">Homes</h3><p data-t="w1p">Apartments, villas and mountain chalets. Repairs and upgrades, and someone on the ground when you live abroad, with photos of the work sent to you on WhatsApp.</p></div>
+<div class="wc rv"><span class="wci" aria-hidden="true"><img src="/assets/p/bldg.webp" alt="" loading="lazy" width="800" height="600"></span><span class="num">02</span><h3 data-t="w2h">Buildings</h3><p data-t="w2p">Building committees and owners. Generators, water tanks, pumps and common areas, looked after on a schedule instead of after a breakdown.</p></div>
+<div class="wc rv"><span class="wci" aria-hidden="true"><img src="/assets/p/shop.webp" alt="" loading="lazy" width="800" height="600"></span><span class="num">03</span><h3 data-t="w3h">Businesses</h3><p data-t="w3p">Shops, offices, clinics, schools and restaurants. Work planned around your opening hours, with one person to call about all of it.</p></div>
 </div>
 </div>
 </section>
 
-<section class="band" id="services" aria-labelledby="sv-h">
+<section class="band dk svx" id="services" aria-labelledby="sv-h">
 <div class="wrap">
 <div class="svhd">
 <div>
 <p class="eyb" data-t="svK">Services</p>
-<h2 id="sv-h" data-t="svH">Ten services. One contact.</h2>
+<h2 id="sv-h" data-t="svH">Ten services. <span class="dim">One contact.</span></h2>
 <p data-t="svP">Most property problems need more than one trade. A leak turns into a plaster job, then a paint job. We book the trades, check the work and answer for all of it.</p>
 </div>
 <div class="find">
@@ -412,44 +500,35 @@ html.still .hero::before{display:none}html.still,html.still body,html.still .her
 </div>
 </section>
 
-<section class="band dk how2" id="how" aria-labelledby="how-h">
-<div class="wrap one">
-<div class="phone">
-<div class="sb" aria-hidden="true"><span dir="ltr">17:05</span><span><svg width="70" height="13" viewBox="0 0 70 13" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="6" width="3" height="6" rx="1"/><rect x="10" y="3.5" width="3" height="8.5" rx="1"/><rect x="15" y="1" width="3" height="11" rx="1"/><path d="M31.5 11.6 29.4 9.4a3 3 0 0 1 4.2 0zM26.6 6.7a7 7 0 0 1 9.8 0l-1.4 1.4a5 5 0 0 0-7 0zM23.8 3.9a11 11 0 0 1 15.4 0l-1.4 1.4a9 9 0 0 0-12.6 0z"/><rect x="44.5" y="1" width="22" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".4"/><rect x="46.5" y="3" width="15" height="7" rx="1.6"/><rect x="67.5" y="4.5" width="1.6" height="4" rx=".8" opacity=".4"/></svg></span></div>
-<figure class="thr" id="thr">
-<figcaption class="thd"><svg class="thbk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><svg class="thav" viewBox="0 0 120 120" aria-hidden="true"><use href="#pm"/></svg><span><b data-t="thN">Karim, your site lead</b><small data-t="thS">An example job in Achrafieh</small></span></figcaption>
-<ol class="msgs">
-<li class="me"><p data-t="m1">Water is coming through the bathroom ceiling, 3rd floor.</p><time>09:12</time></li>
-<li><p data-t="m2">I'm Karim, I'm responsible for your job. The team is booked for tomorrow, between 10:00 and 12:00.</p><time>09:20</time></li>
-<li class="pic"><img src="/assets/v/j1.webp" width="960" height="720" loading="lazy" decoding="async" data-ta="alt|j1Al" alt="Model of the team's van pulling up outside the building"><p data-t="m3">On our way, there at 10:15.</p><time>10:02</time></li>
-<li class="pic"><img src="/assets/v/j2.webp" width="960" height="720" loading="lazy" decoding="async" data-ta="alt|j2Al" alt="Model of the bathroom after the repair: new pipe joint in the slab, ceiling patched and painted"><p data-t="m4">Done. Pipe fixed, ceiling replastered and painted. Please check it and sign off.</p><time>16:40</time></li>
-<li class="me"><p data-t="m5">Checked. Signed off, thank you.</p><time>17:05</time></li>
-</ol>
-</figure>
-<div class="cmp" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span></span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></div>
-</div>
-<div class="onet">
+<section class="band" id="how" aria-labelledby="how-h">
+<div class="wrap">
+<div class="stmt">
 <p class="eyb" data-t="howK">How it works</p>
-<h2 id="how-h" data-t="howH">You always know where your job is</h2>
+<div>
+<h2 id="how-h" data-t="howH">You always know <span class="dim">where your job is.</span></h2>
 <p data-t="howP">One person is responsible for your job from the first message to sign-off. Their name is on your quotation, and every update comes from them on WhatsApp, in Arabic or English.</p>
-<ol class="sts" id="sts">
-<li class="st2"><span class="nd" aria-hidden="true">1</span><div><h3 data-t="s1h">Request received</h3><p data-t="s1p">Send a message, photos or a voice note. Your contact confirms what's needed, books a visit and, after the inspection, sends a written quotation with their name on it.</p></div></li>
-<li class="st2"><span class="nd" aria-hidden="true">2</span><div><h3 data-t="s2h">Team on the way</h3><p data-t="s2p">You get the team's names and an arrival window, and a message when they set off.</p></div></li>
-<li class="st2"><span class="nd" aria-hidden="true">3</span><div><h3 data-t="s3h">Completed and signed off</h3><p data-t="s3p">We walk you through the finished work. The job closes only when you sign off, and if something isn't right afterwards, we come back.</p></div></li>
+</div>
+</div>
+<div class="flow">
+<p class="loop"><span data-t="loop">If something isn't right afterwards, we come back.</span></p>
+<ol>
+<li style="--i:0"><span class="fic" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M12 14h40a4 4 0 0 1 4 4v22a4 4 0 0 1-4 4H28l-10 8v-8h-6a4 4 0 0 1-4-4V18a4 4 0 0 1 4-4z"/><path d="M18 24h28M18 32h18"/></svg></span><span class="num">01</span><h3 data-t="f1h">Reported</h3><p data-t="f1p">Send a message, photos or a voice note on WhatsApp. One person picks it up.</p></li>
+<li style="--i:1"><span class="fic" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M16 8h24l10 10v38H16z"/><path d="M40 8v10h10"/><path d="M22 28h20M22 35h20M22 42h12"/></svg></span><span class="num">02</span><h3 data-t="f2h">Booked</h3><p data-t="f2p">Your lead visits, then sends a written quotation with their name on it.</p></li>
+<li style="--i:2"><span class="fic" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M14 42v-4a18 18 0 0 1 36 0v4"/><path d="M27 21v-6h10v6"/><path d="M32 15v6"/><path d="M8 42h48v5H8z"/></svg></span><span class="num">03</span><h3 data-t="f3h">On site</h3><p data-t="f3p">You get the team's names, an arrival window and photos as the work goes.</p></li>
+<li style="--i:3"><span class="fic" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M16 8h32v48H16z"/><path d="M22 18h20M22 25h14"/><path d="M22 46c3-5 5 1 8-2s4-3 6 0"/><path d="M36 33l4 4 8-9"/></svg></span><span class="num">04</span><h3 data-t="f4h">Signed off</h3><p data-t="f4p">We walk you through the finished work. The job closes when you sign.</p></li>
 </ol>
 </div>
 </div>
 </section>
 
+<div class="mq" aria-hidden="true"><div class="mqt"><span data-t="mq">Your property. Our responsibility. </span><span data-t="mq">Your property. Our responsibility. </span><span data-t="mq">Your property. Our responsibility. </span><span data-t="mq">Your property. Our responsibility. </span></div></div>
+
 <section class="band" id="partners" aria-labelledby="pt-h">
 <div class="wrap">
-<div class="head">
-<div><p class="eyb" data-t="ptK">For contractors and suppliers</p>
-<h2 id="pt-h" data-t="ptH">Work with us</h2></div>
-<p data-t="ptP">We're building a network of vetted contractors, engineers and suppliers across Lebanon. Every job we run has one lead, who books the partners it needs. If you do careful work, quote honestly and turn up when you say you will, we want you in that network.</p>
-</div>
 <div class="pt3">
 <div class="ptl">
+<p class="eyb" data-t="ptK">For contractors and suppliers</p>
+<h2 id="pt-h" class="pth2" data-t="ptH">Work with us</h2>
 <h3 class="pth" data-t="ptWh">Who we work with</h3>
 <div class="pg">
 <div><h4 data-t="pg1h">Trades and technicians</h4><p data-t="pg1p">Electricians, plumbers, HVAC and generator technicians, plasterers, painters, tilers, waterproofing and roofing crews, solar installers and gardeners.</p></div>
@@ -471,8 +550,8 @@ html.still .hero::before{display:none}html.still,html.still body,html.still .her
 <div><label for="a-co" data-t="aCo">Company <span>(optional)</span></label><input id="a-co" name="company" autocomplete="organization"></div>
 </div>
 <div><label for="a-tr" data-t="aTr">Your trade or what you supply</label><select id="a-tr" name="trade"></select><p class="err" id="a-tr-e" data-t="eTr" hidden>Choose the closest match.</p></div>
-<fieldset class="chips" id="a-sv-f"><legend data-t="aSv">Jobs you can take on</legend><div id="a-sv"></div><p class="err" id="a-sv-e" data-t="eSv" hidden>Pick at least one.</p></fieldset>
-<fieldset class="chips" id="a-ar-f"><legend data-t="aAr">Areas you cover</legend><div id="a-ar"></div><p class="err" id="a-ar-e" data-t="eAr" hidden>Pick at least one area.</p></fieldset>
+<fieldset class="msel" id="a-sv-f"><legend data-t="aSv">Jobs you can take on</legend><button class="msb" type="button" aria-expanded="false" aria-controls="a-sv"><span class="msv" data-k="sv"></span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="msp" id="a-sv" hidden></div><p class="err" id="a-sv-e" data-t="eSv" hidden>Pick at least one.</p></fieldset>
+<fieldset class="msel" id="a-ar-f"><legend data-t="aAr">Areas you cover</legend><button class="msb" type="button" aria-expanded="false" aria-controls="a-ar"><span class="msv" data-k="ar"></span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="msp" id="a-ar" hidden></div><p class="err" id="a-ar-e" data-t="eAr" hidden>Pick at least one area.</p></fieldset>
 <div><label for="a-det" data-t="aDet">About your work</label><textarea id="a-det" name="details" data-ta="placeholder|aDetPh" placeholder="For example: team of four electricians, mostly residential buildings in Beirut and Metn, generator changeover panels a speciality."></textarea></div>
 <div><button class="btn cu" type="submit"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/></svg><span data-t="ptBtn">Prepare WhatsApp application</span></button></div>
 <div class="out" id="aout" hidden>
@@ -488,11 +567,12 @@ html.still .hero::before{display:none}html.still,html.still body,html.still .her
 <section class="band mist" id="areas" aria-labelledby="ar-h">
 <div class="wrap areas">
 <div>
+<p class="eyb" data-t="arK">Coverage</p>
 <h2 id="ar-h" data-t="arH">Where we work</h2>
 <p data-t="arP">Tell us where the property is. We confirm the team and the timing before we quote, so you know when we can actually be there.</p>
 <ul class="pins" id="pins"></ul>
 </div>
-<div class="map" id="map" aria-hidden="true"><div class="mlabs" id="mlabs"></div></div>
+<div class="map" id="map" aria-hidden="true"><div class="mlabs" id="mlabs"></div><svg class="flat" viewBox="0 0 400 510" dir="ltr"><path class="land" d="M21.7 480.6 21.7 478.7 20.0 476.7 21.7 473.8 26.0 468.0 32.1 465.5 36.4 456.8 35.5 454.9 38.1 456.8 45.8 441.2 46.7 432.5 41.5 425.2 46.7 421.3 50.1 415.9 55.3 399.9 56.2 388.2 62.2 378.0 61.3 374.1 80.3 358.0 82.9 345.9 92.3 320.6 90.6 318.7 94.1 315.7 97.5 303.6 101.0 301.1 101.0 297.7 110.4 274.4 112.2 254.9 108.7 246.2 110.4 243.7 113.0 243.2 119.0 244.7 119.9 246.2 133.7 243.7 138.0 234.0 138.0 232.1 136.3 232.1 138.9 229.7 143.2 219.9 148.3 219.4 150.0 218.0 150.0 215.5 146.6 212.1 146.6 205.3 151.8 183.4 147.5 174.2 146.6 160.1 151.8 153.7 152.6 135.8 155.2 128.5 161.2 123.6 165.6 127.0 175.9 105.6 189.7 98.3 193.1 93.0 188.8 84.2 194.0 85.2 212.9 80.3 231.9 62.8 233.6 45.3 232.7 39.0 228.4 30.7 233.6 31.2 239.6 35.6 244.8 37.0 256.8 36.0 273.2 37.5 278.4 35.1 283.5 38.0 298.2 37.5 302.5 34.1 304.2 23.4 309.4 20.0 312.8 22.4 318.9 32.6 323.2 36.5 329.2 38.5 335.2 38.5 341.2 36.5 340.4 45.8 338.7 47.2 332.6 43.8 328.3 46.3 327.5 58.4 323.2 62.3 316.3 65.7 312.0 70.1 316.3 75.9 329.2 74.0 339.5 75.5 343.0 84.2 350.7 88.6 354.2 93.0 357.6 93.5 361.1 96.4 362.8 98.8 362.8 101.7 361.9 106.6 359.3 111.4 359.3 116.3 368.8 128.5 374.0 129.4 374.8 131.4 374.0 135.3 370.5 142.1 371.4 147.4 373.1 151.8 379.1 157.7 380.0 160.6 373.1 167.9 367.9 177.6 357.6 186.4 352.4 192.7 350.7 196.6 350.7 200.0 349.0 202.4 342.1 204.8 334.4 202.4 329.2 205.3 321.4 215.0 307.7 228.2 299.9 244.7 303.3 249.6 310.2 254.9 319.7 256.4 324.0 258.8 324.0 265.1 321.4 268.6 316.3 269.5 291.3 260.3 280.1 267.1 274.9 267.1 268.9 260.8 260.3 266.1 247.4 271.0 242.2 280.2 234.4 287.0 229.3 295.3 223.3 301.6 223.3 312.3 218.1 315.3 217.2 321.6 243.1 333.7 244.8 337.1 243.9 342.5 240.5 346.9 235.3 350.3 219.8 354.2 217.2 358.0 219.8 363.9 216.4 372.6 193.1 388.7 188.8 393.1 184.5 402.8 177.6 409.1 163.8 413.0 150.0 426.6 142.3 428.1 140.6 430.5 141.4 435.9 140.6 436.9 136.3 433.5 131.1 424.7 127.7 425.2 122.5 435.9 120.8 442.2 119.0 463.6 117.3 468.5 112.2 476.3 111.3 480.6 103.5 481.6 92.3 486.5 79.4 489.9 76.0 489.4 70.0 480.1 63.9 476.7 52.7 479.7 45.8 478.7 40.7 482.1Z"/><g id="maps"></g></svg></div>
 </div>
 </section>
 
@@ -542,7 +622,6 @@ html.still .hero::before{display:none}html.still,html.still body,html.still .her
 <script src="/assets/config.js"></script>
 <script src="/assets/nav.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script>
 {
 const CFG = window.PF_CFG || { phone: '', wa: '' }; // set in /assets/config.js
@@ -554,28 +633,24 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 const AR = {
   logoAl: 'برايم لإدارة المرافق، العودة إلى الأعلى', navAl: 'القائمة الرئيسية', markAl: 'شعار برايم لإدارة المرافق: حرف P مرسوم حول نقطة نحاسية',
   wm: '<b>برايم</b> لإدارة المرافق', nSv: 'الخدمات', nHow: 'كيف نعمل', nAr: 'المناطق', nPt: 'اعمل معنا', nReq: 'اطلب زيارة', menu: 'القائمة', nxCall: 'أو اتصل على',
-  h1a: 'عقارك.', h1b: 'مسؤوليتنا.',
-  lead: 'اتصال واحد، كل الاختصاصات، ومسؤولية كاملة. صيانة وإدارة مرافق وأعمال بناء للمنازل والمباني والمؤسسات في كل لبنان، مع مسؤول واحد باسمه من أول رسالة حتى استلامك العمل.',
+  heroAl: 'نموذج مصغّر لمجمّع مكاتب قيد الأعمال: سقالات على المبنى الرئيسي، وحفرة أساسات مع حفّارة، وطريق تُعاد تزفيته، وفرق عمل في أنحاء الموقع.',
+  hk: 'إدارة مرافق وصيانة وأعمال بناء في لبنان',
+  h1a: 'عقار<b class="hy hya">ك</b>.', h1b: 'مسؤوليتنا.',
+  lead: 'اتصال واحد، كل الاختصاصات، ومسؤولية كاملة. للمنازل والمباني والمؤسسات في كل لبنان، مع مسؤول واحد باسمه من أول رسالة حتى استلامك العمل.',
   ctaWa: 'راسلنا على واتساب', call: 'اتصل',
-  sceneAl: 'نموذج مصغّر لشارع: مبنى سكني مع ألواح شمسية وخزانات مياه، وورشة بناء مع سقالات وحفّارة، وشاليه جاهز، وحديقة مع مسبح، وشاحنة وفان على الطريق.',
-  whoH: 'مَن يتصل بنا',
+  whoK: 'لمن نعمل', whoH: 'مَن يتصل بنا', whoP: 'ثلاثة أنواع من الزبائن، وطريقة عمل واحدة: نطاق مكتوب، ومسؤول باسمه، وتوقيع على التسليم في النهاية.',
   w1h: 'المنازل', w1p: 'شقق وفلل وشاليهات في الجبل. تصليحات وتحسينات، وفريق على الأرض حين تكون مقيماً في الخارج، مع صور للأعمال نرسلها إليك على واتساب.',
   w2h: 'المباني', w2p: 'لجان المباني والمالكون. المولّدات وخزانات المياه والمضخات والأقسام المشتركة، بصيانة مجدولة بدل انتظار الأعطال.',
   w3h: 'المؤسسات', w3p: 'محال ومكاتب وعيادات ومدارس ومطاعم. أعمال مخطّطة حول ساعات عملك، وشخص واحد تتصل به بشأنها كلها.',
-  howK: 'كيف نعمل', howH: 'تعرف دائماً أين وصل طلبك', howP: 'شخص واحد مسؤول عن طلبك من أول رسالة حتى التوقيع. اسمه مكتوب على عرض السعر، وكل تحديث يصلك منه على واتساب، بالعربية أو الإنكليزية.',
-  s1h: 'تم استلام الطلب', s1p: 'أرسل رسالة أو صوراً أو رسالة صوتية. يؤكد لك المسؤول ما المطلوب ويحدد موعد الزيارة، وبعد المعاينة يرسل لك عرض سعر مكتوباً يحمل اسمه.',
-  s2h: 'الفريق في الطريق', s2p: 'تصلك أسماء أفراد الفريق والوقت المتوقع لوصولهم، ورسالة حين ينطلقون إليك.',
-  s3h: 'أُنجز العمل وتم التوقيع', s3p: 'نرافقك في جولة على العمل المنجز. لا يُغلق الطلب إلا بعد توقيعك، وإن ظهرت مشكلة لاحقاً نعود لإصلاحها.',
-  svK: 'الخدمات', svH: 'عشر خدمات. مسؤول واحد.', svP: 'معظم مشاكل العقارات تحتاج أكثر من اختصاص. تسرّب المياه يتحوّل إلى أعمال تلييس، ثم إلى دهان. نحن ننسّق مع أصحاب الاختصاص، ونتحقق من العمل، ونتحمّل مسؤوليته كاملة.',
+  howK: 'كيف نعمل', howH: 'تعرف دائماً <span class="dim">أين وصل طلبك.</span>', howP: 'شخص واحد مسؤول عن طلبك من أول رسالة حتى التوقيع. اسمه مكتوب على عرض السعر، وكل تحديث يصلك منه على واتساب، بالعربية أو الإنكليزية.',
+  f1h: 'تم الإبلاغ', f1p: 'أرسل رسالة أو صوراً أو رسالة صوتية على واتساب. يتسلّمها شخص واحد.',
+  f2h: 'تم الحجز', f2p: 'يعاين المسؤول العقار، ثم يرسل عرض سعر مكتوباً يحمل اسمه.',
+  f3h: 'في الموقع', f3p: 'تصلك أسماء الفريق ووقت الوصول، وصور أثناء العمل.',
+  f4h: 'تم التسليم', f4p: 'نرافقك في جولة على العمل المنجز. لا يُغلق الطلب إلا بتوقيعك.',
+  loop: 'وإن ظهرت مشكلة لاحقاً، نعود لإصلاحها.', mq: 'عقارك. مسؤوليتنا. ',
+  svK: 'الخدمات', svH: 'عشر خدمات. <span class="dim">مسؤول واحد.</span>', svP: 'معظم مشاكل العقارات تحتاج أكثر من اختصاص. تسرّب المياه يتحوّل إلى أعمال تلييس، ثم إلى دهان. نحن ننسّق مع أصحاب الاختصاص، ونتحقق من العمل، ونتحمّل مسؤوليته كاملة.',
   findL: 'ابحث عن خدمة', findPh: 'مثلاً: مولّد، مسبح، تزفيت',
-  thN: 'كريم، مسؤول طلبك', thS: 'مثال على طلب في الأشرفية',
-  m1: 'في تسرّب مياه من سقف الحمّام، الطابق الثالث.',
-  m2: 'معك كريم، أنا المسؤول عن طلبك. حجزنا الفريق ليوم غد بين الساعة 10:00 و12:00.',
-  m3: 'نحن في الطريق، نصل عند 10:15.',
-  m4: 'انتهينا. أصلحنا الأنبوب، وأعدنا تلييس السقف ودهانه. يرجى المعاينة والتوقيع.',
-  m5: 'عاينت العمل. تم التوقيع، شكراً.',
-  j1Al: 'مجسّم لسيارة الفريق تتوقف أمام المبنى', j2Al: 'مجسّم للحمّام بعد الإصلاح: وصلة أنبوب جديدة في السقف، والسقف مُرمَّم ومدهون',
-  ptK: 'للمتعهدين والمورّدين', ptH: 'اعمل معنا', ptP: 'نبني شبكة من المتعهدين والمهندسين والمورّدين الموثوقين في كل لبنان. لكل عمل نديره مسؤول واحد يكلّف الشركاء الذين يحتاجهم. إن كنت تعمل بإتقان، وتسعّر بصدق، وتصل في الموعد الذي تحدده، نريدك في هذه الشبكة.',
+  ptK: 'للمتعهدين والمورّدين', ptH: 'اعمل معنا',
   ptWh: 'مع مَن نعمل',
   pg1h: 'أصحاب الحِرف والفنيون', pg1p: 'كهربائيون وسبّاكون وفنيو تكييف ومولّدات، وفنيو تلييس ودهان وتبليط، وفرق عزل وأسطح، ومركّبو أنظمة شمسية، ومنسّقو حدائق.',
   pg2h: 'المهندسون والاستشاريون', pg2p: 'معماريون ومهندسون إنشائيون ومدنيون وميكانيكيون وكهربائيون، يصمّمون ويكشفون ويوقّعون ضمن حدود ترخيصهم.',
@@ -589,7 +664,7 @@ const AR = {
   aName: 'اسمك', aCo: 'الشركة <span>(اختياري)</span>', aTr: 'اختصاصك أو ما تورّده', eTr: 'اختر الأقرب إلى عملك.', aSv: 'الأعمال التي يمكنك تولّيها', eSv: 'اختر واحداً على الأقل.', aAr: 'المناطق التي تغطيها', eAr: 'اختر منطقة واحدة على الأقل.', aDet: 'عن عملك',
   aDetPh: 'مثلاً: فريق من أربعة كهربائيين، نعمل غالباً في المباني السكنية في بيروت والمتن، ومتخصّصون في لوحات تحويل المولّدات.',
   ptBtn: 'جهّز طلب واتساب', aReady: '<b>طلبك جاهز.</b> افتح واتساب لإرساله، ثم أضف صوراً من أعمال حديثة.',
-  arH: 'أين نعمل', arP: 'أخبرنا أين يقع العقار. نؤكد لك الفريق والتوقيت قبل تقديم عرض السعر، فتعرف متى يمكننا الوصول فعلاً.',
+  arK: 'التغطية', arH: 'أين نعمل', arP: 'أخبرنا أين يقع العقار. نؤكد لك الفريق والتوقيت قبل تقديم عرض السعر، فتعرف متى يمكننا الوصول فعلاً.',
   ctH: 'اطلب زيارة', ctP: 'أخبرنا ما المشكلة وأين. شخص واحد يتسلّم طلبك، ويحدّد موعد الزيارة، ويبقى معه حتى توقيعك على التسليم.',
   dLangL: 'نجيبك بالعربية والإنكليزية.',
   rqH: 'أو صِف العمل هنا', rqP: 'سنحوّله إلى رسالة واتساب لترسلها. الصور تساعدنا: أضفها بعد فتح المحادثة.',
@@ -606,8 +681,10 @@ const UI = {
 const CAT = [{"id":"construction","n":{"en":"Construction & Renovation","ar":"البناء والترميم"},"s":{"en":"New builds, full renovations, extensions and finishing, for homes and commercial buildings.","ar":"بناء جديد وترميم كامل وتوسعات وتشطيبات، للمنازل والمباني التجارية."},"note":null,"lead":null,"g":[{"h":null,"it":[{"en":"Residential and commercial construction","ar":"بناء سكني وتجاري"},{"en":"Complete building renovations","ar":"ترميم كامل للمباني"},{"en":"Extensions and additional floors","ar":"توسعات وإضافة طوابق"},{"en":"Interior and exterior finishing","ar":"تشطيبات داخلية وخارجية"},{"en":"Painting, plastering and tiling","ar":"دهان وتلييس وتبليط"},{"en":"Roofing and waterproofing","ar":"أعمال الأسطح والعزل المائي"},{"en":"Swimming pools","ar":"المسابح"},{"en":"Masonry and concrete works","ar":"أعمال الحجر والباطون"}]}]},{"id":"engineering","n":{"en":"Engineering Solutions","ar":"الحلول الهندسية"},"s":{"en":"Architectural, structural, civil, mechanical and electrical engineering, with project management through to permits.","ar":"هندسة معمارية وإنشائية ومدنية وميكانيكية وكهربائية، مع إدارة المشاريع وصولاً إلى التراخيص."},"note":{"en":"Engineering services and official technical sign-offs will be provided by appropriately qualified and licensed professionals.","ar":"تُقدَّم الخدمات الهندسية والتواقيع الفنية الرسمية من قِبل مهنيين مؤهّلين ومرخّصين أصولاً."},"lead":null,"g":[{"h":{"en":"Architectural engineering","ar":"الهندسة المعمارية"},"it":[{"en":"Architectural design and drawings","ar":"التصميم المعماري والمخططات"},{"en":"Residential and commercial layouts","ar":"توزيع المساحات السكنية والتجارية"},{"en":"Interior and exterior design","ar":"التصميم الداخلي والخارجي"},{"en":"3D architectural visualisation","ar":"تصوير معماري ثلاثي الأبعاد"}]},{"h":{"en":"Structural engineering","ar":"الهندسة الإنشائية"},"it":[{"en":"Structural calculations and designs","ar":"الحسابات والتصاميم الإنشائية"},{"en":"Foundations and concrete structures","ar":"الأساسات ومنشآت الباطون"},{"en":"Steel structures","ar":"المنشآت الحديدية"},{"en":"Structural inspections and assessments","ar":"الكشف والتقييم الإنشائي"}]},{"h":{"en":"Civil engineering","ar":"الهندسة المدنية"},"it":[{"en":"Infrastructure and road design","ar":"تصميم البنى التحتية والطرقات"},{"en":"Retaining wall and drainage design","ar":"تصميم جدران الدعم وتصريف المياه"}]},{"h":{"en":"Mechanical engineering","ar":"الهندسة الميكانيكية"},"it":[{"en":"HVAC systems: heating, cooling and ventilation","ar":"أنظمة التدفئة والتبريد والتهوئة"},{"en":"Pumps and water systems","ar":"المضخات وأنظمة المياه"}]},{"h":{"en":"Electrical engineering","ar":"الهندسة الكهربائية"},"it":[{"en":"Electrical installations","ar":"التمديدات الكهربائية"},{"en":"Lighting and distribution systems","ar":"أنظمة الإنارة والتوزيع"},{"en":"Generators and backup systems","ar":"المولّدات وأنظمة الطاقة الاحتياطية"},{"en":"Solar electrical engineering","ar":"الهندسة الكهربائية للطاقة الشمسية"}]},{"h":{"en":"Technical and project management","ar":"الإدارة الفنية وإدارة المشاريع"},"it":[{"en":"Technical studies","ar":"الدراسات الفنية"},{"en":"Quantity surveying","ar":"حساب الكميات"},{"en":"Cost estimation","ar":"تقدير الكلفة"},{"en":"Site supervision","ar":"الإشراف على المواقع"},{"en":"Quality control","ar":"مراقبة الجودة"},{"en":"Project management","ar":"إدارة المشاريع"},{"en":"Permit and approval coordination","ar":"متابعة التراخيص والموافقات"}]}]},{"id":"prefab","n":{"en":"Prefabricated Houses, Chalets & Modular Buildings","ar":"البيوت الجاهزة والشاليهات والمباني المسبقة الصنع"},"s":{"en":"Prefab houses, chalets, offices and modular buildings, turnkey from foundations to handover.","ar":"بيوت جاهزة وشاليهات ومكاتب ومبانٍ مسبقة الصنع، تسليم مفتاح من الأساسات حتى الاستلام."},"note":{"en":"Prime Facilities coordinates the manufacturers, engineering, transportation, installation and final handover.","ar":"تتولّى برايم لإدارة المرافق التنسيق مع المصنّعين وأعمال الهندسة والنقل والتركيب حتى التسليم النهائي."},"lead":null,"g":[{"h":null,"it":[{"en":"Prefabricated houses","ar":"بيوت جاهزة"},{"en":"Mountain and countryside chalets","ar":"شاليهات في الجبل والريف"},{"en":"Modular homes and villas","ar":"منازل وفلل بنظام الوحدات"},{"en":"Expandable buildings","ar":"مبانٍ قابلة للتوسعة"},{"en":"Prefabricated offices","ar":"مكاتب جاهزة"},{"en":"Commercial and industrial structures","ar":"منشآت تجارية وصناعية"},{"en":"Custom-designed modular buildings","ar":"مبانٍ بنظام الوحدات بتصميم خاص"},{"en":"Turnkey delivery: foundations, transport, installation and finishing","ar":"تسليم مفتاح: الأساسات والنقل والتركيب والتشطيبات"}]}]},{"id":"maintenance","n":{"en":"Building Maintenance","ar":"صيانة المباني"},"s":{"en":"Planned and emergency maintenance for electrics, plumbing, HVAC, generators and roofs.","ar":"صيانة دورية وطارئة للكهرباء والسباكة والتكييف والمولّدات والأسطح."},"note":null,"lead":null,"g":[{"h":null,"it":[{"en":"Electrical maintenance","ar":"صيانة كهربائية"},{"en":"Plumbing and water systems","ar":"السباكة وأنظمة المياه"},{"en":"Heating, cooling and HVAC maintenance","ar":"صيانة التدفئة والتبريد وأنظمة التكييف والتهوئة"},{"en":"Generator maintenance","ar":"صيانة المولّدات"},{"en":"Waterproofing","ar":"العزل المائي"},{"en":"Roof repairs","ar":"تصليح الأسطح"},{"en":"Painting and general repairs","ar":"دهان وتصليحات عامة"},{"en":"Preventive maintenance","ar":"صيانة وقائية"},{"en":"Emergency maintenance coordination","ar":"تنسيق الصيانة الطارئة"}]}]},{"id":"fm","n":{"en":"Facilities Management","ar":"إدارة المرافق"},"s":{"en":"Day-to-day running of residential and commercial properties, including annual agreements.","ar":"إدارة يومية للعقارات السكنية والتجارية، بما في ذلك اتفاقيات سنوية."},"note":null,"lead":null,"g":[{"h":null,"it":[{"en":"Residential building management","ar":"إدارة المباني السكنية"},{"en":"Commercial property management","ar":"إدارة العقارات التجارية"},{"en":"Office and business facilities","ar":"مرافق المكاتب والشركات"},{"en":"Common-area maintenance","ar":"صيانة الأقسام المشتركة"},{"en":"Annual and technical maintenance contracts","ar":"عقود صيانة سنوية وفنية"},{"en":"Cleaning coordination","ar":"تنسيق أعمال التنظيف"},{"en":"Security service coordination","ar":"تنسيق خدمات الحراسة"},{"en":"Landscaping maintenance","ar":"صيانة المساحات الخضراء"},{"en":"Property inspection and reporting","ar":"الكشف على العقارات وإعداد التقارير"}]}]},{"id":"gardens","n":{"en":"Gardens & Landscaping","ar":"الحدائق وتنسيقها"},"s":{"en":"Garden design, irrigation, planting and outdoor structures, then regular upkeep.","ar":"تصميم الحدائق والريّ والزراعة والمنشآت الخارجية، ثم صيانتها بانتظام."},"note":null,"lead":null,"g":[{"h":null,"it":[{"en":"Garden design","ar":"تصميم الحدائق"},{"en":"Garden renovation","ar":"تجديد الحدائق"},{"en":"Landscaping","ar":"تنسيق المساحات الخارجية"},{"en":"Irrigation systems","ar":"أنظمة الريّ"},{"en":"Tree planting","ar":"زراعة الأشجار"},{"en":"Tree trimming and pruning","ar":"تقليم الأشجار وتشذيبها"},{"en":"Lawn installation and maintenance","ar":"تركيب العشب وصيانته"},{"en":"Outdoor lighting","ar":"الإنارة الخارجية"},{"en":"Pergolas and outdoor structures","ar":"العرائش والمنشآت الخارجية"},{"en":"Swimming pool surroundings","ar":"محيط المسابح"},{"en":"Regular garden maintenance","ar":"صيانة دورية للحدائق"}]}]},{"id":"solar","n":{"en":"Solar Energy Solutions","ar":"حلول الطاقة الشمسية"},"s":{"en":"Solar power and water heating for homes and businesses, designed, sized and maintained.","ar":"طاقة شمسية وتسخين مياه للمنازل والمؤسسات، بالتصميم وتحديد القدرة والصيانة."},"note":{"en":"We work with approved solar suppliers and installers.","ar":"نعمل مع مورّدين ومركّبين معتمدين للطاقة الشمسية."},"lead":null,"g":[{"h":null,"it":[{"en":"Residential solar systems","ar":"أنظمة شمسية سكنية"},{"en":"Commercial solar systems","ar":"أنظمة شمسية تجارية"},{"en":"Solar panels","ar":"ألواح شمسية"},{"en":"Batteries and storage","ar":"بطاريات وتخزين الطاقة"},{"en":"Inverters","ar":"محوّلات (إنفرتر)"},{"en":"Solar water heating","ar":"تسخين المياه بالطاقة الشمسية"},{"en":"System design and sizing","ar":"تصميم الأنظمة وتحديد قدرتها"},{"en":"Installation coordination","ar":"تنسيق التركيب"},{"en":"Maintenance and technical support","ar":"الصيانة والدعم الفني"}]}]},{"id":"civil","n":{"en":"Roads, Civil Works & Earthworks","ar":"الطرقات والأعمال المدنية والحفريات"},"s":{"en":"Roads, drainage, retaining walls and infrastructure, plus excavation, levelling and site preparation, for public and private projects.","ar":"طرقات وتصريف وجدران دعم وبنى تحتية، إلى جانب الحفر والتسوية وتجهيز المواقع، لمشاريع عامة وخاصة."},"note":null,"lead":null,"g":[{"h":{"en":"Roads and civil works","ar":"الطرقات والأعمال المدنية"},"it":[{"en":"Road construction","ar":"إنشاء الطرقات"},{"en":"Road rehabilitation","ar":"إعادة تأهيل الطرقات"},{"en":"Asphalt paving","ar":"التزفيت"},{"en":"Concrete roads","ar":"طرقات من الباطون"},{"en":"Retaining walls","ar":"جدران الدعم"},{"en":"Drainage systems","ar":"أنظمة تصريف المياه"},{"en":"Infrastructure works","ar":"أعمال البنى التحتية"},{"en":"Public and private road projects","ar":"مشاريع طرقات عامة وخاصة"},{"en":"Land development","ar":"تطوير الأراضي"}]},{"h":{"en":"Excavation and earthworks","ar":"الحفريات وأعمال الأتربة"},"it":[{"en":"Land excavation","ar":"حفر الأراضي"},{"en":"Building foundations","ar":"أساسات المباني"},{"en":"Earthmoving","ar":"نقل الأتربة"},{"en":"Demolition coordination","ar":"تنسيق أعمال الهدم"},{"en":"Rock breaking","ar":"تكسير الصخور"},{"en":"Land levelling","ar":"تسوية الأراضي"},{"en":"Backfilling","ar":"الردم"},{"en":"Soil removal","ar":"إزالة التربة"},{"en":"Site preparation","ar":"تجهيز المواقع"}]}]},{"id":"materials","n":{"en":"Building Materials & Supply","ar":"مواد البناء والتوريد"},"s":{"en":"Steel, cement, blocks, ready-mix concrete, aggregates and finishing supplies, delivered to site.","ar":"حديد وإسمنت وبلوك وباطون جاهز ورمل وبحص ولوازم تشطيب، تُسلَّم إلى الموقع."},"note":null,"lead":{"en":"Supply and delivery of:","ar":"توريد وتسليم:"},"g":[{"h":null,"it":[{"en":"Steel and reinforcement bars","ar":"الحديد وقضبان التسليح"},{"en":"Cement","ar":"الإسمنت"},{"en":"Concrete blocks","ar":"حجارة البلوك"},{"en":"Ready-mix concrete","ar":"الباطون الجاهز"},{"en":"Sand and aggregates","ar":"الرمل والبحص"},{"en":"Insulation materials","ar":"مواد العزل"},{"en":"Building and finishing supplies","ar":"لوازم البناء والتشطيب"}]}]},{"id":"transport","n":{"en":"Transportation & Equipment","ar":"النقل والمعدات"},"s":{"en":"Trucks, site logistics, heavy-equipment transport and machinery hire.","ar":"شاحنات وخدمات لوجستية للمواقع ونقل معدات ثقيلة واستئجار آليات."},"note":null,"lead":null,"g":[{"h":null,"it":[{"en":"Pickup truck supply","ar":"تأمين شاحنات بيك أب"},{"en":"Truck transportation","ar":"النقل بالشاحنات"},{"en":"Heavy equipment transportation","ar":"نقل المعدات الثقيلة"},{"en":"Excavator and machinery rental coordination","ar":"تنسيق استئجار الحفّارات والآليات"},{"en":"Site delivery and logistics","ar":"التوصيل إلى المواقع والخدمات اللوجستية"}]}]}];
 const TRADES = [['elec', 'Electrical', 'الكهرباء'], ['plumb', 'Plumbing and HVAC', 'السباكة والتكييف'], ['gen', 'Generators', 'المولّدات'], ['finish', 'Plastering, painting and tiling', 'التلييس والدهان والتبليط'], ['wp', 'Waterproofing and roofing', 'العزل المائي والأسطح'], ['solar', 'Solar installation', 'تركيب الأنظمة الشمسية'], ['garden', 'Landscaping and irrigation', 'تنسيق الحدائق والريّ'], ['eng', 'Engineering or design', 'الهندسة أو التصميم'], ['earth', 'Earthworks and heavy equipment', 'الحفريات والمعدات الثقيلة'], ['trans', 'Trucks and transport', 'الشاحنات والنقل'], ['supply', 'Building materials supply', 'توريد مواد البناء'], ['other', 'Something else', 'اختصاص آخر']];
 const AREAS = [['beirut', 'Beirut', 'بيروت'], ['ml', 'Mount Lebanon', 'جبل لبنان'], ['north', 'North', 'الشمال'], ['akkar', 'Akkar', 'عكار'], ['bekaa', 'Bekaa', 'البقاع'], ['bh', 'Baalbek-Hermel', 'بعلبك الهرمل'], ['south', 'South', 'الجنوب'], ['nab', 'Nabatieh', 'النبطية']];
-// map positions: lat, lon, label side (w/e). Governorates are pinned at their main town.
+// map positions in the Areas map (viewBox 0 0 400 510), at each governorate's main town; label side w/e
+// 3D map: lat, lon, label side
 const AREA_LL = { beirut: [33.893, 35.502, 'w'], ml: [33.93, 35.68, 'e'], north: [34.43, 35.84, 'w'], akkar: [34.545, 36.08, 'e'], bekaa: [33.85, 35.9, 'e'], bh: [34.006, 36.21, 'e'], south: [33.56, 35.37, 'w'], nab: [33.378, 35.484, 'e'] };
+const AREA_XY = { beirut: [116.5, 248.8, 'w'], ml: [159.1, 238.1, 'e'], north: [197.4, 94.1, 'w'], akkar: [254.8, 61, 'e'], bekaa: [211.7, 261.2, 'e'], bh: [285.9, 216.3, 'e'], south: [84.9, 344.7, 'w'], nab: [112.2, 397.2, 'e'] };
 
 const EN = {};
 $$('[data-t]').forEach(el => { EN[el.dataset.t] = el.innerHTML; });
@@ -633,7 +710,7 @@ function renderCat() {
     if (m === false) return '';
     n++;
     const hit = m && m.length ? `<span class="hit">${esc(u.inc)} <b>${m.slice(0, 2).map(it => esc(it[lang])).join(lang === 'ar' ? '، ' : ', ')}</b></span>` : '';
-    return `<li><a class="sc" href="/services/${s.id}/"><span class="sci"><img src="/assets/p/${s.id}.webp" width="400" height="300" loading="lazy" decoding="async" alt=""></span><h3>${esc(s.n[lang])}</h3><p>${esc(s.s[lang])}</p>${hit}<span class="more">${esc(u.more)}${ARW}</span></a></li>`;
+    return `<li><a class="sc" href="/services/${s.id}/"><span class="sci"><img src="/assets/p/${s.id}.webp" width="400" height="300" loading="lazy" decoding="async" alt=""></span><span class="num">${String(CAT.indexOf(s) + 1).padStart(2, '0')}</span><h3>${esc(s.n[lang])}</h3><p>${esc(s.s[lang])}</p>${hit}<span class="more">${esc(u.more)}${ARW}</span></a></li>`;
   }).join('');
   const searching = q.length >= 2;
   $('#cnt').textContent = searching && n ? u.count(n) : '';
@@ -643,12 +720,40 @@ function renderCat() {
 let ft;
 $('#f-find').addEventListener('input', e => { clearTimeout(ft); ft = setTimeout(() => { qRaw = e.target.value.trim(); q = norm(qRaw); renderCat(); }, 120); });
 
+// multi-select dropdowns (Work with us): the button shows the picks, the panel holds the checkboxes
+const MS = { en: { sv: 'Choose the jobs you take on', ar: 'Choose the areas you cover', n: n => `${n} selected` }, ar: { sv: 'اختر الأعمال التي تتولّاها', ar: 'اختر المناطق التي تغطيها', n: n => `${n} مختارة` } };
+function msum() {
+  $$('.msv').forEach(v => {
+    const k = v.dataset.k, on = [...$$(`#a-${k} input:checked`)].map(x => x.nextElementSibling.textContent), m = MS[lang];
+    v.classList.toggle('ph', !on.length);
+    v.textContent = !on.length ? m[k] : on.length <= 2 ? on.join(lang === 'ar' ? '، ' : ', ') : m.n(on.length);
+  });
+}
+function msOpen(b, open) {
+  const p = document.getElementById(b.getAttribute('aria-controls'));
+  b.setAttribute('aria-expanded', String(open)); p.hidden = !open;
+}
+$$('.msb').forEach(b => b.addEventListener('click', () => {
+  const open = b.getAttribute('aria-expanded') !== 'true';
+  $$('.msb').forEach(o => { if (o !== b) msOpen(o, false); });
+  msOpen(b, open);
+  if (open) { const f = document.getElementById(b.getAttribute('aria-controls')).querySelector('input'); if (f) f.focus(); }
+}));
+$$('.msp').forEach(p => p.addEventListener('change', () => { msum(); const k = p.id.slice(2); if ($$(`#${p.id} input:checked`).length) $(`#a-${k}-e`).hidden = true; }));
+document.addEventListener('click', e => { if (!e.target.closest('.msel')) $$('.msb').forEach(b => msOpen(b, false)); });
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  const p = e.target.closest && e.target.closest('.msel'); if (!p) return;
+  const b = p.querySelector('.msb'); if (b.getAttribute('aria-expanded') === 'true') { msOpen(b, false); b.focus(); }
+});
+$$('.msel').forEach(f => f.addEventListener('focusout', e => { if (!f.contains(e.relatedTarget)) msOpen(f.querySelector('.msb'), false); }));
 function renderLists() {
   const L = lang === 'ar' ? 2 : 1, u = UI[lang];
   renderCat();
   $('#pins').innerHTML = AREAS.map(a => `<li data-area="${a[0]}"><span class="pt" aria-hidden="true"></span>${esc(a[L])}</li>`).join('');
   $('#mlabs').innerHTML = AREAS.filter(a => AREA_LL[a[0]]).map(a => `<span class="ml ${AREA_LL[a[0]][2]}" data-area="${a[0]}" dir="${lang === 'ar' ? 'rtl' : 'ltr'}">${esc(a[L])}</span>`).join('');
   if (window.__pfMap) window.__pfMap.invalidate();
+  $('#maps').innerHTML = AREAS.filter(a => AREA_XY[a[0]]).map(a => { const [x, y, s] = AREA_XY[a[0]]; return `<g class="ap" data-area="${a[0]}"><circle cx="${x}" cy="${y}" r="3.5"/><circle cx="${x}" cy="${y}" r="9"/><text x="${s === 'e' ? x + 14 : x - 14}" y="${y + 4.5}" text-anchor="${s === 'e' ? 'start' : 'end'}">${esc(a[L])}</text></g>`; }).join('');
   const sv = svcSel.value, av = areaSel.value;
   svcSel.innerHTML = `<option value="">${esc(u.svc0)}</option>` + CAT.map(s => `<option value="${s.id}">${esc(s.n[lang])}</option>`).join('') + `<option value="other">${esc(u.other)}</option>`;
   areaSel.innerHTML = `<option value="">${esc(u.area0)}</option>` + AREAS.map(a => `<option value="${a[0]}">${esc(a[L])}</option>`).join('');
@@ -658,7 +763,9 @@ function renderLists() {
   trSel.value = tv;
   const sOn = new Set([...$$('#a-sv input:checked')].map(x => x.value));
   $('#a-sv').innerHTML = CAT.map(c => `<label><input type="checkbox" name="jobs" value="${c.id}"${sOn.has(c.id) ? ' checked' : ''}><span>${esc(c.n[lang])}</span></label>`).join('');
+  msum();
   $('#a-ar').innerHTML = AREAS.map(a => `<label><input type="checkbox" name="areas" value="${a[0]}"${on.has(a[0]) ? ' checked' : ''}><span>${esc(a[L])}</span></label>`).join('');
+  msum();
 }
 
 function setLang(l) {
@@ -669,11 +776,10 @@ function setLang(l) {
   $$('[data-ta]').forEach(el => { const [a, k] = el.dataset.ta.split('|'); if (D[k] != null) el.setAttribute(a, D[k]); });
   langBtn.textContent = u.toggle; langBtn.lang = u.toggleLang;
   document.title = u.title;
-  out.hidden = true; $('#aout').hidden = true;
+  out.hidden = true; $('#aout').hidden = true; $$('.msb').forEach(b => msOpen(b, false));
   renderLists();
   setPhones();
   try { localStorage.setItem('pf-lang', l); } catch (e) {}
-  if (window.ScrollTrigger) ScrollTrigger.refresh();
   if (window.__pfNav) window.__pfNav.refresh();
 }
 
@@ -683,61 +789,49 @@ function setPhones() {
   $$('[data-wa]').forEach(a => { if (CFG.wa) { a.href = 'https://wa.me/' + CFG.wa; a.target = '_blank'; a.rel = 'noopener'; } });
 }
 
-// ---- hero: the street model (no panel, no hotspots: it is there to be looked at)
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const phoneMQ = matchMedia('(max-width: 900px)');
-// phones: touch screen with a short side under 600px. They get the 3D without shadows.
-const PHONE = matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) < 600 || /[?&]still=m/.test(location.search);
-const HERO = { api: null };
-const stage = $('#stage');
-function mount3d(m) {
-  const api = m.createScene(stage, { gsap: window.gsap, calm: reduce, frame: () => ({ margin: phoneMQ.matches ? .95 : .92, lift: 0 }), still: /[?&]still\b/.test(location.search), onLost: () => { stage.classList.remove('is3d'); HERO.api = null; } });
-  HERO.api = api;
-  api.story(2, true);
-  stage.classList.add('is3d');
-  return api;
-}
-const STILL_MODE = /[?&]still=/.test(location.search);
-// skip the 3D on Data Saver and on very low-memory devices; the stills stand in
-const want3d = !(navigator.connection && navigator.connection.saveData) && (navigator.deviceMemory || 4) >= 2 && 'ResizeObserver' in window;
-const sceneP = want3d ? import('/assets/scene.js') : Promise.reject(new Error('2d'));
-sceneP.catch(() => {});
+// areas: hovering a name marks it on the map
+const hotArea = id => $$('#pins li, #maps .ap, #mlabs .ml').forEach(el => el.classList.toggle('hot', el.dataset.area === id));
+$('#pins').addEventListener('pointerover', e => { const li = e.target.closest('li'); if (li) { hotArea(li.dataset.area); if (window.__pfMap) window.__pfMap.focus(li.dataset.area); } });
+$('#pins').addEventListener('pointerleave', () => { hotArea(null); if (window.__pfMap) window.__pfMap.focus(null); });
 
-// ---- coverage map, mounted when the Areas section comes near
-const mapEl = $('#map'), areasWrap = mapEl.parentElement;
-const hotArea = id => $$('#pins li, #mlabs .ml').forEach(el => el.classList.toggle('hot', el.dataset.area === id));
-const noMap = () => areasWrap.classList.toggle('has-map', false);
-$('#pins').addEventListener('pointerover', e => { const li = e.target.closest('li'); if (li && window.__pfMap) { window.__pfMap.focus(li.dataset.area); hotArea(li.dataset.area); } });
-$('#pins').addEventListener('pointerleave', () => { if (window.__pfMap) { window.__pfMap.focus(null); hotArea(null); } });
-if (want3d && !STILL_MODE) {
-  areasWrap.classList.add('has-map');
+// the one 3D moment: a still, navy scale model of Lebanon. Loaded only when the section comes near;
+// skipped on Data Saver and low-memory devices, where the flat map stays.
+const mapEl = $('#map');
+const want3d = !(navigator.connection && navigator.connection.saveData) && (navigator.deviceMemory || 4) >= 2 && 'ResizeObserver' in window && 'IntersectionObserver' in window;
+if (want3d) {
   const mio = new IntersectionObserver(es => {
     if (!es[0].isIntersecting) return;
     mio.disconnect();
-    sceneP.then(m => {
+    import('/assets/map.js').then(m => {
       try {
+        const lab = $('#mlabs');
         window.__pfMap = m.createMap(mapEl, {
-          gsap: window.gsap, calm: reduce, shadows: !PHONE,
+          calm: true, shadows: !(matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) < 600),
           points: AREAS.filter(a => AREA_LL[a[0]]).map(a => ({ id: a[0], lat: AREA_LL[a[0]][0], lon: AREA_LL[a[0]][1] })),
           onFrame: an => {
-            const W = mapEl.clientWidth;
-            mapEl.classList.toggle('nolab', W < 440);
+            const W = lab.clientWidth;
+            mapEl.classList.toggle('nolab', W < 380);
             $$('#mlabs .ml').forEach(el => {
               const p = an[el.dataset.area]; if (!p) return;
-              const w = el.offsetWidth + 14, pref = AREA_LL[el.dataset.area][2];
-              const side = pref === 'e' ? (p.x + w > W ? 'w' : 'e') : (p.x - w < 0 ? 'e' : 'w');
+              const w = el.offsetWidth + 12, pref = AREA_LL[el.dataset.area][2];
+              // labels may run past the map frame into the section's margin; flip only if they would leave the page
+              const mr = mapEl.getBoundingClientRect(), room = pref === 'e' ? innerWidth - (mr.left + p.x) : mr.left + p.x;
+              const side = room > w + 8 ? pref : (pref === 'e' ? 'w' : 'e');
               el.classList.toggle('e', side === 'e'); el.classList.toggle('w', side === 'w');
               el.style.left = p.x + 'px'; el.style.top = p.y + 'px';
             });
           },
-          onHover: hotArea, onShown: () => mapEl.classList.add('on'), onLost: noMap
+          onLost: () => mapEl.classList.remove('is3d')
         });
-      } catch (e) { noMap(); }
-    }, noMap);
+        requestAnimationFrame(() => mapEl.classList.add('is3d'));
+        // draw again whenever the map comes into view (the first frame can be missed if it mounted off screen)
+        new IntersectionObserver(es => { if (es[0].isIntersecting && window.__pfMap) window.__pfMap.invalidate(); }).observe(mapEl);
+      } catch (e) { mapEl.classList.remove('is3d'); }
+    }, () => {});
   }, { rootMargin: '400px 0px' });
   mio.observe(mapEl);
 }
-
 
 langBtn.addEventListener('click', () => setLang(lang === 'ar' ? 'en' : 'ar'));
 if (lang === 'ar') setLang('ar'); else { renderLists(); setPhones(); }
@@ -763,7 +857,8 @@ $('#ap').addEventListener('submit', e => {
   for (const k of ['sv', 'ar']) {
     const none = !$$(`#a-${k} input:checked`).length;
     $(`#a-${k}-e`).hidden = !none;
-    if (none && ok) { $(`#a-${k} input`).focus(); ok = false; }
+    $(`#a-${k}-f`).setAttribute('aria-invalid', String(none));
+    if (none && ok) { msOpen($(`#a-${k}-f .msb`), true); $(`#a-${k} input`).focus(); ok = false; }
   }
   if (!ok) return;
   // the last line keeps the stable ids (trade, services, areas) so applications can be imported into a contractor directory later
@@ -798,27 +893,66 @@ $('#cp').addEventListener('click', async () => {
   catch (e) { cps.textContent = UI[lang].blocked; }
 });
 
-// hero panel: progress 0 at the top, 1 once 55% of the hero has scrolled past
+// hero model: tilts toward the pointer (mouse and trackpad only) and lifts off its shadow as the hero scrolls away.
+// It also floats: a slow 8 s rise and fall of a few pixels, with the shadow breathing under it; paused off screen.
+// Values ease toward their targets each frame, so the motion can be redirected at any moment. Still under reduced motion.
+// reveal blocks as they come into view (skipped under reduced motion: .anim is never set)
+{
+  const els = $$('.rv, .sgrid>li, .flow li, .stmt, .ptl, .apf');
+  els.forEach(e => e.classList.add('rv'));
+  $$('.c3>.rv').forEach((e, i) => e.style.setProperty('--d', i));
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+    els.forEach(e => io.observe(e));
+  } else els.forEach(e => e.classList.add('in'));
+}
 if (!reduce) {
-  const heroEl = $('.hero'); let hr = 0;
-  const hpaint = () => { hr = 0; const p = Math.min(1, Math.max(0, scrollY / (heroEl.offsetHeight * .55))); heroEl.style.setProperty('--hp', (p * p * (3 - 2 * p)).toFixed(3)); };
-  addEventListener('scroll', () => { if (!hr) hr = requestAnimationFrame(hpaint); }, { passive: true });
-  hpaint();
+  const hero = $('.hero'), mod = $('#hmod'), fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const cur = { rx: 0, ry: 0, lift: 0 }, tgt = { rx: 0, ry: 0, lift: 0 };
+  let raf = 0, onScreen = true;
+  const t0 = performance.now();
+  const step = now => {
+    raf = 0; let moving = onScreen;
+    const f = (1 - Math.cos((now - t0) / 8000 * 2 * Math.PI)) / 2; // 0..1, eases at both ends
+    for (const k in cur) { const d = tgt[k] - cur[k]; if (Math.abs(d) > .001) { cur[k] += d * .09; moving = true; } else cur[k] = tgt[k]; }
+    const L = cur.lift + f * .1;
+    mod.style.setProperty('--rx', cur.rx.toFixed(3) + 'deg');
+    mod.style.setProperty('--ry', cur.ry.toFixed(3) + 'deg');
+    mod.style.setProperty('--ty', (-L * 56).toFixed(1) + 'px');
+    // the higher the model, the further, softer and fainter its shadow; tilt slides the shadow the other way
+    mod.style.setProperty('--sy', (26 + L * 70 + cur.rx * 3).toFixed(1) + 'px');
+    mod.style.setProperty('--sx', (18 - cur.ry * 4).toFixed(1) + 'px');
+    mod.style.setProperty('--ss', (1 + L * .12).toFixed(3));
+    mod.style.setProperty('--so', (1 - L * .45).toFixed(3));
+    if (moving) raf = requestAnimationFrame(step);
+  };
+  const kick = () => { if (!raf) raf = requestAnimationFrame(step); };
+  new IntersectionObserver(es => { onScreen = es[0].isIntersecting; kick(); }).observe(hero);
+  if (fine) {
+    hero.addEventListener('pointermove', e => {
+      const r = hero.getBoundingClientRect();
+      tgt.ry = ((e.clientX - r.left) / r.width - .5) * 9;
+      tgt.rx = -((e.clientY - r.top) / r.height - .5) * 6;
+      kick();
+    });
+    hero.addEventListener('pointerleave', () => { tgt.rx = tgt.ry = 0; kick(); });
+  }
+  const onScroll = () => {
+    const h = hero.offsetHeight || 1; tgt.lift = Math.min(1, Math.max(0, scrollY / h)); kick();
+    // panel: 0 at the top, 1 once 55% of the hero has scrolled past, eased at both ends
+    const p = Math.min(1, Math.max(0, scrollY / (h * .55)));
+    hero.style.setProperty('--hp', (p * p * (3 - 2 * p)).toFixed(3));
+  };
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
 }
 const wait = ms => new Promise(r => setTimeout(r, ms));
-const STILL = (location.search.match(/[?&]still=(d|m)/) || [])[1];
 const fontsP = Promise.race([document.fonts ? document.fonts.ready : null, wait(700)]);
-if (STILL) {
-  // render the fallback image: tools/scene/poster.js
-  H.classList.remove('anim', 'intro'); H.classList.add('still', 'still-' + STILL);
-  sceneP.then(m => { mount3d(m); setTimeout(() => { const a = HERO.api.anchors(), w = stage.clientWidth, h = stage.clientHeight, o = {}; for (const k in a) o[k] = [+(a[k].x / w).toFixed(4), +(a[k].y / h).toFixed(4)]; window.__pose = o; }, 300); });
-} else if (window.gsap && !reduce) {
-  try {
-    const run = m => {
-      let api = null;
-      if (m) { try { api = mount3d(m); } catch (e) { api = null; } }
+if (window.gsap && !reduce) {
+  const run = () => {
+    try {
       const hm = $('#hm');
-      // First load of a visit, opened at the top: the mark draws in the middle of the screen, then flies into the navbar logo.
+      // First load of a visit, opened at the top: the mark draws in the middle of the screen, then settles into the navbar logo.
       // The header is hidden meanwhile (html.intro, set in <head>) and fades back in under the mark as it lands.
       const big = H.classList.contains('intro') && scrollY < 40;
       const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
@@ -835,36 +969,14 @@ if (STILL) {
           .to(hm, { x: 0, y: 0, scale: 1, duration: .85, ease: 'power3.inOut' }, '+=.2')
           .add(() => { hm.classList.add('land'); H.classList.remove('intro'); setTimeout(() => hm.remove(), 800); });
       }
-      tl.from('.hl .l > span', { yPercent: 110, duration: .9, ease: 'power2.out', stagger: .1 }, big ? '-=.3' : 0);
-      if (api) api.intro(tl, '-=.55'); else tl.from('.pst', { autoAlpha: 0, y: 24, duration: .7 }, '-=.55');
-      tl.from('.hero .r', { autoAlpha: 0, y: 6, duration: .7, ease: 'power1.out', stagger: .08 }, api ? '-=1.4' : '-=.5');
+      tl.from('.hl .l > span', { yPercent: 105, duration: .8, ease: 'power2.out', stagger: .08 }, big ? '-=.3' : 0);
+      tl.from('.hero .r', { autoAlpha: 0, duration: .6, ease: 'power1.out', stagger: .06 }, '-=.5')
+        .from('#hpic', { y: 36, duration: 1.2, ease: 'power3.out' }, '<');
       H.classList.remove('anim');
-      if (!api) sceneP.then(late => {
-        if (HERO.api) return;
-        try { mount3d(late); gsap.from('.gl', { autoAlpha: 0, duration: 1 }); } catch (e) {}
-      }, () => {});
-    };
-    fontsP.then(() => Promise.race([sceneP.catch(() => null), wait(500).then(() => null)])).then(run, () => run(null));
-    if (window.ScrollTrigger) {
-      gsap.registerPlugin(ScrollTrigger);
-      const sts = $('#sts'), stl = [...sts.children], msgs = [...$$('#thr .msgs li')], STEP = [0, 0, 1, 2, 2];
-      sts.classList.add('pend');
-      gsap.set(msgs, { display: 'none', autoAlpha: 0, y: 6 });
-      const mark = k => stl.forEach((li, i) => { li.classList.toggle('dn', i < k); li.classList.toggle('on', i === k); });
-      const ht = gsap.timeline({ paused: true });
-      msgs.forEach((m, i) => {
-        ht.add(() => { if (i === 0 || STEP[i] !== STEP[i - 1]) mark(STEP[i]); }, i * 1.1)
-          .set(m, { display: '' }, i * 1.1 + .1)
-          .to(m, { autoAlpha: 1, y: 0, duration: .6, ease: 'power1.out' }, i * 1.1 + .15);
-      });
-      ht.add(() => { stl.forEach(li => { li.classList.remove('on'); li.classList.add('dn'); }); }, '+=.8');
-      ScrollTrigger.create({ trigger: '#thr', start: 'top 70%', once: true, onEnter: () => ht.play() });
-    }
-  } catch (err) { H.classList.remove('anim'); }
-} else {
-  H.classList.remove('anim');
-  sceneP.then(m => { try { mount3d(m); } catch (e) {} }, () => {});
-}
+    } catch (e) { H.classList.remove('anim', 'intro'); }
+  };
+  fontsP.then(run, run);
+} else H.classList.remove('anim');
 }
 </script>
 </body>
