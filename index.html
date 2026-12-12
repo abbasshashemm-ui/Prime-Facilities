@@ -307,9 +307,6 @@ html[dir=rtl] .hgl::before{background:radial-gradient(ellipse 42% 55% at 26% 48%
 /* content arrives as you reach it */
 .anim .rv{opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--d,0) * 80ms)}
 .anim .rv.in{opacity:1;transform:none}
-/* footer wordmark */
-.fwm{margin:clamp(32px,5vw,64px) 0 0;font-size:clamp(56px,12.4vw,190px);line-height:.9;letter-spacing:-.05em;color:#fff;white-space:nowrap;overflow:hidden}
-html[lang=ar] .fwm{font-size:clamp(40px,8.6vw,132px);letter-spacing:0;line-height:1.2}
 /* work with us */
 .pt3{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(32px,5vw,80px);align-items:start}
 .ptl{position:sticky;top:96px}
@@ -610,7 +607,6 @@ html[lang=ar] .lead,html[lang=ar] .onet>p,html[lang=ar] .head p,html[lang=ar] .s
 <a href="#services" data-t="nSv2">Services</a><a href="#how" data-t="nHow2">How it works</a><a href="#partners" data-t="nPt2">Work with us</a><a href="#areas" data-t="nAr2">Areas</a><a href="#contact" data-t="nReq2">Request a visit</a><a href="/privacy/" data-t="nPriv">Privacy policy</a>
 </nav>
 </div>
-<p class="fwm" aria-hidden="true" data-t="fwm">Prime Facilities</p>
 <div class="fb"><span data-t="copy1">© 2026 Prime Facilities. Lebanon.</span><span data-t="copy2">The phone number is a placeholder until the business line is confirmed.</span></div>
 </div>
 </footer>
@@ -643,7 +639,7 @@ const AR = {
   f2h: 'تم الحجز', f2p: 'يعاين المسؤول العقار، ثم يرسل عرض سعر مكتوباً يحمل اسمه.',
   f3h: 'في الموقع', f3p: 'تصلك أسماء الفريق ووقت الوصول، وصور أثناء العمل.',
   f4h: 'تم التسليم', f4p: 'نرافقك في جولة على العمل المنجز. لا يُغلق الطلب إلا بتوقيعك.',
-  loop: 'وإن ظهرت مشكلة لاحقاً، نعود لإصلاحها.', mq: 'عقارك. مسؤوليتنا. ', fwm: 'برايم لإدارة المرافق',
+  loop: 'وإن ظهرت مشكلة لاحقاً، نعود لإصلاحها.', mq: 'عقارك. مسؤوليتنا. ',
   svK: 'الخدمات', svH: 'عشر خدمات. <span class="dim">مسؤول واحد.</span>', svP: 'معظم مشاكل العقارات تحتاج أكثر من اختصاص. تسرّب المياه يتحوّل إلى أعمال تلييس، ثم إلى دهان. نحن ننسّق مع أصحاب الاختصاص، ونتحقق من العمل، ونتحمّل مسؤوليته كاملة.',
   findL: 'ابحث عن خدمة', findPh: 'مثلاً: مولّد، مسبح، تزفيت',
   ptK: 'للمتعهدين والمورّدين', ptH: 'اعمل معنا',
