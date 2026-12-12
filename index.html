@@ -24,20 +24,20 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600&display=swap">
 <script>
 (function(){var d=document.documentElement;try{if(localStorage.getItem('pf-lang')==='ar'){d.lang='ar';d.dir='rtl'}}catch(e){}if(!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('anim');var i=!location.hash&&!/[?&]still=/.test(location.search);try{i=i&&!sessionStorage.getItem('pf-intro');sessionStorage.setItem('pf-intro','1')}catch(e){}if(i)d.classList.add('intro');setTimeout(function(){if(!window.gsap)d.classList.remove('anim','intro')},2500);setTimeout(function(){d.classList.remove('intro')},6000)}})();
 </script>
 <style>
 /* VOICE direct, calm, accountable, in English and Arabic
    LOOK corporate and firm: navy, white and grey; copper only on the main buttons and the dot in the P
-   TYPE IBM Plex Sans / Plex Sans Arabic, Plex Mono for numbers; tight tracking on large type, none on body
+   TYPE Readex Pro for English and Arabic (one family, so both read equally warm), tabular figures for numbers; tight tracking on large type, none on body
    SHAPE 1px rules, 6px corners, no decorative shadows or gradients
    PICTURE the campus model in the hero (its shadow is the one shadow on the page); WebGL only for the coverage map, held still
    MOTION the P intro and headline on first load; the hero model floats, tilts to the pointer and lifts on scroll; hover and press feedback */
 /* @shared:start (copied into assets/page.css by tools/pages/build.mjs) */
-:root{color-scheme:light;--bp:#BCD3F0;--navy:#10264A;--steel:#2C4670;--cu:#D9772F;--mist:#F3F5F8;--ink:#1D2430;--mut:#555E6E;--line:#C9D1DD;--rule:#E3E8EF;--soft:#D6DDE8;--g:clamp(20px,3vw,40px);--ff:'IBM Plex Sans','IBM Plex Sans Arabic',system-ui,sans-serif;--fm:'IBM Plex Mono',ui-monospace,monospace}
-html[lang=ar]{--ff:'IBM Plex Sans Arabic','IBM Plex Sans',system-ui,sans-serif}
+:root{color-scheme:light;--bp:#BCD3F0;--navy:#10264A;--steel:#2C4670;--cu:#D9772F;--mist:#F3F5F8;--ink:#1D2430;--mut:#555E6E;--line:#C9D1DD;--rule:#E3E8EF;--soft:#D6DDE8;--g:clamp(20px,3vw,40px);--ff:'Readex Pro',system-ui,sans-serif;--fm:'Readex Pro',system-ui,sans-serif}
+html[lang=ar]{--ff:'Readex Pro',system-ui,sans-serif}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:var(--hs,62px)}
@@ -138,7 +138,7 @@ html.mopen .top .pill:hover{background:rgba(255,255,255,.08)}
 .fl .fnm{display:flex;flex-direction:column;gap:2px}
 .fl .n{font-size:24px;font-weight:400;line-height:1.15}
 .fl .n b{font-weight:600}
-.fl .fa{font-family:'IBM Plex Sans Arabic',sans-serif;font-size:16px;font-weight:500;color:var(--soft);line-height:1.4}
+.fl .fa{font-family:'Readex Pro',sans-serif;font-size:16px;font-weight:500;color:var(--soft);line-height:1.4}
 html[dir=rtl] .fl .fnm{align-items:flex-start}
 .fnav{display:flex;flex-wrap:wrap;gap:4px 26px}
 .fnav a{padding-block:8px;color:var(--soft);text-decoration:none;font-size:15px;transition:color .2s}
@@ -149,7 +149,7 @@ html[dir=rtl] .fl .fnm{align-items:flex-start}
 html[dir=rtl] .fl-rtl{transform:scaleX(-1)}
 .acts{display:flex;flex-wrap:wrap;gap:12px}
 /* section tag: a small square and a mono label */
-.eyb{font:500 12.5px/1 var(--fm);text-transform:uppercase;letter-spacing:.06em;color:var(--steel);margin-bottom:22px;display:flex;align-items:center;gap:10px}
+.eyb{font:500 15px/1.2 var(--ff);letter-spacing:0;color:var(--steel);margin-bottom:22px;display:flex;align-items:center;gap:10px}
 .eyb::before{content:"";flex:none;width:7px;height:7px;background:currentColor}
 html[lang=ar] .eyb{font:600 14px/1.2 var(--ff);letter-spacing:0}
 .dk .eyb{color:var(--bp)}
@@ -196,7 +196,7 @@ html[dir=rtl] .hpic{margin:0 0 0 calc(-1 * clamp(0px,4vw,80px))}
 .hk{color:var(--bp)}
 .hmk{display:none;position:fixed;z-index:40;margin:0;overflow:visible;pointer-events:none}
 html.intro .hmk,.hmk.land{display:block}
-.hl{font-size:clamp(46px,5.3vw,84px);line-height:1.02;letter-spacing:-.035em;margin-bottom:28px}
+.hl{font-size:clamp(44px,4.9vw,78px);line-height:1.02;letter-spacing:-.035em;margin-bottom:28px}
 .hl .l{display:block;overflow:hidden;padding-bottom:.06em}
 .hl .l>span{display:inline-block}
 .lead{font-size:clamp(18px,1.5vw,20px);line-height:1.6;color:#CBD5E1;max-width:34em;margin:0}
@@ -360,14 +360,14 @@ html[dir=rtl] .hgl::before{background:radial-gradient(ellipse 42% 55% at 26% 48%
 .ml.e{transform:translate(10px,-50%)}
 .ml.hot{background:var(--navy);border-color:var(--navy);color:#fff}
 .map.nolab .mlabs{display:none}
-html[lang=ar] .ml{font-family:'IBM Plex Sans Arabic',sans-serif}
+html[lang=ar] .ml{font-family:'Readex Pro',sans-serif}
 .map .land{fill:#fff;stroke:var(--navy);stroke-width:1;stroke-linejoin:round;vector-effect:non-scaling-stroke}
 .map .ap circle{fill:var(--navy);transition:r .2s}
 .map .ap circle+circle{fill:none;stroke:var(--navy);stroke-opacity:0;stroke-width:1;transition:stroke-opacity .2s}
 .map .ap.hot circle+circle{stroke-opacity:.6}
 .map text{font:500 13px var(--ff);fill:var(--navy);paint-order:stroke;stroke:var(--mist);stroke-width:4px;stroke-linejoin:round}
 .map .ap.hot text{font-weight:600}
-html[lang=ar] .map text{font-family:'IBM Plex Sans Arabic',sans-serif;font-size:14px}
+html[lang=ar] .map text{font-family:'Readex Pro',sans-serif;font-size:14px}
 /* contact */
 .ct{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:clamp(32px,6vw,96px);align-items:center}
 .cti>p:not(.lng){font-size:19px;color:var(--soft);max-width:30em;margin-bottom:32px}
