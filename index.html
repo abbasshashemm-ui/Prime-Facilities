@@ -175,7 +175,7 @@ html[lang=ar] h1,html[lang=ar] h2,html[lang=ar] h3{letter-spacing:0;line-height:
 .gp::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.07) 46%,transparent 58%)}
 .gpl{left:-8%;transform:perspective(1400px) translate3d(calc(var(--hp) * -60px + var(--gx) * -6px),calc(var(--gf) * 14px - var(--gl) * 40px),0) rotateY(28deg) rotateZ(-7deg)}
 .gpr{right:-8%;transform:perspective(1400px) translate3d(calc(var(--hp) * 60px + var(--gx) * -10px),calc(var(--gf) * -14px - var(--gl) * 70px),0) rotateY(-28deg) rotateZ(7deg)}
-.hgrid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);grid-template-areas:"txt pic" "bot bot";gap:clamp(24px,3vw,48px) clamp(24px,3vw,48px);align-items:center}
+.hgrid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);grid-template-areas:"txt pic" "bot bot";gap:clamp(24px,3vw,48px) clamp(24px,3vw,48px);align-items:center}
 .htext{grid-area:txt}.hpic{grid-area:pic}.hbot{grid-area:bot;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px 48px}.hacts{flex-wrap:nowrap}
 /* the campus model, cut out of its backdrop, sitting on the hero with its own shadow.
    It tilts toward the pointer and lifts as the page scrolls (assets: assets/hero/campus-*.avif|webp) */
@@ -188,7 +188,7 @@ html[dir=rtl] .hpic{margin:0 0 0 calc(-1 * clamp(0px,4vw,80px))}
 .hk{color:var(--bp)}
 .hmk{display:none;position:fixed;z-index:40;margin:0;overflow:visible;pointer-events:none}
 html.intro .hmk,.hmk.land{display:block}
-.hl{font-size:clamp(46px,6vw,96px);line-height:1.02;letter-spacing:-.035em;margin-bottom:28px}
+.hl{font-size:clamp(46px,5.3vw,84px);line-height:1.02;letter-spacing:-.035em;margin-bottom:28px}
 .hl .l{display:block;overflow:hidden;padding-bottom:.06em}
 .hl .l>span{display:inline-block}
 .lead{font-size:clamp(18px,1.5vw,20px);line-height:1.6;color:#CBD5E1;max-width:34em;margin:0}
@@ -259,6 +259,46 @@ html[lang=ar] .mqt span{letter-spacing:0}
 @keyframes mq{to{transform:translateX(-25%)}}
 html[dir=rtl] .mqt{animation-name:mqr}
 @keyframes mqr{to{transform:translateX(25%)}}
+
+/* ---------- richer pass: depth, light and pictures ---------- */
+/* hero: a pool of light behind the model and a floor grid running into the distance */
+.hgl::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 42% 55% at 74% 48%,rgba(120,160,220,.22),transparent 70%),radial-gradient(ellipse 80% 60% at 50% 120%,rgba(70,110,180,.28),transparent 70%)}
+html[dir=rtl] .hgl::before{background:radial-gradient(ellipse 42% 55% at 26% 48%,rgba(120,160,220,.22),transparent 70%),radial-gradient(ellipse 80% 60% at 50% 120%,rgba(70,110,180,.28),transparent 70%)}
+.hgl::after{content:"";position:absolute;left:-25%;right:-25%;bottom:-6%;height:58%;background-image:linear-gradient(rgba(170,195,235,.24) 1px,transparent 1px),linear-gradient(90deg,rgba(170,195,235,.24) 1px,transparent 1px);background-size:64px 64px;transform:perspective(520px) rotateX(62deg);transform-origin:50% 100%;-webkit-mask-image:linear-gradient(to top,rgba(0,0,0,.9),transparent 75%);mask-image:linear-gradient(to top,rgba(0,0,0,.9),transparent 75%)}
+.hl{text-shadow:0 2px 40px rgba(5,14,32,.35)}
+
+/* who calls us: picture cards */
+.c3>.wc{padding:0;border:0;display:flex;flex-direction:column;background:var(--mist);border-radius:14px;overflow:hidden}
+.wci{display:grid;place-items:center;aspect-ratio:16/10;background:radial-gradient(ellipse 60% 65% at 50% 55%,#fff,#E6ECF4 70%);border-bottom:1px solid var(--line)}
+.wci img{width:78%;height:auto;filter:drop-shadow(0 18px 18px rgba(16,38,74,.22))}
+.wc .num,.wc h3,.wc p{margin-inline:28px}
+.wc .num{margin-top:24px;margin-bottom:14px}
+.wc p{margin-bottom:28px}
+
+/* services: the renders on navy, each on its own lit tile */
+.svx{background:radial-gradient(ellipse 70% 50% at 50% 0%,#18396b,transparent 70%),var(--navy)}
+.svx .svhd p{color:#B8C6DA}
+.svx .sgrid{border:0;gap:14px}
+.svx .sgrid>li{border:0}
+.svx .sc{border-radius:14px;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.09);color:#fff;transition:border-color .25s cubic-bezier(.2,.7,.2,1),background-color .25s cubic-bezier(.2,.7,.2,1)}
+.svx .sc:hover{background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.03));border-color:rgba(255,255,255,.22)}
+.svx .sci{margin:-10px -8px 16px;border-radius:10px;background:radial-gradient(ellipse 60% 55% at 50% 55%,rgba(150,185,235,.32),transparent 72%)}
+.svx .sci img{filter:drop-shadow(0 16px 16px rgba(0,0,0,.45))}
+.svx .sc h3{color:#fff}
+.svx .sc p,.svx .num{color:#9FB2CC}
+.svx .sc .more,.svx .sc .hit{color:#fff}
+.svx .fi svg{color:#8FA3C0}
+.svx .fi input{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.18);color:#fff}
+.svx .fi input::placeholder{color:#8FA3C0}
+.svx .fbar,.svx .none,.svx label{color:#B8C6DA}
+.svx .none a{color:#fff}
+
+/* how it works: the steps sit on raised discs */
+.fic{box-shadow:0 14px 30px -12px rgba(16,38,74,.28)}
+
+/* content arrives as you reach it */
+.anim .rv{opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--d,0) * 80ms)}
+.anim .rv.in{opacity:1;transform:none}
 /* footer wordmark */
 .fwm{margin:clamp(32px,5vw,64px) 0 0;font-size:clamp(56px,12.4vw,190px);line-height:.9;letter-spacing:-.05em;color:#fff;white-space:nowrap;overflow:hidden}
 html[lang=ar] .fwm{font-size:clamp(40px,8.6vw,132px);letter-spacing:0;line-height:1.2}
@@ -353,7 +393,7 @@ html[lang=ar] .lead,html[lang=ar] .onet>p,html[lang=ar] .head p,html[lang=ar] .s
 .stmt{grid-template-columns:minmax(0,1fr);gap:8px}
 .flow ol{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:40px}.flow li:not(:last-child)::after{display:none}.loop{margin:0 0 32px;height:auto;border:0}.loop span{position:static;transform:none;padding:0;white-space:normal}.loop::after{display:none}
 .pt3,.svhd,.areas,.ct,.head{grid-template-columns:minmax(0,1fr)}.ptl{position:static}.map{max-width:360px}
-.c3{grid-template-columns:minmax(0,1fr);gap:28px}
+.c3{grid-template-columns:minmax(0,1fr);gap:20px}.svx .sgrid{gap:10px}.hgl::after{height:30%;background-size:40px 40px}
 }
 @media (max-width:640px){.sc .more{display:none}.sc p{margin-bottom:0}.sgrid{grid-template-columns:minmax(0,1fr);border-inline-start:0}.sgrid>li{border-inline-end:0}.sc{display:grid;grid-template-columns:104px minmax(0,1fr);grid-template-rows:auto auto 1fr;gap:0 16px;min-height:0;padding:18px 4px}.sci{grid-row:1/4;margin:0;align-self:center}.sc .num{margin-bottom:8px}.r2,.pg{grid-template-columns:minmax(0,1fr)}.hero .acts .btn{width:100%}.pins{grid-template-columns:minmax(0,1fr)}.pins li:nth-child(odd){margin-inline-end:0}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
@@ -416,19 +456,19 @@ html[lang=ar] .lead,html[lang=ar] .onet>p,html[lang=ar] .head p,html[lang=ar] .s
 
 <section class="band" aria-labelledby="who-h">
 <div class="wrap">
-<div class="head">
+<div class="head rv">
 <div><p class="eyb" data-t="whoK">Who we work for</p><h2 id="who-h" data-t="whoH">Who calls us</h2></div>
 <p data-t="whoP">Three kinds of client, one way of working: a written scope, a named lead and a sign-off at the end.</p>
 </div>
 <div class="c3">
-<div><span class="num">01</span><h3 data-t="w1h">Homes</h3><p data-t="w1p">Apartments, villas and mountain chalets. Repairs and upgrades, and someone on the ground when you live abroad, with photos of the work sent to you on WhatsApp.</p></div>
-<div><span class="num">02</span><h3 data-t="w2h">Buildings</h3><p data-t="w2p">Building committees and owners. Generators, water tanks, pumps and common areas, looked after on a schedule instead of after a breakdown.</p></div>
-<div><span class="num">03</span><h3 data-t="w3h">Businesses</h3><p data-t="w3p">Shops, offices, clinics, schools and restaurants. Work planned around your opening hours, with one person to call about all of it.</p></div>
+<div class="wc rv"><span class="wci" aria-hidden="true"><img src="/assets/p/home.webp" alt="" loading="lazy" width="800" height="600"></span><span class="num">01</span><h3 data-t="w1h">Homes</h3><p data-t="w1p">Apartments, villas and mountain chalets. Repairs and upgrades, and someone on the ground when you live abroad, with photos of the work sent to you on WhatsApp.</p></div>
+<div class="wc rv"><span class="wci" aria-hidden="true"><img src="/assets/p/bldg.webp" alt="" loading="lazy" width="800" height="600"></span><span class="num">02</span><h3 data-t="w2h">Buildings</h3><p data-t="w2p">Building committees and owners. Generators, water tanks, pumps and common areas, looked after on a schedule instead of after a breakdown.</p></div>
+<div class="wc rv"><span class="wci" aria-hidden="true"><img src="/assets/p/shop.webp" alt="" loading="lazy" width="800" height="600"></span><span class="num">03</span><h3 data-t="w3h">Businesses</h3><p data-t="w3p">Shops, offices, clinics, schools and restaurants. Work planned around your opening hours, with one person to call about all of it.</p></div>
 </div>
 </div>
 </section>
 
-<section class="band mist" id="services" aria-labelledby="sv-h">
+<section class="band dk svx" id="services" aria-labelledby="sv-h">
 <div class="wrap">
 <div class="svhd">
 <div>
@@ -844,6 +884,16 @@ $('#cp').addEventListener('click', async () => {
 // hero model: tilts toward the pointer (mouse and trackpad only) and lifts off its shadow as the hero scrolls away.
 // It also floats: a slow 8 s rise and fall of a few pixels, with the shadow breathing under it; paused off screen.
 // Values ease toward their targets each frame, so the motion can be redirected at any moment. Still under reduced motion.
+// reveal blocks as they come into view (skipped under reduced motion: .anim is never set)
+{
+  const els = $$('.rv, .sgrid>li, .flow li, .stmt, .ptl, .apf');
+  els.forEach(e => e.classList.add('rv'));
+  $$('.c3>.rv').forEach((e, i) => e.style.setProperty('--d', i));
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+    els.forEach(e => io.observe(e));
+  } else els.forEach(e => e.classList.add('in'));
+}
 if (!reduce) {
   const hero = $('.hero'), mod = $('#hmod'), gl = $('.hgl'), fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
   const cur = { rx: 0, ry: 0, lift: 0 }, tgt = { rx: 0, ry: 0, lift: 0 };
