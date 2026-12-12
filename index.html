@@ -186,7 +186,7 @@ html[lang=ar] h1,html[lang=ar] h2,html[lang=ar] h3{letter-spacing:0;line-height:
 .hgrid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);grid-template-areas:"txt pic" "bot bot";gap:clamp(24px,3vw,48px) clamp(24px,3vw,48px);align-items:center}
 .htext{grid-area:txt}.hpic{grid-area:pic}.hbot{grid-area:bot;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px 48px}.hacts{flex-wrap:nowrap}
 /* the campus model, cut out of its backdrop, sitting on the hero with its own shadow.
-   It tilts toward the pointer and lifts as the page scrolls (assets: assets/hero/campus-*.avif|webp) */
+   It tilts toward the pointer and lifts as the page scrolls (assets: assets/hero/property-*.avif|webp) */
 .hpic{position:relative;margin:0 calc(-1 * clamp(0px,4vw,80px)) 0 0;perspective:1600px}
 html[dir=rtl] .hpic{margin:0 0 0 calc(-1 * clamp(0px,4vw,80px))}
 .hmod{position:relative;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translate3d(0,var(--ty,0px),0);transform-style:preserve-3d;will-change:transform}
@@ -454,9 +454,9 @@ html[lang=ar] .lead,html[lang=ar] .onet>p,html[lang=ar] .head p,html[lang=ar] .s
 <div class="hmod" id="hmod">
 <span class="hsh" aria-hidden="true"></span>
 <picture>
-<source type="image/avif" srcset="/assets/hero/campus-640.avif 640w, /assets/hero/campus-1000.avif 1000w, /assets/hero/campus-1400.avif 1400w" sizes="(max-width:900px) 92vw, 56vw">
-<source type="image/webp" srcset="/assets/hero/campus-640.webp 640w, /assets/hero/campus-1000.webp 1000w, /assets/hero/campus-1400.webp 1400w" sizes="(max-width:900px) 92vw, 56vw">
-<img src="/assets/hero/campus-1000.webp" width="1938" height="1259" fetchpriority="high" decoding="async" data-ta="alt|heroAl" alt="A scale model of an office campus under works: scaffolding on the main building, a foundation pit with an excavator, a road being resurfaced, and site crews across the grounds.">
+<source type="image/avif" srcset="/assets/hero/property-640.avif 640w, /assets/hero/property-1000.avif 1000w, /assets/hero/property-1400.avif 1400w" sizes="(max-width:900px) 92vw, 56vw">
+<source type="image/webp" srcset="/assets/hero/property-640.webp 640w, /assets/hero/property-1000.webp 1000w, /assets/hero/property-1400.webp 1400w" sizes="(max-width:900px) 92vw, 56vw">
+<img src="/assets/hero/property-1000.webp" width="1963" height="1275" fetchpriority="high" decoding="async" data-ta="alt|heroAl" alt="A scale model of a finished office property in daily use: people in the courtyard and around the pool, and maintenance crews at work on the roofs, the glass facade and the street, with a service van parked outside.">
 </picture>
 </div>
 </figure>
@@ -636,7 +636,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 const AR = {
   logoAl: 'برايم لإدارة المرافق، العودة إلى الأعلى', navAl: 'القائمة الرئيسية', markAl: 'شعار برايم لإدارة المرافق: حرف P مرسوم حول نقطة نحاسية',
   wm: '<b>برايم</b> لإدارة المرافق', nSv: 'الخدمات', nHow: 'كيف نعمل', nAr: 'المناطق', nPt: 'اعمل معنا', nReq: 'اطلب زيارة', menu: 'القائمة', nxCall: 'أو اتصل على',
-  heroAl: 'نموذج مصغّر لمجمّع مكاتب قيد الأعمال: سقالات على المبنى الرئيسي، وحفرة أساسات مع حفّارة، وطريق تُعاد تزفيته، وفرق عمل في أنحاء الموقع.',
+  heroAl: 'نموذج مصغّر لمجمّع مكاتب مكتمل وقيد الاستخدام: أشخاص في الساحة وحول المسبح، وفرق صيانة تعمل على الأسطح والواجهة الزجاجية والشارع، وسيارة خدمة متوقفة أمامه.',
   hk: 'إدارة مرافق وصيانة وأعمال بناء في لبنان',
   h1a: 'عقار<b class="hy hya">ك</b>.', h1b: 'مسؤوليتنا.',
   lead: 'اتصال واحد، كل الاختصاصات، ومسؤولية كاملة. للمنازل والمباني والمؤسسات في كل لبنان، مع مسؤول واحد باسمه من أول رسالة حتى استلامك العمل.',
