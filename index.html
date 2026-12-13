@@ -403,14 +403,14 @@ html[lang=ar] .hl{line-height:1.25;letter-spacing:0;font-size:clamp(42px,5vw,76p
 html[lang=ar] .hl .l{padding-bottom:.12em}
 html[lang=ar] .lead,html[lang=ar] .onet>p,html[lang=ar] .head p,html[lang=ar] .svhd p,html[lang=ar] .cti>p,html[lang=ar] .areas p{line-height:1.8}
 .anim #hm,.anim .hl,.anim .hero .r{visibility:hidden}
-/* service cards: tinted white on the navy section; the renders' navy plinths stand on the light card */
-.svx .sc{background:#EEF2F7;border-color:#fff;color:var(--navy)}
-.svx .sc:hover{background:#fff;border-color:#fff}
-.svx .sci{background:radial-gradient(ellipse 60% 55% at 50% 55%,#fff,transparent 72%)}
+/* service cards: foggy, tinted white on the navy section (a little of the navy shows through); the renders' navy plinths stand on the light card */
+.svx .sc{background:linear-gradient(180deg,rgba(238,242,248,.93),rgba(224,231,242,.88));border-color:rgba(255,255,255,.55);color:var(--navy);box-shadow:inset 0 1px 0 rgba(255,255,255,.7)}
+.svx .sc:hover{background:linear-gradient(180deg,rgba(244,247,251,.96),rgba(226,234,244,.9));border-color:rgba(255,255,255,.8)}
+.svx .sci{background:radial-gradient(ellipse 60% 55% at 50% 55%,rgba(255,255,255,.85),transparent 72%)}
 .svx .sci img{filter:drop-shadow(0 14px 14px rgba(16,38,74,.28))}
 .svx .sc h3,.svx .sc .more,.svx .sc .hit{color:var(--navy)}
-.svx .sc p{color:#46536A}
-.svx .sc .num{color:#5A6680}
+.svx .sc p{color:#36435B}
+.svx .sc .num{color:#46536A}
 /* recent work: real job photos drifting slowly past on lit tiles, right under the services */
 .svx+.wk{padding-top:0}
 .wk .head{padding-top:var(--bpad);border-top:1px solid rgba(188,211,240,.12)}
