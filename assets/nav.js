@@ -62,3 +62,41 @@
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { set(false); mb.focus(); } });
   matchMedia('(min-width: 901px)').addEventListener('change', e => { if (e.matches) set(false); });
 })();
+
+// Phones: a slim action bar at the bottom of the screen, in thumb reach, once the page's own buttons have scrolled away.
+// It copies the first copper button on the page (WhatsApp on the home page, "Request this service" on service pages)
+// and adds a call button. It steps aside over the contact block, the footer, any form in view, while typing and with the menu open.
+// Built once the page's own scripts have set the WhatsApp and phone links, so the copies start with the same links.
+document.addEventListener('DOMContentLoaded', () => {
+  const H = document.documentElement, src = document.querySelector('main .btn.cu');
+  if (!src || !('IntersectionObserver' in window)) return;
+  const tel = document.querySelector('main [data-tel]');
+  const bar = document.createElement('div');
+  bar.className = 'sbar';
+  bar.setAttribute('aria-hidden', 'true');
+  const go = src.cloneNode(true);
+  go.removeAttribute('id'); go.classList.remove('lg', 'r', 'rv', 'in');
+  go.tabIndex = -1;
+  bar.appendChild(go);
+  if (tel) {
+    const c = document.createElement('a');
+    c.className = 'btn gh sbc'; c.href = tel.getAttribute('href') || '#contact'; c.tabIndex = -1; c.setAttribute('data-tel', '');
+    if (tel.target) { c.target = tel.target; c.rel = tel.rel; }
+    c.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span class="sr"><span data-l="en">Call</span><span data-l="ar" lang="ar">اتصل</span></span>';
+    bar.appendChild(c);
+  }
+  document.body.appendChild(bar);
+  // the bar is a shortcut for touch: hidden from screen readers and the keyboard, which already have the page's own buttons
+  let srcSeen = true, blocks = new Set(), typing = false;
+  const sync = () => {
+    const on = !srcSeen && !blocks.size && !typing && !H.classList.contains('mopen');
+    bar.classList.toggle('on', on);
+    H.classList.toggle('sbar-on', on);
+  };
+  new IntersectionObserver(es => { srcSeen = es[0].isIntersecting || es[0].boundingClientRect.top > 0; sync(); }).observe(src);
+  const bio = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? blocks.add(e.target) : blocks.delete(e.target)); sync(); }, { rootMargin: '0px 0px -10% 0px' });
+  document.querySelectorAll('.ctb, .ftr, main form').forEach(el => bio.observe(el));
+  document.addEventListener('focusin', e => { typing = !!e.target.closest('input, select, textarea'); sync(); });
+  document.addEventListener('focusout', () => { typing = false; setTimeout(sync, 0); });
+  new MutationObserver(sync).observe(H, { attributes: true, attributeFilter: ['class'] });
+});
