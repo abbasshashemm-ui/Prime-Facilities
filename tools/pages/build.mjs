@@ -44,7 +44,6 @@ function photos(id) {
 <div class="psg">
 ${P.slice(0, 3).map((p, i) => `<figure class="psf${i ? '' : ' psf-1'}">${shot(p, i ? '(max-width: 900px) 50vw, 400px' : '(max-width: 900px) 100vw, 820px', i > 0)}</figure>`).join('\n')}
 </div>
-${bi('Photos from our jobs. We straighten them and match the colour; the work itself is never altered.', 'صور من أعمالنا. نعدّل الإطار والألوان فقط، ولا نغيّر شيئاً في العمل نفسه.', 'p', ' class="psc"')}
 </div>
 </section>
 `;
