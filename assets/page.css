@@ -119,6 +119,14 @@ html[lang=ar] .eyb{font:600 14px/1.2 var(--ff)}
 [data-phone]{unicode-bidi:isolate;white-space:nowrap;font-weight:500;font-variant-numeric:tabular-nums;letter-spacing:0}
 html[lang=ar] body{line-height:1.75}
 html[lang=ar] h1,html[lang=ar] h2,html[lang=ar] h3{letter-spacing:0;line-height:1.35}
+/* scroll bars: a slim steel thumb on the footer navy, so the page edge reads as part of the frame; light scrollers inside reset to the browser default */
+html{scrollbar-color:#4A6188 #0b1d3a;scrollbar-width:thin}
+body{scrollbar-color:auto}
+html::-webkit-scrollbar{width:12px;height:12px}
+html::-webkit-scrollbar-track{background:#0b1d3a}
+html::-webkit-scrollbar-thumb{background:#4A6188;border:3px solid #0b1d3a;border-radius:6px}
+html::-webkit-scrollbar-thumb:hover{background:#6F86AC}
+#nav,.wks{scrollbar-color:rgba(188,211,240,.35) transparent;scrollbar-width:thin}
 
 /* ---- sub pages (service pages, privacy) */
 html[lang=ar] [data-l=en],html:not([lang=ar]) [data-l=ar]{display:none!important}
@@ -183,7 +191,6 @@ mark.gap{background:#FCE7C8;color:var(--ink);padding:1px 4px;border-radius:4px}
 .psf{margin:0;overflow:hidden;border-radius:14px;background:#0b1d3a;border:1px solid rgba(188,211,240,.14);box-shadow:0 30px 60px -30px rgba(11,29,58,.55),0 10px 20px -10px rgba(11,29,58,.3)}
 .psf img{display:block;width:100%;height:100%;object-fit:cover;aspect-ratio:4/3}
 .pshot:not(.pshot-3) .psf img{aspect-ratio:21/9}
-.psc{margin-top:14px;font-size:14px;color:var(--mut)}
 @media (max-width:900px){
 .pshot{background:linear-gradient(var(--navy) 0 64px,#fff 0)}
 .pshot-3 .psg{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto}

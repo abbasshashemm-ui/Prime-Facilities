@@ -156,6 +156,14 @@ html[lang=ar] .eyb{font:600 14px/1.2 var(--ff)}
 [data-phone]{unicode-bidi:isolate;white-space:nowrap;font-weight:500;font-variant-numeric:tabular-nums;letter-spacing:0}
 html[lang=ar] body{line-height:1.75}
 html[lang=ar] h1,html[lang=ar] h2,html[lang=ar] h3{letter-spacing:0;line-height:1.35}
+/* scroll bars: a slim steel thumb on the footer navy, so the page edge reads as part of the frame; light scrollers inside reset to the browser default */
+html{scrollbar-color:#4A6188 #0b1d3a;scrollbar-width:thin}
+body{scrollbar-color:auto}
+html::-webkit-scrollbar{width:12px;height:12px}
+html::-webkit-scrollbar-track{background:#0b1d3a}
+html::-webkit-scrollbar-thumb{background:#4A6188;border:3px solid #0b1d3a;border-radius:6px}
+html::-webkit-scrollbar-thumb:hover{background:#6F86AC}
+#nav,.wks{scrollbar-color:rgba(188,211,240,.35) transparent;scrollbar-width:thin}
 /* @shared:end */
 /* hero: the headline beside the property model on a navy panel that runs up under the clear header */
 .hero{position:relative;isolation:isolate;display:flex;align-items:center;min-height:min(100svh,936px);margin-top:-76px;padding:calc(76px + clamp(40px,5vw,72px)) max(5vw,16px) clamp(40px,5vw,72px);background:transparent;--hp:0;--hi:clamp(10px,1.8vw,24px);--hr:clamp(18px,2.2vw,32px)}
@@ -504,7 +512,6 @@ html[dir=rtl] .wkt{animation-name:wkr}
 <div class="wrap">
 <div class="head rv">
 <div><p class="eyb" data-t="wkK">Recent work</p><h2 id="wk-h" data-t="wkH">Real jobs. <span class="dim">Real photos.</span></h2></div>
-<p data-t="wkP">From recent Prime jobs. We straighten the photos and match the colour, but the work in them is never altered.</p>
 </div>
 </div>
 <div class="wks"><ul class="wkt" id="wkt"></ul></div>
@@ -658,7 +665,7 @@ const AR = {
   f3h: 'في الموقع', f3p: 'تصلك أسماء الفريق ووقت الوصول، وصور أثناء العمل.',
   f4h: 'تم التسليم', f4p: 'نرافقك في جولة على العمل المنجز. لا يُغلق الطلب إلا بتوقيعك.',
   loop: 'وإن ظهرت مشكلة لاحقاً، نعود لإصلاحها.', mq: 'عقارك. مسؤوليتنا. ',
-  wkK: 'أعمال حديثة', wkH: 'أعمال حقيقية. <span class="dim">صور حقيقية.</span>', wkP: 'من أعمال برايم الحديثة. نعدّل إطار الصور وألوانها فقط، ولا نغيّر شيئاً في العمل نفسه.',
+  wkK: 'أعمال حديثة', wkH: 'أعمال حقيقية. <span class="dim">صور حقيقية.</span>',
   svK: 'الخدمات', svH: 'عشر خدمات. <span class="dim">مسؤول واحد.</span>', svP: 'معظم مشاكل العقارات تحتاج أكثر من اختصاص. تسرّب المياه يتحوّل إلى أعمال تلييس، ثم إلى دهان. نحن ننسّق مع أصحاب الاختصاص، ونتحقق من العمل، ونتحمّل مسؤوليته كاملة.',
   findL: 'ابحث عن خدمة', findPh: 'مثلاً: مولّد، مسبح، تزفيت',
   ptK: 'للمتعهدين والمورّدين', ptH: 'اعمل معنا',
