@@ -1,5 +1,5 @@
 // Header behaviour, shared by every page: dark over any navy section, light over light ones, compact once scrolled,
-// a copper marker under the section in view, and the full-screen menu on phones.
+// a marker under the section in view, and the full-screen menu on phones.
 (() => {
   const H = document.documentElement, top = document.querySelector('.top'), nav = document.getElementById('nav');
   if (!top || !nav) return;
