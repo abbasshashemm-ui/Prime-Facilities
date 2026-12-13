@@ -375,6 +375,31 @@ html[lang=ar] .hl{line-height:1.25;letter-spacing:0;font-size:clamp(42px,5vw,76p
 html[lang=ar] .hl .l{padding-bottom:.12em}
 html[lang=ar] .lead,html[lang=ar] .head p,html[lang=ar] .svhd p,html[lang=ar] .cti>p,html[lang=ar] .areas p{line-height:1.8}
 .anim #hm,.anim .hl,.anim .hero .r{visibility:hidden}
+/* service cards: foggy, tinted white on the navy section (a little of the navy shows through); the renders' navy plinths stand on the light card */
+.svx .sc{background:linear-gradient(180deg,rgba(238,242,248,.93),rgba(224,231,242,.88));border-color:rgba(255,255,255,.55);color:var(--navy);box-shadow:inset 0 1px 0 rgba(255,255,255,.7)}
+.svx .sc:hover{background:linear-gradient(180deg,rgba(244,247,251,.96),rgba(226,234,244,.9));border-color:rgba(255,255,255,.8)}
+.svx .sci{background:radial-gradient(ellipse 60% 55% at 50% 55%,rgba(255,255,255,.85),transparent 72%)}
+.svx .sci img{filter:drop-shadow(0 14px 14px rgba(16,38,74,.28))}
+.svx .sc h3,.svx .sc .more,.svx .sc .hit{color:var(--navy)}
+.svx .sc p{color:#36435B}
+.svx .sc .num{color:#46536A}
+/* recent work: real job photos drifting slowly past on lit tiles, right under the services */
+.svx+.wk{padding-top:0}
+.wk .head{padding-top:var(--bpad);border-top:1px solid rgba(188,211,240,.12)}
+.wk .head p{color:#B8C6DA}
+.wks{margin-inline:calc(-1 * max(5vw,16px));overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.wkt{list-style:none;margin:0;padding:0;display:flex;gap:14px;width:max-content;animation:wk 110s linear infinite}
+.wks:hover .wkt,.wks:focus-within .wkt{animation-play-state:paused}
+@keyframes wk{to{transform:translateX(calc(-50% - 7px))}}
+html[dir=rtl] .wkt{animation-name:wkr}
+@keyframes wkr{to{transform:translateX(calc(50% + 7px))}}
+.wkt li{flex:none;width:clamp(260px,27vw,380px)}
+.wkt a{display:block;padding:8px 8px 16px;border-radius:14px;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.09);color:#fff;text-decoration:none;transition:border-color .25s cubic-bezier(.2,.7,.2,1),background-color .25s cubic-bezier(.2,.7,.2,1)}
+.wkt a:hover{border-color:rgba(255,255,255,.22);background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.03))}
+.wkt img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:8px;box-shadow:0 18px 30px -18px rgba(0,0,0,.6)}
+.wkt span{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:14px 8px 0;font-weight:500;font-size:15.5px}
+.wkt svg{flex:none;color:#9FB2CC}
+@media (prefers-reduced-motion:reduce){.wks{overflow-x:auto;scroll-snap-type:x mandatory;-webkit-mask-image:none;mask-image:none;padding-inline:max(5vw,16px);scroll-padding-inline:max(5vw,16px)}.wkt li{scroll-snap-align:start}.wkt li[aria-hidden]{display:none}}
 @media (max-width:900px){
 .hero{min-height:0;margin-top:-64px;padding-top:112px;padding-bottom:40px;overflow:clip}
 .hgrid{display:flex;flex-direction:column;align-items:stretch;gap:0}.htext{margin-bottom:18px}.hbot{display:contents}.lead{margin-bottom:24px}.hacts{flex-wrap:wrap}.hpic{order:3;margin:28px -2vw 4px!important}.gp{width:14%;opacity:.8}.gpl{left:-8%}.gpr{right:-8%}.gp i:nth-child(1){transform:translateX(36px)}.gp i:nth-child(2){transform:translateX(18px)}
@@ -473,6 +498,16 @@ html[lang=ar] .lead,html[lang=ar] .head p,html[lang=ar] .svhd p,html[lang=ar] .c
 <ul class="sgrid" id="cat"></ul>
 <p class="none" id="none" hidden></p>
 </div>
+</section>
+
+<section class="band dk wk" id="work" aria-labelledby="wk-h">
+<div class="wrap">
+<div class="head rv">
+<div><p class="eyb" data-t="wkK">Recent work</p><h2 id="wk-h" data-t="wkH">Real jobs. <span class="dim">Real photos.</span></h2></div>
+<p data-t="wkP">From recent Prime jobs. We straighten the photos and match the colour, but the work in them is never altered.</p>
+</div>
+</div>
+<div class="wks"><ul class="wkt" id="wkt"></ul></div>
 </section>
 
 <section class="band" id="how" aria-labelledby="how-h">
@@ -623,6 +658,7 @@ const AR = {
   f3h: 'في الموقع', f3p: 'تصلك أسماء الفريق ووقت الوصول، وصور أثناء العمل.',
   f4h: 'تم التسليم', f4p: 'نرافقك في جولة على العمل المنجز. لا يُغلق الطلب إلا بتوقيعك.',
   loop: 'وإن ظهرت مشكلة لاحقاً، نعود لإصلاحها.', mq: 'عقارك. مسؤوليتنا. ',
+  wkK: 'أعمال حديثة', wkH: 'أعمال حقيقية. <span class="dim">صور حقيقية.</span>', wkP: 'من أعمال برايم الحديثة. نعدّل إطار الصور وألوانها فقط، ولا نغيّر شيئاً في العمل نفسه.',
   svK: 'الخدمات', svH: 'عشر خدمات. <span class="dim">مسؤول واحد.</span>', svP: 'معظم مشاكل العقارات تحتاج أكثر من اختصاص. تسرّب المياه يتحوّل إلى أعمال تلييس، ثم إلى دهان. نحن ننسّق مع أصحاب الاختصاص، ونتحقق من العمل، ونتحمّل مسؤوليته كاملة.',
   findL: 'ابحث عن خدمة', findPh: 'مثلاً: مولّد، مسبح، تزفيت',
   ptK: 'للمتعهدين والمورّدين', ptH: 'اعمل معنا',
@@ -722,9 +758,28 @@ document.addEventListener('keydown', e => {
   const b = p.querySelector('.msb'); if (b.getAttribute('aria-expanded') === 'true') { msOpen(b, false); b.focus(); }
 });
 $$('.msel').forEach(f => f.addEventListener('focusout', e => { if (!f.contains(e.relatedTarget)) msOpen(f.querySelector('.msb'), false); }));
+// recent work strip: [photo in /assets/work, service id, English description, Arabic description]
+// (same photos and wording as tools/pages/photos.mjs, which places them on the service pages)
+const WORK = [
+  ['construction-1', 'construction', 'Stone villa with a columned porch and front steps', 'فيلا حجرية بواجهة ذات أعمدة ودرج أمامي'],
+  ['solar-1', 'solar', 'Solar water heater on a tiled roof', 'سخّان مياه شمسي على سطح من القرميد'],
+  ['civil-1', 'civil', 'Long stone retaining wall along a wooded slope', 'جدار استنادي طويل من الحجر على منحدر مشجّر'],
+  ['gardens-1', 'gardens', 'Terrace with a timber pergola, paving set in grass and outdoor seating', 'تراس مع عريشة خشبية وبلاط بين العشب وجلسة خارجية'],
+  ['construction-2', 'construction', 'Living room after renovation, with a polished tile floor and new windows', 'صالة بعد الترميم، بأرضية بلاط لامعة ونوافذ جديدة'],
+  ['transport-1', 'transport', 'Excavator loading a tipper truck on a mountain site', 'حفّارة تحمّل شاحنة قلّابة في موقع جبلي'],
+  ['prefab-1', 'prefab', 'Wooden chalet with a timber pergola and terrace', 'شاليه خشبي مع عريشة وتراس من الخشب'],
+  ['solar-3', 'solar', 'Battery cabinets and inverters in a plant room', 'خزائن بطاريات وعاكسات في غرفة الطاقة']
+];
+function renderWork() {
+  // the list runs twice so the drift can loop; the copy is hidden from screen readers and the keyboard
+  const one = hid => WORK.map(([f, id, en, ar]) => { const c = CAT.find(x => x.id === id);
+    return `<li${hid ? ' aria-hidden="true"' : ''}><a href="/services/${id}/"${hid ? ' tabindex="-1"' : ''}><img src="/assets/work/${f}-800.webp" width="800" height="600" alt="${esc(lang === 'ar' ? ar : en)}" loading="lazy" decoding="async"><span>${esc(c.n[lang])}<svg width="18" height="18" aria-hidden="true" class="fl-rtl"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="scale(.75)"/></svg></span></a></li>`; }).join('');
+  $('#wkt').innerHTML = one(false) + one(true);
+}
 function renderLists() {
   const L = lang === 'ar' ? 2 : 1, u = UI[lang];
   renderCat();
+  renderWork();
   $('#pins').innerHTML = AREAS.map(a => `<li data-area="${a[0]}"><span class="pt" aria-hidden="true"></span>${esc(a[L])}</li>`).join('');
   $('#mlabs').innerHTML = AREAS.filter(a => AREA_LL[a[0]]).map(a => `<span class="ml ${AREA_LL[a[0]][2]}" data-area="${a[0]}" dir="${lang === 'ar' ? 'rtl' : 'ltr'}">${esc(a[L])}</span>`).join('');
   if (window.__pfMap) window.__pfMap.invalidate();
@@ -942,7 +997,7 @@ if (window.gsap && !reduce) {
           .to(hm, { x: 0, y: 0, scale: 1, duration: .85, ease: 'power3.inOut' }, '+=.2')
           .add(() => { hm.classList.add('land'); H.classList.remove('intro'); setTimeout(() => hm.remove(), 800); });
       }
-      tl.from('.hl .l > span', { yPercent: 105, duration: .8, ease: 'power2.out', stagger: .08 }, big ? '-=.3' : 0);
+      tl.from('.hl .l > span', { yPercent: 130, duration: .8, ease: 'power2.out', stagger: .08 }, big ? '-=.3' : 0);
       tl.from('.hero .r', { autoAlpha: 0, duration: .6, ease: 'power1.out', stagger: .06 }, '-=.5')
         .from('#hpic', { y: 36, duration: 1.2, ease: 'power3.out' }, '<');
       H.classList.remove('anim');

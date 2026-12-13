@@ -174,3 +174,21 @@ mark.gap{background:#FCE7C8;color:var(--ink);padding:1px 4px;border-radius:4px}
 @media (max-width:900px){.phg,.pbody,.ctw{grid-template-columns:minmax(0,1fr)}.pfig img{max-width:360px}.pside{position:static}.phero{padding-top:32px}}
 @media (max-width:640px){.prose p{font-size:17px}.phero .acts .btn{width:100%}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+
+/* job photos: the lead photo rises out of the navy hero onto the page, on a lit frame; up to two more stack beside it */
+.pshot{position:relative;padding:0 max(5vw,16px);background:linear-gradient(var(--navy) 0 clamp(80px,12vw,180px),#fff 0)}
+.psg{display:grid;gap:14px}
+.pshot-3 .psg{grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:1fr 1fr}
+.pshot-3 .psf-1{grid-row:1/3}
+.psf{margin:0;overflow:hidden;border-radius:14px;background:#0b1d3a;border:1px solid rgba(188,211,240,.14);box-shadow:0 30px 60px -30px rgba(11,29,58,.55),0 10px 20px -10px rgba(11,29,58,.3)}
+.psf img{display:block;width:100%;height:100%;object-fit:cover;aspect-ratio:4/3}
+.pshot:not(.pshot-3) .psf img{aspect-ratio:21/9}
+.psc{margin-top:14px;font-size:14px;color:var(--mut)}
+@media (max-width:900px){
+.pshot{background:linear-gradient(var(--navy) 0 64px,#fff 0)}
+.pshot-3 .psg{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto}
+.pshot-3 .psf-1{grid-row:auto;grid-column:1/3}
+.pshot:not(.pshot-3) .psf img{aspect-ratio:4/3}
+.psf{border-radius:10px}
+}
+.phero:has(+.pshot){padding-bottom:clamp(28px,3.5vw,56px)}
