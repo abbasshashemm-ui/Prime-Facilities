@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 import EN from './services-en.mjs';
 import AR from './services-ar.mjs';
 import PRIV, { updated } from './privacy.mjs';
+import PHOTOS from './photos.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..');
 const index = readFileSync(join(ROOT, 'index.html'), 'utf8');
@@ -32,6 +33,22 @@ const bi = (en, ar, tag = 'span', attrs = '') => `<${tag} data-l="en"${attrs}>${
 const WA = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/></svg>';
 const PH = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>';
 const ARW = '<svg width="18" height="18" aria-hidden="true" class="fl-rtl"><use href="#arw"/></svg>';
+// a job photo as <img>: 800 px always, 1200 px when the source was big enough
+const shot = (p, sizes, lazy) => `<img src="/assets/work/${p.file}-800.webp"${p.big ? ` srcset="/assets/work/${p.file}-800.webp 800w, /assets/work/${p.file}-1200.webp 1200w" sizes="${sizes}"` : ''} width="800" height="600" alt="${esc(p.en)}" data-alt-ar="${esc(p.ar)}" decoding="async"${lazy ? ' loading="lazy"' : ''}>`;
+function photos(id) {
+  const P = PHOTOS[id];
+  if (!P || !P.length) return '';
+  return `<section class="pshot${P.length > 1 ? ' pshot-3' : ''}" aria-labelledby="ps-h">
+<div class="wrap">
+<h2 id="ps-h" class="sr">${bi('Photos from our jobs', 'صور من أعمالنا')}</h2>
+<div class="psg">
+${P.slice(0, 3).map((p, i) => `<figure class="psf${i ? '' : ' psf-1'}">${shot(p, i ? '(max-width: 900px) 50vw, 400px' : '(max-width: 900px) 100vw, 820px', i > 0)}</figure>`).join('\n')}
+</div>
+${bi('Photos from our jobs. We straighten them and match the colour; the work itself is never altered.', 'صور من أعمالنا. نعدّل الإطار والألوان فقط، ولا نغيّر شيئاً في العمل نفسه.', 'p', ' class="psc"')}
+</div>
+</section>
+`;
+}
 const SYM = '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="pm" viewBox="0 0 120 120"><rect x="26" y="14" width="18" height="92" rx="3" fill="currentColor"/><circle cx="74" cy="48" r="25" fill="none" stroke="currentColor" stroke-width="18"/><circle cx="74" cy="48" r="9" fill="#D9772F"/></symbol><symbol id="arw" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>';
 
 function head({ path, title, desc }) {
@@ -141,7 +158,7 @@ ${bi(esc(en.lead), esc(ar.lead), 'p', ' class="plead"')}
 <figure class="pfig"><img src="/assets/p/${c.id}.webp" width="400" height="300" alt="" decoding="async" fetchpriority="high"></figure>
 </div>
 </section>
-<section class="band" aria-label="${esc(c.n.en)}">
+${photos(c.id)}<section class="band" aria-label="${esc(c.n.en)}">
 <div class="wrap pbody">
 <article class="prose">
 ${en.s.map((sec, i) => `<section>${bi(esc(sec[0]), esc(ar.s[i][0]), 'h2')}${sec[1].map((p, k) => bi(esc(p), esc(ar.s[i][1][k] || ''), 'p')).join('')}</section>`).join('\n')}
