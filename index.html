@@ -1020,7 +1020,7 @@ if (window.gsap && !reduce) {
           .to(hm, { x: 0, y: 0, scale: 1, duration: .85, ease: 'power3.inOut' }, '+=.2')
           .add(() => { hm.classList.add('land'); H.classList.remove('intro'); setTimeout(() => hm.remove(), 800); });
       }
-      tl.from('.hl .l > span', { yPercent: 105, duration: .8, ease: 'power2.out', stagger: .08 }, big ? '-=.3' : 0);
+      tl.from('.hl .l > span', { yPercent: 130, duration: .8, ease: 'power2.out', stagger: .08 }, big ? '-=.3' : 0);
       tl.from('.hero .r', { autoAlpha: 0, duration: .6, ease: 'power1.out', stagger: .06 }, '-=.5')
         .from('#hpic', { y: 36, duration: 1.2, ease: 'power3.out' }, '<');
       H.classList.remove('anim');
