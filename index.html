@@ -156,6 +156,20 @@ html[lang=ar] .eyb{font:600 14px/1.2 var(--ff)}
 [data-phone]{unicode-bidi:isolate;white-space:nowrap;font-weight:500;font-variant-numeric:tabular-nums;letter-spacing:0}
 html[lang=ar] body{line-height:1.75}
 html[lang=ar] h1,html[lang=ar] h2,html[lang=ar] h3{letter-spacing:0;line-height:1.35}
+/* phones: the action bar at the bottom of the screen (built by assets/nav.js), in thumb reach once the page's own buttons have scrolled away */
+.sbar{display:none}
+.sbar [data-l]{display:inline}html[lang=ar] .sbar [data-l=en],html:not([lang=ar]) .sbar [data-l=ar]{display:none}
+@media (max-width:760px){
+.sbar{display:flex;gap:8px;position:fixed;z-index:25;inset-inline:12px;bottom:calc(12px + env(safe-area-inset-bottom));padding:8px;border-radius:14px;background:rgba(16,38,74,.94);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);box-shadow:0 18px 40px -12px rgba(11,29,58,.55),inset 0 1px 0 rgba(255,255,255,.08);transform:translateY(calc(100% + 24px));visibility:hidden;transition:transform .45s cubic-bezier(.2,.7,.2,1),visibility 0s .45s}
+.sbar.on{transform:none;visibility:visible;transition:transform .45s cubic-bezier(.2,.7,.2,1),visibility 0s}
+.sbar .btn{min-height:48px}
+.sbar .btn.cu{flex:1;padding-inline:16px;white-space:nowrap}
+.sbar .sbc{flex:none;width:48px;padding:0}
+.ftr{padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+}
+/* touch: no hover states left stuck after a tap, no grey tap flash; presses still answer */
+a,button,summary{-webkit-tap-highlight-color:transparent}
+@media (hover:none){.btn.cu:hover{background:var(--cu)}.btn.nv:hover{background:var(--navy)}.btn.gh:hover{background:transparent;border-color:rgba(255,255,255,.3)}.btn.ln:hover{background:#fff}.pill:hover{background:transparent}.top.on-dk .pill:hover{background:transparent;border-color:rgba(255,255,255,.32)}.btn.cu:active{background:#E58A45}.btn.gh:active{background:rgba(255,255,255,.08)}}
 /* @shared:end */
 /* hero: the headline beside the property model on a navy panel that runs up under the clear header */
 .hero{position:relative;isolation:isolate;display:flex;align-items:center;min-height:min(100svh,936px);margin-top:-76px;padding:calc(76px + clamp(40px,5vw,72px)) max(5vw,16px) clamp(40px,5vw,72px);background:transparent;--hp:0;--hi:clamp(10px,1.8vw,24px);--hr:clamp(18px,2.2vw,32px)}
@@ -409,6 +423,59 @@ html[dir=rtl] .wkt{animation-name:wkr}
 .c3{grid-template-columns:minmax(0,1fr);gap:20px}.svx .sgrid{gap:10px}.hgl::after{height:30%;background-size:40px 40px}
 }
 @media (max-width:640px){.sc .more{display:none}.sc p{margin-bottom:0}.sgrid{grid-template-columns:minmax(0,1fr)}.sc{display:grid;grid-template-columns:104px minmax(0,1fr);grid-template-rows:auto auto 1fr;gap:0 16px;min-height:0;padding:18px 4px}.sci{grid-row:1/4;align-self:center}.sc .num{margin-bottom:8px}.r2,.pg{grid-template-columns:minmax(0,1fr)}.hero .acts .btn{width:100%}.pins{grid-template-columns:minmax(0,1fr)}.pins li:nth-child(odd){margin-inline-end:0}}
+/* ---- phones, after the 2026-12-13 mobile audit */
+/* recent work on touch screens: a row you swipe yourself, snapping to each photo, instead of a drift you can't hold */
+@media (hover:none){.wks{overflow-x:auto;scroll-snap-type:x mandatory;-webkit-mask-image:none;mask-image:none;padding-inline:max(5vw,16px);scroll-padding-inline:max(5vw,16px);scrollbar-width:none;overscroll-behavior-x:contain}.wks::-webkit-scrollbar{display:none}.wkt{animation:none}.wkt li{scroll-snap-align:start}.wkt li[aria-hidden]{display:none}.sc:hover .sci img{transform:none}.svx .sc:hover{background:linear-gradient(180deg,rgba(238,242,248,.93),rgba(224,231,242,.88));border-color:rgba(255,255,255,.55)}.wkt a:hover{border-color:rgba(255,255,255,.09);background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02))}.svx .sc:active,.wkt a:active{transform:scale(.985)}.svx .sc,.wkt a{transition:transform .15s ease-out}}
+@media (max-width:640px){
+/* hero: headline, lead and both buttons inside the first screen, the model right under them, a little wider than the text */
+.hero{padding-top:104px;padding-bottom:32px}
+.hero .eyb{font-size:14px;margin-bottom:18px}
+.hl{margin-bottom:20px}
+.lead{font-size:17px;line-height:1.55;margin-bottom:22px}
+.hacts{gap:10px}
+.hpic{margin:24px -4vw 0!important}
+/* who calls us: shorter picture tiles so the three cards read as one group */
+.wci{aspect-ratio:2/1}
+.wci img{width:56%}
+.wc .num,.wc h3,.wc p{margin-inline:22px}
+.wc .num{margin-top:20px;margin-bottom:10px}
+.wc p{margin-bottom:22px}
+.c3{gap:14px}
+/* how it works: a vertical timeline, the icon on the line and the words beside it; the come-back note closes the loop at the end */
+.flow{display:flex;flex-direction:column}
+.flow ol{grid-template-columns:minmax(0,1fr);row-gap:0;text-align:start}
+.flow li{display:grid;grid-template-columns:56px minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:18px;align-items:start;padding-bottom:28px}
+.flow li:not(:last-child)::after{display:block;top:64px;bottom:8px;inset-inline-start:28px;width:1px;height:auto}
+.fic{grid-row:1/4;width:56px;height:56px;margin:0;box-shadow:0 10px 20px -10px rgba(16,38,74,.3)}
+.fic svg{width:28px;height:28px;stroke-width:2}
+.flow .num{margin:4px 0 6px}
+.flow h3{font-size:19px;margin-bottom:4px}
+.flow li p{max-width:none}
+.loop{order:2;display:flex;align-items:center;gap:12px;margin:0;padding:16px 18px;border:1px solid var(--line)!important;border-radius:14px;background:var(--mist)}
+.loop::before{content:"";flex:none;width:20px;height:20px;background:var(--steel);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 12a9 9 0 1 0 3-6.7L3 8'/%3E%3Cpath d='M3 3v5h5'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 12a9 9 0 1 0 3-6.7L3 8'/%3E%3Cpath d='M3 3v5h5'/%3E%3C/svg%3E") center/contain no-repeat}
+.loop span{background:none;color:var(--navy);font-weight:500}
+.stmt{margin-bottom:40px}
+/* recent work: each photo most of the screen wide, the next one peeking in */
+.wkt li{width:min(78vw,320px)}
+/* buttons: long labels wrap cleanly instead of breaking around the icon; form buttons and contact buttons run full width */
+.btn{padding-inline:18px;line-height:1.25;text-align:center}
+form .btn[type=submit],.ct .acts .btn{width:100%}
+.btn.lg{min-height:54px}
+/* where we work: the map right under the heading, the areas in two columns below it */
+.areas{display:flex;flex-direction:column;align-items:stretch;gap:0}
+.areas>div:first-child{display:contents}
+.areas>div:first-child>*{order:1}
+.areas .map{order:2;max-width:400px;margin:16px auto 0;width:100%}.areas .map.is3d{aspect-ratio:1/1}
+.areas>div:first-child>.pins{order:3;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:24px;max-width:none}
+.pins li:nth-child(odd){margin-inline-end:16px}
+.pins li{font-size:16px;padding:12px 2px}
+}
+/* the smallest phones (320 to 374px): room in the header and on the service cards */
+@media (max-width:374px){
+.logo{gap:8px;font-size:16px}.logo svg{width:28px;height:28px}.tools{gap:6px}.pill{padding:0 10px}
+.sc{grid-template-columns:84px minmax(0,1fr);gap:0 12px}
+.sbar .btn.cu{font-size:15px;gap:8px}
+}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,.loop::after{transition:none!important;animation:none!important}}
 </style>
 </head>

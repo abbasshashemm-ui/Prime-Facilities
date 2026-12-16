@@ -119,6 +119,20 @@ html[lang=ar] .eyb{font:600 14px/1.2 var(--ff)}
 [data-phone]{unicode-bidi:isolate;white-space:nowrap;font-weight:500;font-variant-numeric:tabular-nums;letter-spacing:0}
 html[lang=ar] body{line-height:1.75}
 html[lang=ar] h1,html[lang=ar] h2,html[lang=ar] h3{letter-spacing:0;line-height:1.35}
+/* phones: the action bar at the bottom of the screen (built by assets/nav.js), in thumb reach once the page's own buttons have scrolled away */
+.sbar{display:none}
+.sbar [data-l]{display:inline}html[lang=ar] .sbar [data-l=en],html:not([lang=ar]) .sbar [data-l=ar]{display:none}
+@media (max-width:760px){
+.sbar{display:flex;gap:8px;position:fixed;z-index:25;inset-inline:12px;bottom:calc(12px + env(safe-area-inset-bottom));padding:8px;border-radius:14px;background:rgba(16,38,74,.94);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);box-shadow:0 18px 40px -12px rgba(11,29,58,.55),inset 0 1px 0 rgba(255,255,255,.08);transform:translateY(calc(100% + 24px));visibility:hidden;transition:transform .45s cubic-bezier(.2,.7,.2,1),visibility 0s .45s}
+.sbar.on{transform:none;visibility:visible;transition:transform .45s cubic-bezier(.2,.7,.2,1),visibility 0s}
+.sbar .btn{min-height:48px}
+.sbar .btn.cu{flex:1;padding-inline:16px;white-space:nowrap}
+.sbar .sbc{flex:none;width:48px;padding:0}
+.ftr{padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+}
+/* touch: no hover states left stuck after a tap, no grey tap flash; presses still answer */
+a,button,summary{-webkit-tap-highlight-color:transparent}
+@media (hover:none){.btn.cu:hover{background:var(--cu)}.btn.nv:hover{background:var(--navy)}.btn.gh:hover{background:transparent;border-color:rgba(255,255,255,.3)}.btn.ln:hover{background:#fff}.pill:hover{background:transparent}.top.on-dk .pill:hover{background:transparent;border-color:rgba(255,255,255,.32)}.btn.cu:active{background:#E58A45}.btn.gh:active{background:rgba(255,255,255,.08)}}
 
 /* ---- sub pages (service pages, privacy) */
 html[lang=ar] [data-l=en],html:not([lang=ar]) [data-l=ar]{display:none!important}

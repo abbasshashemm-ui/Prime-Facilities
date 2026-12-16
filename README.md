@@ -7,7 +7,7 @@ Bilingual (English / Arabic, RTL) site for Prime Facilities: the home page, a pa
 - Set the business contact details once, in `assets/config.js` (used by every page):
   - `phone`: shown as written, e.g. `+961 …`
   - `wa`: digits only, used for wa.me links
-- `assets/nav.js` runs the header on every page: dark over a navy hero, compact once scrolled, the marker under the section in view, and the phone menu.
+- `assets/nav.js` runs the header on every page: dark over a navy hero, compact once scrolled, the marker under the section in view, the phone menu, and on phones the action bar at the bottom of the screen (WhatsApp or "Request this service" plus a call button) once the page's own buttons have scrolled away.
 
 ## Look
 Corporate and firm: navy, white and grey; copper on the main buttons, the dot in the P and the Y of the headline; Readex Pro for English and Arabic. The hero is the headline beside a scale model of a street block with a villa, apartments and offices under maintenance (`assets/hero/property-*.avif|webp`, cut out of its backdrop, with a CSS shadow), between two still stacks of navy panels. The model floats slowly, tilts toward the mouse and lifts off its shadow as the hero scrolls away; it is still for reduced motion. Other motion: the P intro and the headline on first load, blocks rising in as you reach them, plus hover and press feedback. As you scroll, the navy hero panel pulls in from the edges and rounds its corners. Each service has a model picture (`assets/p/<id>.webp`) in the services index, in its page header and in the related links. The design notes sit at the top of the `<style>` block in `index.html`.
