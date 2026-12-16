@@ -50,7 +50,6 @@ Later phases add contractor sign-up, paid featured placement and job matching by
 - Paid or featured placement will have to be labelled as such to customers when it arrives.
 
 ## Before launch
-- Replace the placeholder phone number in `assets/config.js`.
 - Fill in the highlighted gaps in the privacy policy (`tools/pages/privacy.mjs`: legal name, address, privacy email, retention periods, any other tools that hold customer data), have a lawyer review it, remove the draft notice and rebuild.
 - Have a native speaker proofread the Arabic copy.
 - Confirm the service promises (photo updates, written quotations, return visits) and cut the areas list to the real launch areas.

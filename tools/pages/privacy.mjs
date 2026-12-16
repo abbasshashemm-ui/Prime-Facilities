@@ -10,7 +10,7 @@ export default {
     s: [
       ['Who we are', [
         `Prime Facilities (برايم لإدارة المرافق) is ${G('[legal company name and registration number]')}, based at ${G('[registered address]')}, Lebanon. We are responsible for the personal information described here.`,
-        `For anything about your information, message or call us on <span data-phone dir="ltr">+961 XX XXX XXX</span> or write to ${G('[privacy contact email]')}.`
+        `For anything about your information, message or call us on <span data-phone dir="ltr">+961 81 970 487</span> or write to ${G('[privacy contact email]')}.`
       ]],
       ['What this website collects', [
         'Very little. The website has no accounts, no analytics, no advertising trackers and no cookies.',
@@ -48,7 +48,7 @@ export default {
     s: [
       ['مَن نحن', [
         `برايم لإدارة المرافق (Prime Facilities) هي ${G('[الاسم القانوني للشركة ورقم تسجيلها]')}، ومقرّها ${G('[العنوان المسجّل]')}، لبنان. نحن المسؤولون عن المعلومات الشخصية المذكورة هنا.`,
-        `لأي أمر يتعلّق بمعلوماتك، راسلنا أو اتصل بنا على <span data-phone dir="ltr">+961 XX XXX XXX</span> أو اكتب إلى ${G('[البريد الإلكتروني المخصّص للخصوصية]')}.`
+        `لأي أمر يتعلّق بمعلوماتك، راسلنا أو اتصل بنا على <span data-phone dir="ltr">+961 81 970 487</span> أو اكتب إلى ${G('[البريد الإلكتروني المخصّص للخصوصية]')}.`
       ]],
       ['ما الذي يجمعه هذا الموقع', [
         'القليل جداً. لا حسابات على الموقع، ولا أدوات تحليل، ولا متتبّعات إعلانية، ولا ملفات تعريف ارتباط (كوكيز).',

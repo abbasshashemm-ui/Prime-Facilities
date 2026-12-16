@@ -91,7 +91,7 @@ function header(cur) {
 ${NAV.map(([h, e, a], i) => `<a class="nl${h === cur ? ' cur' : ''}" href="${h}" style="--i:${i}"${h === cur ? ' aria-current="page"' : ''}>${bi(e, a)}</a>`).join('\n')}
 <span class="ind" aria-hidden="true"></span>
 <a class="btn nv sm nreq" href="/#contact">${bi('Request a visit', 'اطلب زيارة')}</a>
-<p class="nx">${bi('Or call', 'أو اتصل على')} <a href="/#contact" data-tel><span data-phone dir="ltr">+961 XX XXX XXX</span></a></p>
+<p class="nx">${bi('Or call', 'أو اتصل على')} <a href="/#contact" data-tel><span data-phone dir="ltr">+961 81 970 487</span></a></p>
 </nav>
 <div class="tools">
 <button class="pill" type="button" id="lang"><span data-l="en" lang="ar">العربية</span><span data-l="ar" lang="en">English</span></button>
@@ -112,7 +112,7 @@ function footer() {
 ${L.map(([h, e, a]) => `<a href="${h}">${bi(e, a)}</a>`).join('')}
 </nav>
 </div>
-<div class="fb">${bi('© 2026 Prime Facilities. Lebanon.', '© 2026 برايم لإدارة المرافق. لبنان.')}${bi('The phone number is a placeholder until the business line is confirmed.', 'رقم الهاتف مؤقت إلى حين تأكيد خط الشركة.')}</div>
+<div class="fb">${bi('© 2026 Prime Facilities. Lebanon.', '© 2026 برايم لإدارة المرافق. لبنان.')}</div>
 </div>
 </footer>
 <script src="/assets/config.js"></script>
@@ -131,7 +131,7 @@ function cta() {
 </div>
 <div>
 ${bi('Tell us what you need and where. One person picks it up and stays with it until you sign off.', 'أخبرنا ما الذي تحتاجه وأين. شخص واحد يتسلّم طلبك ويبقى معه حتى توقيعك على التسليم.', 'p', ' class="ctp"')}
-<div class="acts"><a class="btn cu lg" href="/#contact" data-wa>${WA}${bi('Message us on WhatsApp', 'راسلنا على واتساب')}</a><a class="btn gh lg" href="/#contact" data-tel>${PH}<span data-phone dir="ltr">+961 XX XXX XXX</span></a></div>
+<div class="acts"><a class="btn cu lg" href="/#contact" data-wa>${WA}${bi('Message us on WhatsApp', 'راسلنا على واتساب')}</a><a class="btn gh lg" href="/#contact" data-tel>${PH}<span data-phone dir="ltr">+961 81 970 487</span></a></div>
 </div>
 </div>
 </section>
@@ -152,7 +152,7 @@ CAT.forEach(c => {
 <nav class="crumb" aria-label="Breadcrumb"><a href="/#services">${bi('Services', 'الخدمات')}</a><span aria-hidden="true">/</span><span aria-current="page">${bi(esc(c.n.en), esc(c.n.ar))}</span></nav>
 <h1 id="ph-h">${bi(esc(c.n.en), esc(c.n.ar))}</h1>
 ${bi(esc(en.lead), esc(ar.lead), 'p', ' class="plead"')}
-<div class="acts"><a class="btn cu" href="/?svc=${c.id}#contact" data-wa-svc="${c.id}">${WA}${bi('Request this service', 'اطلب هذه الخدمة')}</a><a class="btn gh" href="/#contact" data-tel>${PH}<span data-phone dir="ltr">+961 XX XXX XXX</span></a></div>
+<div class="acts"><a class="btn cu" href="/?svc=${c.id}#contact" data-wa-svc="${c.id}">${WA}${bi('Request this service', 'اطلب هذه الخدمة')}</a><a class="btn gh" href="/#contact" data-tel>${PH}<span data-phone dir="ltr">+961 81 970 487</span></a></div>
 </div>
 <figure class="pfig"><img src="/assets/p/${c.id}.webp" width="400" height="300" alt="" decoding="async" fetchpriority="high"></figure>
 </div>
