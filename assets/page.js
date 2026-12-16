@@ -19,6 +19,6 @@ function setLang(l) {
 if (langBtn) langBtn.addEventListener('click', () => setLang(H.lang === 'ar' ? 'en' : 'ar'));
 
 // phone and WhatsApp
-document.querySelectorAll('[data-phone]').forEach(e => { e.textContent = CFG.phone || '+961 XX XXX XXX'; });
+document.querySelectorAll('[data-phone]').forEach(e => { e.textContent = CFG.phone || '+961 81 970 487'; });
 document.querySelectorAll('[data-tel]').forEach(a => { if (CFG.phone) a.href = 'tel:' + CFG.phone.replace(/\s/g, ''); });
 document.querySelectorAll('[data-wa]').forEach(a => { if (CFG.wa) { a.href = 'https://wa.me/' + CFG.wa; a.target = '_blank'; a.rel = 'noopener'; } });
