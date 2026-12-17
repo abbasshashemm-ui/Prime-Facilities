@@ -160,7 +160,8 @@ html[lang=ar] h1,html[lang=ar] h2,html[lang=ar] h3{letter-spacing:0;line-height:
 .sbar{display:none}
 .sbar [data-l]{display:inline}html[lang=ar] .sbar [data-l=en],html:not([lang=ar]) .sbar [data-l=ar]{display:none}
 @media (max-width:760px){
-.sbar{display:flex;gap:8px;position:fixed;z-index:25;inset-inline:12px;bottom:calc(12px + env(safe-area-inset-bottom));padding:8px;border-radius:14px;background:rgba(16,38,74,.94);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);box-shadow:0 18px 40px -12px rgba(11,29,58,.55),inset 0 1px 0 rgba(255,255,255,.08);transform:translateY(calc(100% + 24px));visibility:hidden;transition:transform .45s cubic-bezier(.2,.7,.2,1),visibility 0s .45s}
+/* no backdrop blur on the phone bar: at 94% navy it can't be seen, and blurring the page under a fixed bar costs phones every scroll frame */
+.sbar{display:flex;gap:8px;position:fixed;z-index:25;inset-inline:12px;bottom:calc(12px + env(safe-area-inset-bottom));padding:8px;border-radius:14px;background:rgba(16,38,74,.94);box-shadow:0 18px 40px -12px rgba(11,29,58,.55),inset 0 1px 0 rgba(255,255,255,.08);transform:translateY(calc(100% + 24px));visibility:hidden;transition:transform .45s cubic-bezier(.2,.7,.2,1),visibility 0s .45s}
 .sbar.on{transform:none;visibility:visible;transition:transform .45s cubic-bezier(.2,.7,.2,1),visibility 0s}
 .sbar .btn{min-height:48px}
 .sbar .btn.cu{flex:1;padding-inline:16px;white-space:nowrap}
@@ -173,12 +174,26 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
 /* @shared:end */
 /* hero: the headline beside the property model on a navy panel that runs up under the clear header */
 .hero{position:relative;isolation:isolate;display:flex;align-items:center;min-height:min(100svh,936px);margin-top:-76px;padding:calc(76px + clamp(40px,5vw,72px)) max(5vw,16px) clamp(40px,5vw,72px);background:transparent;--hp:0;--hi:clamp(10px,1.8vw,24px);--hr:clamp(18px,2.2vw,32px)}
-/* the navy panel only: as you scroll it pulls in from the edges and its corners round off; the content keeps its size */
-.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--navy);clip-path:inset(calc(var(--hp) * var(--hi)) round calc(var(--hp) * var(--hr)));will-change:clip-path}
 .hero>.wrap{width:100%}
 .top.clear{background:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
-/* side panels, clipped with the navy panel and behind the text; the light pool and floor grid are its ::before and ::after */
-.hgl{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;clip-path:inset(calc(var(--hp) * var(--hi)) round calc(var(--hp) * var(--hr)))}
+/* the navy panel, behind the text, with the side panels, light pool (::before) and floor grid (::after) on it */
+.hgl{position:absolute;inset:0;z-index:-1;overflow:hidden;background:var(--navy);pointer-events:none}
+/* As you scroll the panel pulls in from the edges and its corners round off; the content keeps its size.
+   Drawn as a white frame over the panel's edges: four strips and four corners that only scale (by --hp, 0..1),
+   so the browser moves finished pictures instead of repainting the whole panel every scroll frame.
+   Each corner piece covers its strips' ends and has the panel's rounded corner cut out of it; scaled from the hero's
+   corner it gives inset hp × --hi and radius hp × --hr, the same shape a clip-path inset would */
+.hfr{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.hfr>*{position:absolute;background:#fff;will-change:transform}
+.hfr>:nth-child(-n+2){inset-inline:0;height:var(--hi);transform:scaleY(var(--hp))}
+.hfr>:nth-child(1){top:0;transform-origin:50% 0}.hfr>:nth-child(2){bottom:0;transform-origin:50% 100%}
+.hfr>:nth-child(n+3):nth-child(-n+4){top:0;bottom:0;width:var(--hi);transform:scaleX(var(--hp))}
+.hfr>:nth-child(3){left:0;transform-origin:0 50%}.hfr>:nth-child(4){right:0;transform-origin:100% 50%}
+.hfr>:nth-child(n+5){width:calc(var(--hi) + var(--hr));height:calc(var(--hi) + var(--hr));transform:scale(var(--hp));--g:transparent calc(var(--hr) - .5px),#fff calc(var(--hr) + .5px)}
+.hfr>:nth-child(5){top:0;left:0;transform-origin:0 0;background:radial-gradient(circle at 100% 100%,var(--g))}
+.hfr>:nth-child(6){top:0;right:0;transform-origin:100% 0;background:radial-gradient(circle at 0 100%,var(--g))}
+.hfr>:nth-child(7){bottom:0;left:0;transform-origin:0 100%;background:radial-gradient(circle at 100% 0,var(--g))}
+.hfr>:nth-child(8){bottom:0;right:0;transform-origin:100% 100%;background:radial-gradient(circle at 0 0,var(--g))}
 /* two still stacks of navy planes, three deep, lit on the leading edge; the right stack is the left one turned upside down */
 .gp{position:absolute;top:-12%;bottom:-12%;width:15%}
 .gp i{position:absolute;inset:0;border-radius:14px;box-shadow:inset 1.5px 1.5px 0 rgba(255,255,255,.16),0 30px 70px -18px rgba(2,8,22,.75)}
@@ -269,6 +284,8 @@ html[dir=rtl] .sc:hover .more svg{transform:scaleX(-1) translateX(3px)}
 .loop::after{content:"";position:absolute;bottom:-1px;inset-inline-start:-5px;width:9px;height:9px;border:solid currentColor;border-width:0 1px 1px 0;transform:rotate(45deg);color:var(--line);animation:floopc 8s infinite}
 @keyframes floop{0%,74%{border-color:var(--line)}80%,96%{border-color:var(--navy)}100%{border-color:var(--line)}}
 @keyframes floopc{0%,74%{color:var(--line)}80%,96%{color:var(--navy)}100%{color:var(--line)}}
+/* looping animations stop while their block is off screen (set by the script), so they cost nothing while you scroll elsewhere */
+.off .fic,.off .loop,.off .loop::after,.off .mqt,.off .wkt{animation-play-state:paused}
 /* marquee */
 .mq{overflow:hidden;padding-block:clamp(8px,2vw,24px);border-block:1px solid var(--rule)}
 .mqt{display:flex;width:max-content;animation:mq 120s linear infinite}
@@ -506,6 +523,7 @@ form .btn[type=submit],.ct .acts .btn{width:100%}
 <main>
 <section class="hero dk" id="top" aria-labelledby="hero-h" data-dk-hero="shrink">
 <div class="hgl" aria-hidden="true"><span class="gp gpl"><i></i><i></i><i></i></span><span class="gp gpr"><i></i><i></i><i></i></span></div>
+<div class="hfr" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <div class="wrap hgrid">
 <div class="htext">
 <svg id="hm" class="hmk" viewBox="0 0 120 120" aria-hidden="true">
@@ -911,11 +929,14 @@ if (want3d) {
           onFrame: an => {
             const W = lab.clientWidth;
             mapEl.classList.toggle('nolab', W < 380);
-            $$('#mlabs .ml').forEach(el => {
+            // read every size first, then move the labels, so a map frame lays the page out once
+            const mr = mapEl.getBoundingClientRect();
+            const ls = [...$$('#mlabs .ml')].map(el => [el, el.offsetWidth + 12]);
+            ls.forEach(([el, w]) => {
               const p = an[el.dataset.area]; if (!p) return;
-              const w = el.offsetWidth + 12, pref = AREA_LL[el.dataset.area][2];
+              const pref = AREA_LL[el.dataset.area][2];
               // labels may run past the map frame into the section's margin; flip only if they would leave the page
-              const mr = mapEl.getBoundingClientRect(), room = pref === 'e' ? innerWidth - (mr.left + p.x) : mr.left + p.x;
+              const room = pref === 'e' ? innerWidth - (mr.left + p.x) : mr.left + p.x;
               const side = room > w + 8 ? pref : (pref === 'e' ? 'w' : 'e');
               el.classList.toggle('e', side === 'e'); el.classList.toggle('w', side === 'w');
               el.style.left = p.x + 'px'; el.style.top = p.y + 'px';
@@ -1000,6 +1021,11 @@ $('#cp').addEventListener('click', async () => {
     els.forEach(e => io.observe(e));
   } else els.forEach(e => e.classList.add('in'));
 }
+// looping animations (how-it-works steps, the marquee, the recent work drift) run only while their block is on screen
+if ('IntersectionObserver' in window) {
+  const lio = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('off', !e.isIntersecting)), { rootMargin: '100px 0px' });
+  $$('.flow, .mq, .wks').forEach(el => lio.observe(el));
+}
 // hero model: tilts toward the pointer (mouse and trackpad only) and lifts off its shadow as the hero scrolls away.
 // It also floats: a slow 8 s rise and fall of a few pixels, with the shadow breathing under it; paused off screen.
 // Values ease toward their targets each frame, so the motion can be redirected at any moment. Still under reduced motion.
@@ -1011,6 +1037,7 @@ if (!reduce) {
   const t0 = performance.now();
   const step = now => {
     raf = 0; let moving = onScreen;
+    if (!onScreen && cur.lift === tgt.lift) return; // off screen and settled: nothing to draw
     const f = (1 - Math.cos((now - t0) / 8000 * 2 * Math.PI)) / 2; // 0..1, eases at both ends
     for (const k in cur) { const d = tgt[k] - cur[k]; if (Math.abs(d) > .001) { cur[k] += d * .09; moving = true; } else cur[k] = tgt[k]; }
     const L = cur.lift + f * .1;
@@ -1035,14 +1062,23 @@ if (!reduce) {
     });
     hero.addEventListener('pointerleave', () => { tgt.rx = tgt.ry = 0; kick(); });
   }
-  const onScroll = () => {
-    const h = hero.offsetHeight || 1; tgt.lift = Math.min(1, Math.max(0, scrollY / h)); kick();
+  // scroll only records the position; the work happens once per frame, and only while the value changes
+  // (past the hero nothing is written, so scrolling the rest of the page costs nothing here)
+  const panel = $('.hfr');
+  let hh = hero.offsetHeight || 1, lastHp = '', sraf = 0;
+  const remeasure = () => { hh = hero.offsetHeight || 1; onScroll(); };
+  if ('ResizeObserver' in window) new ResizeObserver(remeasure).observe(hero); else addEventListener('resize', remeasure);
+  const apply = () => {
+    sraf = 0;
+    const y = scrollY, lift = Math.min(1, Math.max(0, y / hh));
+    if (lift !== tgt.lift) { tgt.lift = lift; kick(); }
     // panel: 0 at the top, 1 once 55% of the hero has scrolled past, eased at both ends
-    const p = Math.min(1, Math.max(0, scrollY / (h * .55)));
-    hero.style.setProperty('--hp', (p * p * (3 - 2 * p)).toFixed(3));
+    const p = Math.min(1, Math.max(0, y / (hh * .55))), hp = (p * p * (3 - 2 * p)).toFixed(3);
+    if (hp !== lastHp) { lastHp = hp; panel.style.setProperty('--hp', hp); }
   };
+  function onScroll() { if (!sraf) sraf = requestAnimationFrame(apply); }
   addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
+  apply();
 }
 const wait = ms => new Promise(r => setTimeout(r, ms));
 const fontsP = Promise.race([document.fonts ? document.fonts.ready : null, wait(700)]);
