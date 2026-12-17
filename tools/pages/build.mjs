@@ -44,7 +44,6 @@ function photos(id) {
 <div class="psg">
 ${P.slice(0, 3).map((p, i) => `<figure class="psf${i ? '' : ' psf-1'}">${shot(p, i ? '(max-width: 900px) 50vw, 400px' : '(max-width: 900px) 100vw, 820px', i > 0)}</figure>`).join('\n')}
 </div>
-${bi('Photos from our jobs. We straighten them and match the colour; the work itself is never altered.', 'صور من أعمالنا. نعدّل الإطار والألوان فقط، ولا نغيّر شيئاً في العمل نفسه.', 'p', ' class="psc"')}
 </div>
 </section>
 `;
@@ -127,10 +126,10 @@ function cta() {
   return `<section class="band dk ctb ctb-s" aria-labelledby="cta-h">
 <div class="wrap ctw">
 <div>
-<h2 id="cta-h" class="cth">${bi('One call. Every trade. Fully accountable.', 'اتصال واحد. كل الاختصاصات. مسؤولية كاملة.')}</h2>
+<h2 id="cta-h" class="cth">${bi('Your property. Our responsibility.', 'عقارك. مسؤوليتنا.')}</h2>
 </div>
 <div>
-${bi('Tell us what you need and where. One person picks it up and stays with it until you sign off.', 'أخبرنا ما الذي تحتاجه وأين. شخص واحد يتسلّم طلبك ويبقى معه حتى توقيعك على التسليم.', 'p', ' class="ctp"')}
+${bi('Tell us what you need and where, and we\'ll book a visit.', 'أخبرنا ما الذي تحتاجه وأين، ونحدّد لك موعد زيارة.', 'p', ' class="ctp"')}
 <div class="acts"><a class="btn cu lg" href="/#contact" data-wa>${WA}${bi('Message us on WhatsApp', 'راسلنا على واتساب')}</a><a class="btn gh lg" href="/#contact" data-tel>${PH}<span data-phone dir="ltr">+961 81 970 487</span></a></div>
 </div>
 </div>
