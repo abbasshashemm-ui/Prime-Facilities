@@ -5,7 +5,7 @@ export default {
     s: [
       ['What we take on', [
         'We build from the ground up and we rebuild what is already standing. That covers new residential and commercial buildings, complete renovations of apartments, villas and older stone houses, extensions and additional floors, and the masonry and concrete work underneath all of it.',
-        'Then comes the finishing: plastering, tiling, painting, joinery, roofing and waterproofing, and swimming pools where the project calls for one. If your building needs structural design or a permit first, the engineers we work with handle that inside the same job.'
+        'Then comes the finishing: plastering, tiling, painting, joinery, roofing and waterproofing, and swimming pools where the project calls for one. If your building needs structural design or a permit first, our engineers and licensed partners handle that inside the same job.'
       ]],
       ['How a job runs', [
         'It starts with a visit. Your lead walks the property with you, listens to what you want and checks what is actually there: the state of the slab, the walls, the services. You then get a written quotation broken down by stage, with their name on it.',
@@ -13,7 +13,7 @@ export default {
       ]],
       ['What you can expect', [
         'A clean, protected site, especially when you are living in the property during the work. Materials are confirmed with you before they are ordered, so the tiles on the floor are the tiles you chose.',
-        'At the end, your lead walks you through the finished work. The job closes only when you sign off, and if something is not right afterwards, we come back to fix it.'
+        'At the end, your lead walks you through the finished work. The job closes only when you sign off, and if something is not right afterwards, we check what caused it and agree the fix with you.'
       ]]
     ],
     rel: ['engineering', 'maintenance', 'materials']
