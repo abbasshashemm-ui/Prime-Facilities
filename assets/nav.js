@@ -11,16 +11,20 @@
     const el = els.find(e => !top.contains(e) && !(nav.contains(e)));
     return !!(el && el.closest(DARK));
   };
-  let raf = 0;
+  // Runs at most once a frame while scrolling. Everything is read first and written after, so the browser never has to
+  // lay the page out twice in one frame, and nothing is written unless it changed: a new --hh on <html> restyles the whole page.
+  const shrinkHero = !!document.querySelector('[data-dk-hero=shrink]');
+  let raf = 0, lastHh = -1;
   const paint = () => {
     raf = 0;
-    const y = scrollY, hh = top.offsetHeight;
-    top.classList.toggle('scrolled', y > 24);
+    const y = scrollY, hh = top.offsetHeight, open = H.classList.contains('mopen');
     // the header takes on whatever is behind it: navy sections (heroes, .dk bands, the contact block, the footer) turn it dark
-    top.classList.toggle('on-dk', H.classList.contains('mopen') || onDark(hh));
+    const dk = open || onDark(hh);
+    top.classList.toggle('scrolled', y > 24);
+    top.classList.toggle('on-dk', dk);
     // at the very top of a hero that runs up under the header, the header is clear: the hero shows through it
-    top.classList.toggle('clear', y < 8 && !H.classList.contains('mopen') && !!document.querySelector('[data-dk-hero=shrink]'));
-    H.style.setProperty('--hh', hh + 'px');
+    top.classList.toggle('clear', y < 8 && !open && shrinkHero);
+    if (hh !== lastHh) { lastHh = hh; H.style.setProperty('--hh', hh + 'px'); }
   };
   addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(paint); }, { passive: true });
   addEventListener('resize', () => { if (!raf) raf = requestAnimationFrame(paint); moveInd(); });
