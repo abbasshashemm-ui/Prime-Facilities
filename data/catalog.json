@@ -5,7 +5,7 @@
       "id": "construction",
       "url": "/services/construction/",
       "name": {
-        "en": "Construction & Renovation",
+        "en": "Construction and renovation",
         "ar": "البناء والترميم"
       },
       "summary": {
@@ -17,8 +17,8 @@
       "id": "engineering",
       "url": "/services/engineering/",
       "name": {
-        "en": "Engineering Solutions",
-        "ar": "الحلول الهندسية"
+        "en": "Engineering",
+        "ar": "الهندسة"
       },
       "summary": {
         "en": "Architectural, structural, civil, mechanical and electrical engineering, with project management through to permits.",
@@ -29,19 +29,19 @@
       "id": "prefab",
       "url": "/services/prefab/",
       "name": {
-        "en": "Prefabricated Houses, Chalets & Modular Buildings",
-        "ar": "البيوت الجاهزة والشاليهات والمباني المسبقة الصنع"
+        "en": "Prefab and modular buildings",
+        "ar": "البيوت الجاهزة والمباني المسبقة الصنع"
       },
       "summary": {
         "en": "Prefab houses, chalets, offices and modular buildings, turnkey from foundations to handover.",
-        "ar": "بيوت جاهزة وشاليهات ومكاتب ومبانٍ مسبقة الصنع، تسليم مفتاح من الأساسات حتى الاستلام."
+        "ar": "بيوت جاهزة وشاليهات ومكاتب ومبانٍ مسبقة الصنع، تسليم على المفتاح من الأساسات حتى الاستلام."
       }
     },
     {
       "id": "maintenance",
       "url": "/services/maintenance/",
       "name": {
-        "en": "Building Maintenance",
+        "en": "Building maintenance",
         "ar": "صيانة المباني"
       },
       "summary": {
@@ -53,7 +53,7 @@
       "id": "fm",
       "url": "/services/fm/",
       "name": {
-        "en": "Facilities Management",
+        "en": "Facilities management",
         "ar": "إدارة المرافق"
       },
       "summary": {
@@ -65,7 +65,7 @@
       "id": "gardens",
       "url": "/services/gardens/",
       "name": {
-        "en": "Gardens & Landscaping",
+        "en": "Gardens and landscaping",
         "ar": "الحدائق وتنسيقها"
       },
       "summary": {
@@ -77,8 +77,8 @@
       "id": "solar",
       "url": "/services/solar/",
       "name": {
-        "en": "Solar Energy Solutions",
-        "ar": "حلول الطاقة الشمسية"
+        "en": "Solar energy",
+        "ar": "الطاقة الشمسية"
       },
       "summary": {
         "en": "Solar power and water heating for homes and businesses, designed, sized and maintained.",
@@ -89,20 +89,20 @@
       "id": "civil",
       "url": "/services/civil/",
       "name": {
-        "en": "Roads, Civil Works & Earthworks",
-        "ar": "الطرقات والأعمال المدنية والحفريات"
+        "en": "Roads and earthworks",
+        "ar": "الطرقات والحفريات"
       },
       "summary": {
-        "en": "Roads, drainage, retaining walls and infrastructure, plus excavation, levelling and site preparation, for public and private projects.",
-        "ar": "طرقات وتصريف وجدران دعم وبنى تحتية، إلى جانب الحفر والتسوية وتجهيز المواقع، لمشاريع عامة وخاصة."
+        "en": "Roads, drainage, retaining walls and infrastructure, plus excavation, levelling and site preparation.",
+        "ar": "طرقات وتصريف وجدران دعم وبنى تحتية، إلى جانب الحفر والتسوية وتجهيز المواقع."
       }
     },
     {
       "id": "materials",
       "url": "/services/materials/",
       "name": {
-        "en": "Building Materials & Supply",
-        "ar": "مواد البناء والتوريد"
+        "en": "Building materials",
+        "ar": "مواد البناء"
       },
       "summary": {
         "en": "Steel, cement, blocks, ready-mix concrete, aggregates and finishing supplies, delivered to site.",
@@ -113,7 +113,7 @@
       "id": "transport",
       "url": "/services/transport/",
       "name": {
-        "en": "Transportation & Equipment",
+        "en": "Transport and equipment",
         "ar": "النقل والمعدات"
       },
       "summary": {

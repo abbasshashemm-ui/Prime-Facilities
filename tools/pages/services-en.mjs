@@ -5,7 +5,7 @@ export default {
     s: [
       ['What we take on', [
         'We build from the ground up and we rebuild what is already standing. That covers new residential and commercial buildings, complete renovations of apartments, villas and older stone houses, extensions and additional floors, and the masonry and concrete work underneath all of it.',
-        'Then comes the finishing: plastering, tiling, painting, joinery, roofing and waterproofing, and swimming pools where the project calls for one. If your building needs structural design or a permit first, our engineering team handles that inside the same job.'
+        'Then comes the finishing: plastering, tiling, painting, joinery, roofing and waterproofing, and swimming pools where the project calls for one. If your building needs structural design or a permit first, the engineers we work with handle that inside the same job.'
       ]],
       ['How a job runs', [
         'It starts with a visit. Your lead walks the property with you, listens to what you want and checks what is actually there: the state of the slab, the walls, the services. You then get a written quotation broken down by stage, with their name on it.',
@@ -27,7 +27,7 @@ export default {
       ]],
       ['From drawing to permit', [
         'Engineering is often where a project stalls, so we run it as part of the job rather than a separate errand. Your lead coordinates the studies, quantity surveys and cost estimates, then follows the permit and approval process with the authorities.',
-        'Once work starts, an engineer supervises the site and checks quality against the drawings. If the site reveals something the drawings did not, such as weak ground or an old beam in the wrong place, the design is updated before the work continues.'
+        'Once work starts, a licensed engineer supervises the site where the job needs one, and checks quality against the drawings. If the site reveals something the drawings did not, such as weak ground or an old beam in the wrong place, the design is updated before the work continues.'
       ]],
       ['Worth knowing', [
         'Engineering services and official technical sign-offs are provided by appropriately qualified and licensed professionals. We tell you who is signing what, and their names appear on the documents you receive.'
@@ -39,14 +39,14 @@ export default {
     lead: 'Prefabricated houses, mountain chalets, offices and modular buildings, delivered turnkey. We coordinate the manufacturer, the foundations, transport, installation and finishing, so you deal with one person instead of five companies.',
     s: [
       ['What we take on', [
-        'Prefab houses and modular homes and villas, chalets in the mountains and the countryside, expandable buildings you can add to later, prefabricated offices and site cabins, and commercial or industrial structures. Where a standard model does not fit the plot or the brief, we work with the manufacturer on a custom design.'
+        'Prefab houses and modular homes and villas, chalets in the mountains and the countryside, expandable buildings you can add to later, prefabricated offices, and commercial or industrial structures. Where a standard model does not fit the plot or the brief, we work with the manufacturer on a custom design.'
       ]],
       ['Turnkey, step by step', [
-        'A prefab building is only as good as what it sits on and how it arrives. Your lead checks the plot and access first: can a truck and a crane actually reach it, and what does the ground need? Our engineers design the foundations, and the slab is ready before the units leave the factory.',
+        'A prefab building is only as good as what it sits on and how it arrives. Your lead checks the plot and access first: can a truck and a crane actually reach it, and what does the ground need? A licensed engineer designs the foundations, and the slab is ready before the units leave the factory.',
         'Transport and installation are booked together so the units are not left waiting on a roadside. After assembly, the same team connects water, electrics and drainage and finishes the interior, the terraces and the surroundings.'
       ]],
       ['What you can expect', [
-        'One quotation that covers the whole path from foundations to handover, and one person who answers for all of it. Prime Facilities coordinates the manufacturers, engineering, transportation, installation and final handover, and you sign off only when the building is ready to use.'
+        'One quotation that covers the whole path from foundations to handover, and one person who answers for all of it. You sign off only when the building is ready to use.'
       ]]
     ],
     rel: ['engineering', 'transport', 'gardens']
@@ -55,7 +55,7 @@ export default {
     lead: 'Planned and emergency maintenance for electrics, plumbing, heating and cooling, generators, roofs and waterproofing. You report a problem once, and the right people are sent to fix it and to fix whatever it caused.',
     s: [
       ['What we take on', [
-        'The everyday failures of a building and the slow ones: electrical faults, leaks and blocked drains, water pumps and tanks, heating and air conditioning, generators, roofs that let water in and walls that show damp. We also do the painting and general repairs that follow.',
+        'Sudden breakdowns and slow damage: electrical faults, leaks and blocked drains, water pumps and tanks, heating and air conditioning, generators, roofs that let water in and walls that show damp. We also do the painting and general repairs that follow.',
         'A leak is rarely just a plumbing job. It usually ends in plaster and paint as well. Because one lead handles the whole thing, the plumber, the plasterer and the painter are booked in order, and you do not have to chase any of them.'
       ]],
       ['Emergencies and planned work', [
@@ -101,32 +101,32 @@ export default {
     rel: ['fm', 'construction', 'civil']
   },
   solar: {
-    lead: 'Solar power and solar water heating for homes and businesses: designed, sized for the building, installed and maintained. We work with approved suppliers and installers, and we answer for the result.',
+    lead: 'Solar power and solar water heating for homes and businesses: designed, sized for the building, installed and maintained. We coordinate the suppliers and installers, and we answer for the result.',
     s: [
       ['What we take on', [
         'Residential and commercial solar systems: panels, inverters, and batteries for storage, plus solar water heating. We design and size the system, coordinate the installation and stay on for maintenance and technical support afterwards.'
       ]],
       ['Sized for how you actually use power', [
         'A good system starts with your load, not with a panel count. Your lead looks at what you run, when you run it, how much you rely on the generator, and whether the roof can carry the frames and face the sun. The design and the quotation follow from that.',
-        'On shared roofs, we help building committees agree how space and power are divided. Where a structural check is needed for the roof, our engineers do it before installation.'
+        'On shared roofs, we help building committees agree how space and power are divided. Where the roof needs a structural check, a licensed engineer does it before installation.'
       ]],
       ['After installation', [
-        'Panels need cleaning, batteries age and inverters throw faults. We stay responsible after the system is switched on, with maintenance visits and someone to call when the output drops. We work with approved solar suppliers and installers, and the equipment details are written on your quotation.'
+        'Panels need cleaning, batteries age and inverters throw faults. We stay responsible after the system is switched on, with maintenance visits and someone to call when the output drops.'
       ]]
     ],
     rel: ['engineering', 'maintenance', 'fm']
   },
   civil: {
-    lead: 'Roads, drainage, retaining walls and infrastructure, plus excavation, levelling and site preparation, for public and private projects. The heavy ground work that comes before anything is built.',
+    lead: 'Roads, drainage, retaining walls and infrastructure, plus excavation, levelling and site preparation. The heavy ground work that comes before anything is built.',
     s: [
       ['Roads and civil works', [
-        'We build new roads and rehabilitate old ones, with asphalt or concrete surfaces, and we build the drainage and retaining walls that keep them, and the land around them, in place. That includes private access roads to homes and chalets, internal roads for developments, and public and private road projects. We also prepare land for development.'
+        'We build new roads and rehabilitate old ones, with asphalt or concrete surfaces, and we build the drainage and retaining walls that keep them, and the land around them, in place. That includes private access roads to homes and chalets and internal roads for developments. We also prepare land for development.'
       ]],
       ['Excavation and earthworks', [
         'Before a foundation is poured, the ground has to be ready. We excavate land and foundations, move and remove soil, break rock, level and backfill, and prepare the site for the builders. Where a building has to come down first, we coordinate the demolition.'
       ]],
       ['How a job runs', [
-        'Ground work is where surprises live: rock where you expected soil, water where you expected neither. Your lead and our engineers survey the site before quoting, and the plan covers access for machinery, where the spoil goes and how neighbours and roads are protected. If the ground turns out different from the survey, you hear about it and the cost before the work changes.'
+        'Ground work is where surprises live: rock where you expected soil, water where you expected neither. Your lead and a licensed engineer survey the site before quoting, and the plan covers access for machinery, where the spoil goes and how neighbours and roads are protected. If the ground turns out different from the survey, you hear about it and the cost before the work changes.'
       ]]
     ],
     rel: ['engineering', 'transport', 'construction']

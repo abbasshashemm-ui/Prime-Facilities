@@ -8,14 +8,14 @@ export default {
     { file: 'construction-3', big: true, en: 'Steel reinforcement laid for a concrete slab, inside waterproofed walls', ar: 'حديد تسليح مركّب لصبّ بلاطة خرسانية، داخل جدران معزولة' }
   ],
   civil: [
-    { file: 'civil-1', big: true, en: 'Long stone retaining wall along a wooded slope', ar: 'جدار استنادي طويل من الحجر على منحدر مشجّر' },
+    { file: 'civil-1', big: true, en: 'Long stone retaining wall along a wooded slope', ar: 'جدار دعم طويل من الحجر على منحدر مشجّر' },
     { file: 'civil-2', en: 'Excavator digging beside a block building under construction', ar: 'حفّارة تعمل بجانب مبنى قيد الإنشاء' },
-    { file: 'civil-3', en: 'Two workers building a stone retaining wall', ar: 'عاملان يبنيان جداراً استنادياً من الحجر' }
+    { file: 'civil-3', en: 'Two workers building a stone retaining wall', ar: 'عاملان يبنيان جدار دعم من الحجر' }
   ],
   solar: [
     { file: 'solar-1', big: true, en: 'Solar water heater on a tiled roof', ar: 'سخّان مياه شمسي على سطح من القرميد' },
     { file: 'solar-2', big: true, en: 'Solar panels on a flat roof', ar: 'ألواح طاقة شمسية على سطح مبنى' },
-    { file: 'solar-3', big: true, en: 'Battery cabinets and inverters in a plant room', ar: 'خزائن بطاريات وعاكسات في غرفة الطاقة' }
+    { file: 'solar-3', big: true, en: 'Battery cabinets and inverters in a plant room', ar: 'خزائن بطاريات وأجهزة إنفرتر في غرفة الطاقة' }
   ],
   prefab: [
     { file: 'prefab-1', big: true, en: 'Wooden chalet with a timber pergola and terrace', ar: 'شاليه خشبي مع عريشة وتراس من الخشب' }

@@ -6,7 +6,7 @@ export default {
   en: {
     title: 'Privacy policy',
     lead: `This policy explains what personal information Prime Facilities receives, why, and what you can ask us to do with it. It covers this website and the WhatsApp messages and calls that come through it.`,
-    draft: 'This page is a draft. Highlighted items are still to be confirmed by Prime Facilities and reviewed by a lawyer before the site goes live.',
+    draft: 'This page is a draft. Highlighted items are still being confirmed and reviewed.',
     s: [
       ['Who we are', [
         `Prime Facilities (برايم لإدارة المرافق) is ${G('[legal company name and registration number]')}, based at ${G('[registered address]')}, Lebanon. We are responsible for the personal information described here.`,
@@ -44,7 +44,7 @@ export default {
   ar: {
     title: 'سياسة الخصوصية',
     lead: 'تشرح هذه السياسة ما المعلومات الشخصية التي تصل إلى برايم لإدارة المرافق، ولماذا، وما الذي يمكنك أن تطلبه منا بشأنها. وهي تشمل هذا الموقع ورسائل واتساب والاتصالات التي تصلنا عبره.',
-    draft: 'هذه الصفحة مسودة. البنود المظلّلة ما زالت بحاجة إلى تأكيد من برايم لإدارة المرافق ومراجعة من محامٍ قبل إطلاق الموقع.',
+    draft: 'هذه الصفحة مسودة. البنود المظلّلة ما زالت قيد التأكيد والمراجعة.',
     s: [
       ['مَن نحن', [
         `برايم لإدارة المرافق (Prime Facilities) هي ${G('[الاسم القانوني للشركة ورقم تسجيلها]')}، ومقرّها ${G('[العنوان المسجّل]')}، لبنان. نحن المسؤولون عن المعلومات الشخصية المذكورة هنا.`,
